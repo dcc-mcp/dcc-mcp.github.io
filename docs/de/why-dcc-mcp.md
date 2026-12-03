@@ -67,6 +67,9 @@ Die [Kernarchitektur-Dokumentation](https://dcc-mcp.github.io/dcc-mcp-core/guide
 
 Der gemeinsame Service-Code sowie der eingegebenen REST/OpenAPI-Contract bilden die Implementierung. `dcc-mcp-cli` ruft die Gateway-REST-API auf. MCP ist übersichtlich gehalten: `search`, `describe`, `load_skill` und `call` bieten denselben Workflow für Kunden, die nur mit MCP arbeiten. Beide Wege nutzen dieselben Dienste für die Erkennung, Validierung, Routing sowie die Ausführung von Aufrufen.
 
+
+> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+
 | Verbraucher | Bevorzugte Oberfläche | Erfordert die Nutzung eines KI-Agenten. |
 | --- | --- | --- |
 | Künstler, TDs, Operator, Shell-Skripte und CI | Tipp-gedruckte CLI oder REST-Antworten | Nein. |

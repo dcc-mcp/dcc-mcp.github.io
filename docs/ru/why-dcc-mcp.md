@@ -67,6 +67,9 @@ DCC-MCP возник в результате работы над адаптер�
 
 Код общих сервисов, а также типовые REST/OpenAPI-контракты являются частью реализации. Данный код позволяет использовать инструмент `dcc-mcp-cli` для вызова REST API Gateway. Инструмент MCP имеет простую структуру: функции `search`, `describe`, `load_skill` и `call` предоставляют одинаковый функционал как для клиентов, использующих MCP, так и для других клиентов. Оба варианта использования используют одни и те же сервисы для обнаружения объектов, проверки данных, расстановки запросов и выполнения операций.
 
+
+> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+
 | Потребители | Предпочитаемая поверхность | Необходим агент искусственного интеллекта. |
 | --- | --- | --- |
 | Художники, операторы, скрипты shell и CI-системы | Типографский формат CLI или REST | Нет. |

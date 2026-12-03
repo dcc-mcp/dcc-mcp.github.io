@@ -67,6 +67,9 @@ DCC-MCP는 실제 DCC 애플리케이션에서의 어댑터 작업을 통해 개
 
 공유된 서비스 코드와 입력된 REST/OpenAPI 컨트랙트가 바로 구현 방식입니다. `dcc-mcp-cli`는 Gateway의 REST API를 호출합니다. MCP는 간단한 구조를 가지고 있습니다: `search`, `describe`, `load_skill`, `call`과 같은 기능들은 MCP 전용 클라이언트에게도 동일한 작업 흐름을 제공합니다. 두 방식 모두 동일한 발견, 유효성 검사, 라우팅, 정책 및 호출 서비스를 사용합니다.
 
+
+> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+
 | 소비자 | 가장 적합한 표면 | AI 에이전트가 필요합니다. |
 | --- | --- | --- |
 | 예술가들, 테스터들, 운영자들, 쉘 스크립트들, 그리고 CI | 타이프된 CLI 또는 REST | 아니요. |
