@@ -80,13 +80,19 @@ npx --yes skills@1.5.23 update -g -y
 
 Check the standalone CLI separately, then check, download and stage an update:
 
+On Linux, standalone CLI 0.23.0 and 0.23.1 installations should first rerun
+the official installer with their existing `--install-dir`; their updater can
+remove executable permission.
+
 ```bash
 dccmcp update check
 dccmcp update
 ```
 
-The staged update applies on a later eligible CLI launch; it does not replace
-or restart a running `dcc-mcp-server` or DCC host.
+An ordinary command such as `dccmcp list` applies the staged update unless
+`--no-update-maintenance` is set. Help, version, `update inspect`, and
+`update discover` leave it pending. It does not replace or restart a running
+`dcc-mcp-server` or DCC host.
 
 OpenClaw and direct ClawHub installations use their own recorded source and
 update commands. See [Keep installed Skills current](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current).
