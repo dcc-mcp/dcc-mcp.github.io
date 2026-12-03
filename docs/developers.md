@@ -162,9 +162,9 @@ Rez, private registry, or internal deployment system. GitHub is optional.
 
 Read next:
 
-- [Internal standalone service workflow](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/skills/dcc-mcp-creator/references/INTERNAL_SERVICE_WORKFLOW.md)
+- [Internal standalone service workflow](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/blob/main/plugins/dcc-mcp/skills/dcc-mcp-creator/references/INTERNAL_SERVICE_WORKFLOW.md)
 - [Open Dev Container example](https://github.com/dcc-mcp/dcc-mcp-core/tree/main/examples/remote-server/.devcontainer)
-- [Adapter and service workflow](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/skills/dcc-mcp-creator/references/ADAPTER_WORKFLOW.md)
+- [Adapter and service workflow](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/blob/main/plugins/dcc-mcp/skills/dcc-mcp-creator/references/ADAPTER_WORKFLOW.md)
 - [Skills system](https://dcc-mcp.github.io/dcc-mcp-core/guide/skills)
 - [Skill scopes and policies](https://dcc-mcp.github.io/dcc-mcp-core/guide/skill-scopes-policies)
 - [Remote deployment](https://dcc-mcp.github.io/dcc-mcp-core/guide/remote-server)
