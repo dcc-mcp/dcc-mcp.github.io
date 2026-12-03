@@ -77,13 +77,14 @@ The [Core architecture documentation](https://dcc-mcp.github.io/dcc-mcp-core/gui
 Shared service code and the typed REST/OpenAPI contract are the implementation.
 `dccmcp` uses the Gateway REST API. At Core source revision
 [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207),
-the Gateway MCP endpoint's `tools/list` advertises four workflow tools:
+the Gateway's `/mcp` endpoint advertises four workflow tools in `tools/list`:
 `search`, `describe`, `load_skill`, and `call`. MCP clients invoke these through
 `tools/call`; `call` dispatches a selected backend tool without advertising
 every backend action. REST clients use `/v1/search`, `/v1/describe`,
-`/v1/load_skill`, and `/v1/call` or `/v1/call_batch`. Direct adapter MCP servers
-and legacy compatibility routes have their own surfaces. Check the installed
-Core version when relying on a particular surface.
+`/v1/load_skill`, and `/v1/call` or `/v1/call_batch`. The Gateway also proxies
+`/mcp/{instance_id}` and `/mcp/dcc/{dcc_type}` to a selected backend; direct
+adapter MCP servers and legacy compatibility routes have their own surfaces.
+Check the installed Core version when relying on a particular surface.
 
 | Consumer | Preferred surface | Requires an AI agent |
 | --- | --- | --- |
