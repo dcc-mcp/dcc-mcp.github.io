@@ -681,7 +681,7 @@ if (!marketplaceSource.includes('mp4|webm|ogg|mov')) throw new Error('Marketplac
 if (!marketplaceSource.includes('props.preview ? previewSkills.value : filtered.value')) {
   throw new Error('Marketplace home preview support is missing')
 }
-if (!marketplaceSource.includes('dcc-mcp-cli marketplace install ${skill.name} --dcc ${host} --reload')) {
+if (!marketplaceSource.includes('dccmcp marketplace install ${skill.name} --dcc ${host} --reload')) {
   throw new Error('Marketplace copy command is missing install --reload')
 }
 const catalogResponse = await fetch('https://raw.githubusercontent.com/dcc-mcp/marketplace/main/marketplace.json', {

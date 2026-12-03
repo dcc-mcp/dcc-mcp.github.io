@@ -32,7 +32,7 @@ export function controlPaths(locale: AddedLocale, text: GuideLabels, entries: Re
       `## ${text.promptTitle}`, '```text\n' + formatMessage(text.prompt, { app: name, task: entry.tasks[1] }) + '\n```',
       `## ${text.available}`)
     if (entry.availability) sections.push(entry.availability)
-    else if (marketplacePackage) sections.push(text.package, `\`\`\`bash\ndcc-mcp-cli marketplace install ${marketplacePackage} --dcc <host> --reload\n\`\`\``)
+    else if (marketplacePackage) sections.push(text.package, `\`\`\`bash\ndccmcp marketplace install ${marketplacePackage} --dcc <host> --reload\n\`\`\``)
     else if (dccType) sections.push(formatMessage(text.catalog, { id: `\`${dccType}\`` }))
     else sections.push(text.independent)
     if (entry.catalogStatus) sections.push(entry.catalogStatus)

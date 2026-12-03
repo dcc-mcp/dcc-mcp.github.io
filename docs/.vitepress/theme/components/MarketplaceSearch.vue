@@ -190,7 +190,7 @@ async function writeClipboard(value: string, key: string) {
 function copyInstall(skill: MarketplaceSkill) {
   const host = targetDcc(skill)
   return writeClipboard(
-    `dcc-mcp-cli marketplace install ${skill.name} --dcc ${host} --reload`,
+    `dccmcp marketplace install ${skill.name} --dcc ${host} --reload`,
     `install:${skill.name}`,
   )
 }

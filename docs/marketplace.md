@@ -10,6 +10,9 @@ aside: false
 
 The [DCC-MCP Marketplace](https://github.com/dcc-mcp/marketplace) lists Skills, asset providers, studio integrations, and shared infrastructure. Select a target DCC, then copy either a setup prompt or the exact CLI command.
 
-This website does not install software. After you approve the change, `dcc-mcp-cli marketplace install ... --reload` installs the selected package ID and reloads the DCC. Inspect unfamiliar packages first.
+This website does not install software. After you approve the change,
+`dccmcp marketplace install ... --reload` installs the selected package ID and
+requests a reload. Inspect unfamiliar packages first and check the reload result;
+installation alone does not prove that a running DCC loaded the package.
 
 <MarketplaceSearch />
