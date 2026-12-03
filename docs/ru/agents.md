@@ -6,7 +6,7 @@ pageClass: route-page
 
 # Установка и первое подключение агента
 
-В [общедоступном Skill `dcc-mcp`](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) описан порядок работы агента. Через `dcc-mcp-cli` можно проверить Gateway, найти инструменты, выполнить типизированные вызовы, диагностировать ошибки, обновить компоненты и установить пакеты из каталога.
+В [общедоступном Skill `dcc-mcp`](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) описан порядок работы агента. Через [`dccmcp`](https://github.com/dcc-mcp/dcc-mcp-cli#install) можно проверить Gateway, найти инструменты, выполнить типизированные вызовы, диагностировать ошибки, обновить компоненты и установить пакеты из каталога.
 
 Для первого подключения нужны CLI, Gateway и адаптер целевого приложения. Сверьтесь с [инструкцией по быстрому запуску](https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started), проверьте установленные компоненты и добавьте недостающие.
 
@@ -71,8 +71,8 @@ npx --yes skills@1.5.23 update -g -y
 Проверьте состояние DCC-MCP CLI отдельно. После этого применяйте проверенную обновление только при наличии согласия всех заинтересованных сторон.
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
 OpenClaw и прямые установки ClawHub используют собственные записанные исходные данные и команды обновления. См. раздел [Как поддерживать актуальность установленных навыков](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current). Не добавляйте параметр `--force` для непосредственных обновлений; навыки, которые были закреплены или изменены локально, должны остаться без обновления.
@@ -99,14 +99,14 @@ OpenClaw и прямые установки ClawHub используют соб�
 
 ```bash
 # Confirm the gateway and connected hosts.
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # Search narrowly, then follow the returned next_step.
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # Execute the returned tool slug with validated arguments.
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 Не стоит догадываться о названиях инструментов или загружать все шаблоны бэкенда. Сначала проведите поиск, а затем выполните действия `load` или `describe`, указанные в `next_step`.
@@ -116,8 +116,8 @@ dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
 Сохраняйте значение `request_id` из неудачной вызова. Используйте встроенный путь к данным в CLI.
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 Затем можно найти файл `dcc_feedback__report` с помощью той же процедуры поиска. Необходимо просмотреть и скрыть информацию из отчета перед его распространением. Создание внешней проблемы все еще требует авторизации пользователя.

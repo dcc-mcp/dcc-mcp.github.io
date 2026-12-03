@@ -6,7 +6,7 @@ pageClass: route-page
 
 # Installer l’agent et vérifier la première connexion
 
-La [Skill publique `dcc-mcp`](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) décrit la procédure suivie par l’agent. Avec `dcc-mcp-cli`, vous pouvez vérifier le Gateway, rechercher des outils, effectuer des appels typés, diagnostiquer un échec, mettre à jour les composants et installer des paquets du catalogue.
+La [Skill publique `dcc-mcp`](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) décrit la procédure suivie par l’agent. Avec [`dccmcp`](https://github.com/dcc-mcp/dcc-mcp-cli#install), vous pouvez vérifier le Gateway, rechercher des outils, effectuer des appels typés, diagnostiquer un échec, mettre à jour les composants et installer des paquets du catalogue.
 
 La première connexion nécessite la CLI, le Gateway et l’adaptateur de l’application choisie. Consultez le [guide de démarrage](https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started) pour vérifier les composants déjà présents et installer ceux qui manquent.
 
@@ -71,8 +71,8 @@ npx --yes skills@1.5.23 update -g -y
 Vérifiez le DCC-MCP CLI séparément. Ensuite, appliquez l’update validé uniquement avec le consentement des parties concernées.
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
 OpenClaw et les installations directes de ClawHub utilisent leurs propres sources de données enregistrées, ainsi que des commandes pour mettre à jour ces informations. Veuillez consulter la section [Mettre à jour les compétences installées](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current). Ne pas utiliser le paramètre `--force` pour les mises à jour automatiques ; les compétences mémorisées ou modifiées localement doivent être arrêtées afin d’être revues.
@@ -99,14 +99,14 @@ Remplacez la valeur `--skill` dans la commande universelle uniquement lorsque la
 
 ```bash
 # Confirm the gateway and connected hosts.
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # Search narrowly, then follow the returned next_step.
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # Execute the returned tool slug with validated arguments.
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 Ne devriez pas deviner les noms des outils, ni charger tous les schémas backends. Effectuez d’abord une recherche, puis procédez à l’opération `load` ou `describe` indiquée dans `next_step`.
@@ -116,8 +116,8 @@ Ne devriez pas deviner les noms des outils, ni charger tous les schémas backend
 Gardez le `request_id` provenant d’une appelée échouée. Utilisez la méthode intégrée de la CLI pour obtenir les informations nécessaires.
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 Vous pouvez ensuite découvrir le fichier `dcc_feedback__report` grâce au même processus de recherche. Consultez et supprimez les informations contenues dans le rapport avant de le partager. La création d’une issue externée nécessite toujours l’autorisation de l’utilisateur.

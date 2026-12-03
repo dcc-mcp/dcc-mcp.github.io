@@ -6,7 +6,7 @@ pageClass: route-page
 
 # Install once, then describe the task
 
-The public [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) contains the operating procedure. `dcc-mcp-cli` handles Gateway status, tool discovery, typed calls, diagnostics, updates, and Marketplace installation.
+The public [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) contains the operating procedure. The standalone [`dccmcp` CLI](https://github.com/dcc-mcp/dcc-mcp-cli#install) handles Gateway status, tool discovery, typed calls, diagnostics, updates, and Marketplace installation. `dcc-mcp-cli` remains a compatibility entry point.
 
 First-time setup also requires the CLI, Gateway, and target application's adapter.
 Follow the [quick start](https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started), checking existing installations before adding missing components.
@@ -78,13 +78,15 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-Check the DCC-MCP CLI separately, then apply the verified update only with
-consent:
+Check the standalone CLI separately, then check, download and stage an update:
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
+
+The staged update applies on a later eligible CLI launch; it does not replace
+or restart a running `dcc-mcp-server` or DCC host.
 
 OpenClaw and direct ClawHub installations use their own recorded source and
 update commands. See [Keep installed Skills current](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current).
@@ -115,14 +117,14 @@ one of the two developer routes.
 
 ```bash
 # Confirm the gateway and connected hosts.
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # Search narrowly, then follow the returned next_step.
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # Execute the returned tool slug with validated arguments.
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 Do not guess tool names or load every backend schema. Search first, then perform the `load` or `describe` step named in `next_step`.
@@ -132,8 +134,8 @@ Do not guess tool names or load every backend schema. Search first, then perform
 Keep the `request_id` from a failed call. Use the CLI's built-in evidence path:
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 Then discover `dcc_feedback__report` through the same search workflow. Review and redact the report before sharing it. Creating an external issue still requires user authorization.

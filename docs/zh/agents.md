@@ -6,7 +6,7 @@ pageClass: route-page
 
 # 安装一次，然后描述任务
 
-公开的 [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) 为 Agent 提供操作指南。`dcc-mcp-cli` 用于检查 Gateway 状态、查找和调用工具、排查故障、更新软件，以及安装 Marketplace 扩展。
+公开的 [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) 为 Agent 提供操作指南。[`dccmcp`](https://github.com/dcc-mcp/dcc-mcp-cli#install) 用于检查 Gateway 状态、查找和调用工具、排查故障、更新软件，以及安装 Marketplace 扩展。
 
 首次使用还需要配置 CLI、Gateway 和目标应用的适配器。具体步骤见
 [快速开始](https://dcc-mcp.github.io/dcc-mcp-core/zh/guide/getting-started)；先检查机器上已有的安装，再补齐缺少的组件。
@@ -78,8 +78,8 @@ npx --yes skills@1.5.23 update -g -y
 DCC-MCP CLI 需要单独检查；确认后再应用经过验证的更新：
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
 OpenClaw 与 ClawHub 直接安装会记录各自的来源和更新方式，详见
@@ -108,14 +108,14 @@ OpenClaw 与 ClawHub 直接安装会记录各自的来源和更新方式，详�
 
 ```bash
 # 确认 Gateway 和已连接 Host。
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # 缩小搜索范围，然后严格遵循返回的 next_step。
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # 使用经过验证的参数执行返回的 tool slug。
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 不要猜测工具名称，也不要一次加载全部后端 Schema。先搜索，再执行 `next_step` 指定的 `load` 或 `describe`。
@@ -125,8 +125,8 @@ dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
 保留失败调用的 `request_id`，再使用 CLI 内置证据路径：
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 然后通过相同的搜索流程发现 `dcc_feedback__report`。分享前检查并清理报告中的敏感信息；创建外部 Issue 仍需用户授权。

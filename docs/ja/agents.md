@@ -6,7 +6,7 @@ pageClass: route-page
 
 # エージェントの導入と最初の接続
 
-公開されている [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) にエージェントの操作手順がまとまっています。`dcc-mcp-cli` で Gateway の状態確認、ツール検索、型付きの呼び出し、診断、更新、Marketplace からのインストールを行えます。
+公開されている [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp) にエージェントの操作手順がまとまっています。[`dccmcp`](https://github.com/dcc-mcp/dcc-mcp-cli#install) で Gateway の状態確認、ツール検索、型付きの呼び出し、診断、更新、Marketplace からのインストールを行えます。
 
 初回は CLI、Gateway、対象アプリケーションのアダプタが必要です。[クイックスタート](https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started) に沿って導入状況を調べ、不足しているものを追加してください。
 
@@ -71,8 +71,8 @@ npx --yes skills@1.5.23 update -g -y
 DCC-MCP CLIを別途確認し、その後、同意が得られた場合にのみ、更新プログラムを適用してください。
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
 OpenClawや直接ClawHubを利用する場合、それぞれ独自の記録されたソースや更新コマンドを使用します。詳細は[Keep installed Skills current](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current)をご覧ください。無人での更新時に `--force`オプションを追加しないでください。固定されているスキルや、ローカルで変更されたスキルは、確認のために停止されるべきです。
@@ -99,14 +99,14 @@ dcc-mcpスキルを使って、DCCタスクを<説明>してください。シ�
 
 ```bash
 # Confirm the gateway and connected hosts.
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # Search narrowly, then follow the returned next_step.
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # Execute the returned tool slug with validated arguments.
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 ツールの名前を推測したり、すべてのバックエンドスキーマを読み込んだりしないでください。まず検索を行い、その後、`next_step`に記載されている`load`や`describe`のステップを実行してください。
@@ -116,8 +116,8 @@ dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
 失敗した呼び出しから得られた`request_id`を保持しておきます。CLIの内蔵の証拠パスを使用してください。
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 その後、同じ検索ワークフローを通じて`dcc_feedback__report`を見つけ出します。報告書を共有する前に、その内容を確認し、必要な部分を編集してください。外部の問題を作成するには、依然としてユーザーの承認が必要です。

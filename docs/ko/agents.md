@@ -6,7 +6,7 @@ pageClass: route-page
 
 # 에이전트 설치 및 첫 연결
 
-공개 [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp)에 에이전트가 따라야 할 작업 절차가 담겨 있습니다. `dcc-mcp-cli`로 Gateway 상태 확인, 도구 검색, 타입이 지정된 호출, 진단, 업데이트, Marketplace 설치를 수행할 수 있습니다.
+공개 [`dcc-mcp` Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/main/plugins/dcc-mcp/skills/dcc-mcp)에 에이전트가 따라야 할 작업 절차가 담겨 있습니다. [`dccmcp`](https://github.com/dcc-mcp/dcc-mcp-cli#install)로 Gateway 상태 확인, 도구 검색, 타입이 지정된 호출, 진단, 업데이트, Marketplace 설치를 수행할 수 있습니다.
 
 처음 연결하려면 CLI, Gateway, 대상 앱의 어댑터가 필요합니다. [빠른 시작](https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started)을 따라 이미 설치된 구성요소를 확인한 뒤 빠진 항목을 추가하세요.
 
@@ -71,8 +71,8 @@ npx --yes skills@1.5.23 update -g -y
 DCC-MCP CLI를 별도로 확인한 후, 승인을 받은 경우에만 업데이트를 적용해야 합니다.
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
 OpenClaw와 직접적인 ClawHub 설치 방식은 각각 자신만의 녹음된 소스와 업데이트 명령을 사용합니다. 자세한 내용은 [스킬을 최신 상태로 유지하기](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current)를 참조하세요. 무인 업데이트 시 `--force` 옵션을 추가하지 마세요. 고정된 스킬이나 로컬에서 수정된 스킬들은 검토를 위해 중단되어야 합니다.
@@ -99,14 +99,14 @@ dcc-mcp 스킬을 사용하여 <DCC 작업을 설명하세요>. 시스템 상태
 
 ```bash
 # Confirm the gateway and connected hosts.
-dcc-mcp-cli health
-dcc-mcp-cli list
+dccmcp health
+dccmcp list
 
 # Search narrowly, then follow the returned next_step.
-dcc-mcp-cli search --query "create sphere" --dcc-type maya
+dccmcp search --query "create sphere" --dcc-type maya
 
 # Execute the returned tool slug with validated arguments.
-dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
+dccmcp call <tool-slug> --json '{"radius": 2.0}'
 ```
 
 도구의 이름을 추측하지 마시고, 모든 백엔드 스키마를 로드하지 마세요. 먼저 검색을 해보고, 그 다음에 `next_step`에 명시된 “`load`” 또는 “`describe`” 단계를 수행하세요.
@@ -116,8 +116,8 @@ dcc-mcp-cli call <tool-slug> --json '{"radius": 2.0}'
 실패한 호출에서 얻은 `request_id`를 유지해 주세요. CLI의 내장된 증거 경로를 사용하세요.
 
 ```bash
-dcc-mcp-cli doctor
-dcc-mcp-cli stats --status failure
+dccmcp doctor
+dccmcp stats --status failure
 ```
 
 그런 다음, 동일한 검색 워크플로스를 통해 `dcc_feedback__report`를 찾아보세요. 보고서를 공유하기 전에 먼저 그 보고서를 검토하고 내용을 수정해야 합니다. 외부 문제를 생성하려면 여전히 사용자의 권한이 필요합니다.
