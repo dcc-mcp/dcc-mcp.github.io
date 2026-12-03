@@ -131,7 +131,8 @@ dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 Inspect unfamiliar packages before installation. When the exact ID is known,
-install it directly with `--reload`; always obtain user consent before changing local state.
+install it with `--reload` to request a reload; obtain user consent before changing local state.
+Check the reload result and availability: installation does not prove a running DCC loaded the package.
 
 ## Failure and bug-report contract
 

@@ -184,7 +184,7 @@ dccmcp marketplace search --query "<intent>"
 dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
-Search may target workflow terms, package names, tags, categories, or DCC identifiers. Inspect unfamiliar packages before installation. When the exact package ID is known, install and reload the selected DCC's Skill catalog in one command; obtain user consent before installing software or changing local state, then validate availability.
+Search may target workflow terms, package names, tags, categories, or DCC identifiers. Inspect unfamiliar packages before installation. When the exact package ID is known, install it and request a reload of the selected DCC's Skill catalog; obtain user consent before installing software or changing local state. Check the reload result and validate availability: installation alone does not prove that a running DCC loaded the package.
 
 ## Failure analysis, feedback, and bug reporting
 
