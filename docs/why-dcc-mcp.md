@@ -75,21 +75,26 @@ The [Core architecture documentation](https://dcc-mcp.github.io/dcc-mcp-core/gui
 ## CLI, MCP, and REST share one implementation
 
 Shared service code and the typed REST/OpenAPI contract are the implementation.
-`dcc-mcp-cli` calls the Gateway REST API. MCP stays small: `search`,
-`describe`, `load_skill`, and `call` expose the same workflow to MCP-only
-clients. Both routes use the same discovery, validation, routing, policy, and
-call services.
+`dccmcp` uses the Gateway REST API. At Core source revision
+[`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207),
+the Gateway MCP endpoint's `tools/list` advertises four workflow tools:
+`search`, `describe`, `load_skill`, and `call`. MCP clients invoke these through
+`tools/call`; `call` dispatches a selected backend tool without advertising
+every backend action. REST clients use `/v1/search`, `/v1/describe`,
+`/v1/load_skill`, and `/v1/call` or `/v1/call_batch`. Direct adapter MCP servers
+and legacy compatibility routes have their own surfaces. Check the installed
+Core version when relying on a particular surface.
 
 | Consumer | Preferred surface | Requires an AI agent |
 | --- | --- | --- |
 | Artists, TDs, operators, shell scripts, and CI | Typed CLI or REST | No |
 | Studio automation and custom applications | REST with generated OpenAPI clients | No |
-| MCP-only AI IDEs and assistants | Minimal MCP workflow | Yes |
+| MCP-only AI IDEs and assistants | Gateway MCP workflow or direct adapter MCP where supported | Yes |
 | Smart workflow canvases and cloud orchestration | REST/OpenAPI integration; MCP when an agent participates | No |
 
 A pipeline can call REST directly, generate clients from `/v1/openapi.json`,
 or use the CLI in CI and operations. An agent can reach the same capability
-through the thin MCP interface.
+through the Gateway MCP workflow or REST execution interface.
 
 An existing OpenAPI 3.x service can also be mounted as MCP tools. It remains a
 normal REST service and does not need to be rebuilt around AI.
