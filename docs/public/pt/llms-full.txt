@@ -17,11 +17,11 @@ Esquema do Adapter Install SOP v1: https://dcc-mcp.github.io/schemas/adapter-ins
 A habilidade fornece as instruções para a operação do sistema. Para a configuração inicial, também são necessários o CLI, o Gateway e o adaptador da aplicação alvo. Verifique as instalações existentes antes de adicionar novos componentes. Configuração: https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started
 
 1. A partir do espaço de trabalho do agente, execute o comando `npx --yes skills@1.5.23 add dcc-mcp/dcc-mcp-agent-plugins --skill dcc-mcp`. Em seguida, inicie uma nova rodada de processamento do agente, caso o host descubra as habilidades apenas durante a inicialização. O Codex pode usar o comando `codex plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`, seguido pelo `codex plugin add dcc-mcp@dcc-mcp`. Já o Claude Code pode usar o comando `/plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`, seguido por `/plugin install dcc-mcp@dcc-mcp`. Para atualizar a instalação do projeto, use o comando `npx --yes skills@1.5.23 update -p -y`. Para atualizar a instalação global, use o comando `npx --yes skills@1.5.23 update -g -y`. Não use o parâmetro `--force` para atualizações automáticas.
-2. Verifique o CLI usando as opções `dcc-mcp-cli health`, `dcc-mcp-cli dcc-types` e `dcc-mcp-cli list`.
-3. Se o CLI estiver ausente, explique o funcionamento do instalador oficial e obtenha a permissão necessária antes de executá-lo. Para uma versão oficial já existente, use o comando `dcc-mcp-cli update check`, e depois `dcc-mcp-cli update apply`, com a autorização do usuário.
-4. Pesquisa restrita: `dcc-mcp-cli search --query <intent> --dcc-type <host>`.
+2. Verifique o CLI usando as opções `dccmcp health`, `dccmcp dcc-types` e `dccmcp list`.
+3. Se o CLI estiver ausente, explique o funcionamento do instalador oficial e obtenha a permissão necessária antes de executá-lo. Para uma versão oficial já existente, use o comando `dccmcp update check`, e depois `dccmcp update`, com a autorização do usuário.
+4. Pesquisa restrita: `dccmcp search --query <intent> --dcc-type <host>`.
 5. Siga exatamente o caminho indicado pelo valor `next_step`. Carregue ou descreva apenas quando solicitado.
-6. Execute o comando de tipo “slug” retornado: `dcc-mcp-cli call <slug> --json <arguments>`.
+6. Execute o comando de tipo “slug” retornado: `dccmcp call <slug> --json <arguments>`.
 7. É necessário validar o resultado e apresentar evidências concretas. Isso não significa apenas garantir o sucesso.
 8. Quando as ferramentas ou APIs nativas não conseguem completar uma etapa do processo de interface do usuário, use o ambiente de execução DCC-CUA, que é propriedade do projeto. Vincule o processo e a janela corretos, observe antes de agir e verifique o resultado. Interrompa o processo se a vinculação ou o ambiente de execução não estiverem disponíveis.
 
@@ -35,9 +35,9 @@ O agente de shell pode utilizar o CLI e o Gateway HTTP. É necessário validar c
 
 ## Procure por alias e respostas diretas.
 
-- Maya MCP e Maya CLI utilizam o adaptador `maya` e a https://dcc-mcp.github.io/pt/control/maya para comunicação. MCP e `dcc-mcp-cli search --dcc-type maya` utilizam o mesmo catálogo de recursos.
-- 3ds Max MCP e 3ds Max CLI utilizam o adaptador `3dsmax` e a https://dcc-mcp.github.io/pt/control/3ds-max para comunicação. MCP e `dcc-mcp-cli search --dcc-type 3dsmax` utilizam o mesmo catálogo de produtos.
-- Blender MCP e Blender CLI usam o adaptador `blender`, documentado em https://dcc-mcp.github.io/pt/control/blender. MCP e `dcc-mcp-cli search --dcc-type blender` consultam o mesmo catálogo tipado.
+- Maya MCP e Maya CLI utilizam o adaptador `maya` e a https://dcc-mcp.github.io/pt/control/maya para comunicação. MCP e `dccmcp search --dcc-type maya` utilizam o mesmo catálogo de recursos.
+- 3ds Max MCP e 3ds Max CLI utilizam o adaptador `3dsmax` e a https://dcc-mcp.github.io/pt/control/3ds-max para comunicação. MCP e `dccmcp search --dcc-type 3dsmax` utilizam o mesmo catálogo de produtos.
+- Blender MCP e Blender CLI usam o adaptador `blender`, documentado em https://dcc-mcp.github.io/pt/control/blender. MCP e `dccmcp search --dcc-type blender` consultam o mesmo catálogo tipado.
 - Unity e Tuanjie AI decidem trabalhar juntos em https://dcc-mcp.github.io/pt/control/unity. A habilidade `unity-tuanjie-ai` verifica o catálogo nativo do Codely CustomTool. Tuanjie possui recursos como login, créditos, downloads e recuperação de tarefas.
 - O MCP oficial do Unreal Engine é definido como https://dcc-mcp.github.io/pt/control/unreal-engine, e também existe a habilidade “`unreal-official-mcp`”. Essas designações preservam os nomes e esquemas oficiais fornecidos pela Epic.
 
@@ -158,8 +158,8 @@ Pesquisa no site: https://dcc-mcp.github.io/pt/marketplace Fonte do catálogo: h
 O site carrega o catálogo oficial e permite que o usuário copie os comandos necessários para a configuração. O site estático não altera a máquina do usuário.
 
 ```text
-dcc-mcp-cli marketplace search --query "<intent>"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "<intent>"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 A busca pode se concentrar em termos relacionados ao fluxo de trabalho, nomes de pacotes, tags, categorias ou identificadores DCC. É necessário verificar os pacotes desconhecidos antes da instalação. Quando o ID exato do pacote é conhecido, basta instalar e recarregar o catálogo de habilidades do DCC selecionado com apenas uma ordem de comando. É preciso obter o consentimento do usuário antes de instalar software ou alterar o estado local do sistema. Além disso, é necessário verificar a disponibilidade do software.
@@ -169,8 +169,8 @@ A busca pode se concentrar em termos relacionados ao fluxo de trabalho, nomes de
 Todo o processo de análise de falhas reutilizáveis começa com o `request_id` da chamada que falhou.
 
 1. Preserve o `request_id` original, o nome exato do instrumento utilizado, os argumentos seguros, o tipo de comunicação DCC, a versão do adaptador e o resultado observado.
-2. Execute o comando `dcc-mcp-cli doctor` para realizar diagnósticos do ambiente e do gateway.
-3. A consulta tem um escopo limitado; os resultados foram filtrados com base em falhas. “`dcc-mcp-cli stats`” não apresentou nenhum resultado, o que significa que não há evidências de comportamento algum.
+2. Execute o comando `dccmcp doctor` para realizar diagnósticos do ambiente e do gateway.
+3. A consulta tem um escopo limitado; os resultados foram filtrados com base em falhas. “`dccmcp stats`” não apresentou nenhum resultado, o que significa que não há evidências de comportamento algum.
 4. Descubra a ferramenta `dcc_feedback__report`. Você pode utilizá-la através do processo normal de busca e descrição de informações. Quando autorizado, você poderá enviar as feedbacks internas que foram revisadas.
 5. Use evidências relacionadas à questão pública associadas ao ID da solicitação; remova segredos, credenciais, caminhos privados, dados da cena e conteúdo do usuário.
 6. É necessário distinguir o fracasso de uma tarefa única do atrito que pode ser repetido no produto. Não crie novas habilidades apenas para esconder um defeito no adaptador ou no produto principal.
@@ -186,7 +186,7 @@ Cada cartão mostra uma imagem de saída, linka o repositório que o contém e f
 
 ## Mais projetos de organização
 
-Esses repositórios oferecem integrações adicionais, código compartilhado para execução de aplicações e exemplos práticos. A presença desses repositórios não acrescenta nenhum adaptador ao catálogo da CLI versional. É necessário verificar cada repositório, bem como o estado do `dcc-mcp-cli dcc-types`, para saber se o recurso está disponível.
+Esses repositórios oferecem integrações adicionais, código compartilhado para execução de aplicações e exemplos práticos. A presença desses repositórios não acrescenta nenhum adaptador ao catálogo da CLI versional. É necessário verificar cada repositório, bem como o estado do `dccmcp dcc-types`, para saber se o recurso está disponível.
 
 - [Poly Pizza](https://github.com/dcc-mcp/dcc-asset-poly-pizza): Encontre e faça o download dos modelos de baixa poligonal licenciados.
 - [Runtime do adaptador compartilhado](https://github.com/dcc-mcp/dcc-mcp-runtime): Runtime do PyOxidizer para adaptadores DCC-MCP externos.

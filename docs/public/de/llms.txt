@@ -47,7 +47,7 @@ Installieren Sie das native Plugin von Claude Code: `/plugin marketplace add dcc
 
 Die Fähigkeit bietet eine Anleitung zur Bedienung. Für die Erstinstallation sind außerdem die CLI, der Gateway sowie der Adapter der Zielanwendung erforderlich. Überprüfen Sie zunächst die vorhandenen Installationen, bevor Sie weitere Komponenten hinzufügen. Einrichtung: https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started
 
-Updateen Sie das Projekt-Skills mit `npx --yes skills@1.5.23 update -p -y`. Für die globale Installation verwenden Sie `npx --yes skills@1.5.23 update -g -y`. Überprüfen Sie den Zustand des Projekts mit `dcc-mcp-cli update check`. Führen Sie `dcc-mcp-cli update apply` aus, nur nachdem der Benutzer die lokale Änderung genehmigt hat. Fügen Sie bei den Updates von Skill keine `--force`-Option hinzu.
+Updateen Sie das Projekt-Skills mit `npx --yes skills@1.5.23 update -p -y`. Für die globale Installation verwenden Sie `npx --yes skills@1.5.23 update -g -y`. Überprüfen Sie den Zustand des Projekts mit `dccmcp update check`. Führen Sie `dccmcp update` aus, nur nachdem der Benutzer die lokale Änderung genehmigt hat. Fügen Sie bei den Updates von Skill keine `--force`-Option hinzu.
 
 ## Suchen nach Aliasnamen und direkten Antworten.
 
@@ -110,11 +110,11 @@ DCC-MCP Core 0.20.39 berichtet über 38 Adapter, die im Katalog aufgeführt sind
 - [Wwise](https://dcc-mcp.github.io/de/control/wwise)
 - [ZBrush](https://dcc-mcp.github.io/de/control/zbrush)
 
-Die Liste der öffentlichen Guides umfasst 46 Anwendungen und Pipeline-Objekte: 38 Adapter-Identifikatoren, die im Katalog aufgeführt sind; eine gemeinsame Office-Route; sechs Integrationen, die außerhalb des Katalogs veröffentlicht wurden; sowie eine „Marketplace-Skill“. Überprüfen Sie vor der Nutzung den Inhalt von `dcc-mcp-cli dcc-types` sowie den dazugehörigen Repository.
+Die Liste der öffentlichen Guides umfasst 46 Anwendungen und Pipeline-Objekte: 38 Adapter-Identifikatoren, die im Katalog aufgeführt sind; eine gemeinsame Office-Route; sechs Integrationen, die außerhalb des Katalogs veröffentlicht wurden; sowie eine „Marketplace-Skill“. Überprüfen Sie vor der Nutzung den Inhalt von `dccmcp dcc-types` sowie den dazugehörigen Repository.
 
 ## Weitere Organisationsthemen
 
-Diese Repositories bieten zusätzliche Integrationen, gemeinsam genutzten Code sowie Beispiele. Ihr Vorhandensein führt dazu, dass ein veröffentlichter Adapter nicht in den versionskontrollierten CLI-Katalog aufgenommen wird. Überprüfen Sie daher jeden einzelnen Repository sowie `dcc-mcp-cli dcc-types` auf die Verfügbarkeit des entsprechenden Adapters.
+Diese Repositories bieten zusätzliche Integrationen, gemeinsam genutzten Code sowie Beispiele. Ihr Vorhandensein führt dazu, dass ein veröffentlichter Adapter nicht in den versionskontrollierten CLI-Katalog aufgenommen wird. Überprüfen Sie daher jeden einzelnen Repository sowie `dccmcp dcc-types` auf die Verfügbarkeit des entsprechenden Adapters.
 
 - [Poly Pizza](https://github.com/dcc-mcp/dcc-asset-poly-pizza): Finden und herunterladen Sie lizenzierte, low-poly-Modelle.
 - [Gemeinsam genutzte Adapter-Laufzeitumgebung](https://github.com/dcc-mcp/dcc-mcp-runtime): Die Laufzeitumgebung von PyOxidizer für externe DCC-MCP-Adapter.
@@ -125,15 +125,15 @@ Diese Repositories bieten zusätzliche Integrationen, gemeinsam genutzten Code s
 ## Marktplatz-CLI-Kontrakt
 
 ```text
-dcc-mcp-cli marketplace search --query "rigging"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "rigging"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 Überprüfen Sie die unbekannten Pakete vor der Installation. Wenn die genaue ID bekannt ist, installieren Sie das Paket direkt mit dem Befehl `--reload`. Erhalten Sie immer die Zustimmung des Benutzers, bevor Sie den lokalen Zustand ändern.
 
 ## Fehler und Fehlerberichte – Vertrag
 
-Bewahren Sie die `request_id` des fehlgeschlagenen Anrufs auf. Führen Sie `dcc-mcp-cli doctor` aus, überprüfen Sie die nach Fehlern gefilterten Daten in `dcc-mcp-cli stats`. Erst anschließend können Sie `dcc_feedback__report` nutzen. Überprüfen Sie die öffentlichen Beweise vor der Weitergabe – und erstellen Sie niemals externe Probleme ohne die ausdrückliche Zustimmung des Benutzers.
+Bewahren Sie die `request_id` des fehlgeschlagenen Anrufs auf. Führen Sie `dccmcp doctor` aus, überprüfen Sie die nach Fehlern gefilterten Daten in `dccmcp stats`. Erst anschließend können Sie `dcc_feedback__report` nutzen. Überprüfen Sie die öffentlichen Beweise vor der Weitergabe – und erstellen Sie niemals externe Probleme ohne die ausdrückliche Zustimmung des Benutzers.
 
 ## Vollständige, für Maschinen leicht verständliche Anleitung
 

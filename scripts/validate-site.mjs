@@ -786,7 +786,7 @@ for (const llms of llmsFiles) {
   if (!llms.includes(installSopSchemaUrl)) {
     throw new Error('An llms file is missing the canonical Adapter Install SOP v1 schema')
   }
-  for (const phrase of ['Core 0.20.39', '38 ', 'SpeedTree', 'Tracy', 'dcc-mcp-cli update check', 'skills@1.5.23 update']) {
+  for (const phrase of ['Core 0.20.39', '38 ', 'SpeedTree', 'Tracy', 'dccmcp update', 'skills@1.5.23 update']) {
     if (!llms.includes(phrase)) throw new Error(`An llms file is missing the current release or update contract: ${phrase}`)
   }
   for (const phrase of ['Maya MCP', '3ds Max MCP', 'Blender MCP', 'Maya CLI', '3ds Max CLI', 'Blender CLI', 'Tuanjie AI']) {

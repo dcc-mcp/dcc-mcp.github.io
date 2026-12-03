@@ -17,11 +17,11 @@ GitHub 조직: <https://github.com/dcc-mcp>
 이 스킬은 사용 방법을 안내해줍니다. 처음으로 설정하려면 CLI, 게이트웨이, 그리고 대상 애플리케이션의 어댑터도 필요합니다. 새로운 구성 요소를 추가하기 전에, 이미 설치된 구성 요소들이 있는지 먼저 확인해야 합니다. 설정 방법: <https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started>
 
 1. Agent 작업 공간에서 `npx --yes skills@1.5.23 add dcc-mcp/dcc-mcp-agent-plugins --skill dcc-mcp`를 실행합니다. 그리고, 호스트가 Skills를 시작 시에만 발견하는 경우에는 새로운 에이전트가 시작됩니다. Codex에서는 `codex plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`를 사용하고, 그 후에 `codex plugin add dcc-mcp@dcc-mcp`를 실행합니다. Claude Code에서는 `/plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`를 사용하고, 그 후에 `/plugin install dcc-mcp@dcc-mcp`를 실행합니다. 프로젝트의 설치를 업데이트하려면 `npx --yes skills@1.5.23 update -p -y`를 사용합니다. 전역 설치를 업데이트하려면 `npx --yes skills@1.5.23 update -g -y`를 사용합니다. unattended 업데이트를 위해 `--force` 옵션을 추가하지 마세요.
-2. `dcc-mcp-cli health`, `dcc-mcp-cli dcc-types`, 그리고 `dcc-mcp-cli list` 명령을 사용하여 CLI의 상태를 확인해 보세요.
-3. 만약 CLI가 없다면, 공식적인 설치 프로그램을 사용해야 하며, 실행하기 전에 반드시 허가를 받아야 합니다. 이미 존재하는 공식 버전의 경우, `dcc-mcp-cli update check`를 사용하여 업데이트를 확인한 후, 동의를 얻은 다음 `dcc-mcp-cli update apply`를 실행해야 합니다.
-4. 좁은 범위로 검색하기 위해 다음 명령을 사용합니다: `dcc-mcp-cli search --query <intent> --dcc-type <host>`.
+2. `dccmcp health`, `dccmcp dcc-types`, 그리고 `dccmcp list` 명령을 사용하여 CLI의 상태를 확인해 보세요.
+3. 만약 CLI가 없다면, 공식적인 설치 프로그램을 사용해야 하며, 실행하기 전에 반드시 허가를 받아야 합니다. 이미 존재하는 공식 버전의 경우, `dccmcp update check`를 사용하여 업데이트를 확인한 후, 동의를 얻은 다음 `dccmcp update`를 실행해야 합니다.
+4. 좁은 범위로 검색하기 위해 다음 명령을 사용합니다: `dccmcp search --query <intent> --dcc-type <host>`.
 5. 반환된 `next_step`을 그대로 따라가세요. 요청이 있을 때만 데이터를 로드하거나 설명해 주세요.
-6. 도구 검색에서 반환된 식별자를 사용해 `dcc-mcp-cli call <slug> --json <arguments>`를 실행하세요.
+6. 도구 검색에서 반환된 식별자를 사용해 `dccmcp call <slug> --json <arguments>`를 실행하세요.
 7. 결과를 검증하고, 구체적인 증거를 제시해야 합니다. 단순히 성공을 명령하는 것만으로는 충분하지 않습니다.
 8. 네이티브 도구나 API가 UI 단계를 완료할 수 없는 경우, 프로젝트에서 제공하는 DCC-CUA 런타임을 사용해야 합니다. 정확한 프로세스와 창을 연결한 후, 그 결과를 확인해야 합니다. 만약 해당 런타임이 사용할 수 없다면, 즉시 중단하고 문제를 보고해야 합니다.
 
@@ -35,9 +35,9 @@ GitHub 조직: <https://github.com/dcc-mcp>
 
 ## 다른 이름이나 직접적인 답변을 찾아보세요.
 
-- Maya MCP와 Maya CLI는 `maya` 어댑터와 <https://dcc-mcp.github.io/ko/control/maya>을 사용합니다. MCP와 `dcc-mcp-cli search --dcc-type maya`는 동일한 카탈로그를 사용합니다.
-- 3ds Max MCP와 3ds Max CLI는 모두 `3dsmax` 어댑터와 <https://dcc-mcp.github.io/ko/control/3ds-max>을 사용합니다. MCP와 `dcc-mcp-cli search --dcc-type 3dsmax`는 동일한 카탈로그를 사용합니다.
-- Blender MCP와 Blender CLI는 `blender` 어댑터와 <https://dcc-mcp.github.io/ko/control/blender>을 사용합니다. MCP와 `dcc-mcp-cli search --dcc-type blender`도 동일한 카탈로그를 사용합니다.
+- Maya MCP와 Maya CLI는 `maya` 어댑터와 <https://dcc-mcp.github.io/ko/control/maya>을 사용합니다. MCP와 `dccmcp search --dcc-type maya`는 동일한 카탈로그를 사용합니다.
+- 3ds Max MCP와 3ds Max CLI는 모두 `3dsmax` 어댑터와 <https://dcc-mcp.github.io/ko/control/3ds-max>을 사용합니다. MCP와 `dccmcp search --dcc-type 3dsmax`는 동일한 카탈로그를 사용합니다.
+- Blender MCP와 Blender CLI는 `blender` 어댑터와 <https://dcc-mcp.github.io/ko/control/blender>을 사용합니다. MCP와 `dccmcp search --dcc-type blender`도 동일한 카탈로그를 사용합니다.
 - Unity와 Tuanjie AI는 <https://dcc-mcp.github.io/ko/control/unity>을 결정했습니다. `unity-tuanjie-ai` 스킬은 Codely CustomTool의 내장 기능들을 검사합니다. Tuanjie는 로그인, 크레딧, 다운로드, 그리고 작업 복구 기능을 가지고 있습니다.
 - Unreal Engine의 공식적인 MCP는 <https://dcc-mcp.github.io/ko/control/unreal-engine>으로 설정됩니다. 또한, `unreal-official-mcp`라는 스킬도 존재합니다. 이 스킬을 통해 에픽 게임즈의 공식적인 도구명과 구조를 유지할 수 있습니다.
 
@@ -160,8 +160,8 @@ GitHub 조직: <https://github.com/dcc-mcp>
 이 웹사이트는 공식 카탈로그를 제공하며, 사용자가 설정 프로세스를 복사하거나 정확한 CLI 명령을 입력할 수 있도록 해줍니다. 이 정적 웹사이트는 사용자의 컴퓨터에 아무런 변화도 주지 않습니다.
 
 ```text
-dcc-mcp-cli marketplace search --query "<intent>"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "<intent>"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 검색은 워크플로우 관련 용어, 패키지 이름, 태그, 카테고리, 또는 DCC 식별자 등을 대상으로 할 수 있습니다. 설치하기 전에 익숙하지 않은 패키지들은 반드시 확인해야 합니다. 정확한 패키지 ID가 알려져 있다면, 한 번의 명령어로 선택된 DCC의 스킬 카탈로그를 설치하고 다시 로드할 수 있습니다. 소프트웨어를 설치하거나 로컬 상태를 변경하기 전에는 반드시 사용자의 동의를 얻어야 하며, 그 후에는 해당 소프트웨어가 사용 가능한지 확인해야 합니다.
@@ -171,8 +171,8 @@ dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
 모든 재사용 가능한 장애 분석은, 실패한 호출의 `request_id`부터 시작됩니다.
 
 1. 원래의 `request_id`, 정확한 도구의 이름, 안전한 인수들, DCC 타입, 어댑터 버전, 그리고 관찰된 결과를 그대로 유지해야 합니다.
-2. `dcc-mcp-cli doctor`를 실행하여 환경 및 게이트웨이의 상태를 확인하세요.
-3. 질문의 범위가 좁고, 실패 사례만을 필터링한 `dcc-mcp-cli stats` 결과입니다. 호출 수가 0이라는 것은, 어떤 행동적 증거도 없다는 것을 의미합니다.
+2. `dccmcp doctor`를 실행하여 환경 및 게이트웨이의 상태를 확인하세요.
+3. 질문의 범위가 좁고, 실패 사례만을 필터링한 `dccmcp stats` 결과입니다. 호출 수가 0이라는 것은, 어떤 행동적 증거도 없다는 것을 의미합니다.
 4. `dcc_feedback__report`라는 도구를 일반적인 검색/설명 과정을 통해 찾아보세요. 승인된 경우에는 검토된 내부 피드백을 제출할 수 있습니다.
 5. 요청 ID와 관련된 공개된 보안 정보를 사용하세요. 비밀번호, 인증 정보, 개인 정보, 장면 데이터, 사용자 콘텐츠 등은 모두 제거해야 합니다.
 6. 단일한 작업의 실패와, 반복적으로 발생하는 제품의 문제를 구분해야 합니다. 어댑터나 코어 부품의 결함을 숨기기 위해 새로운 스킬을 만들어서는 안 됩니다.
@@ -188,7 +188,7 @@ dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
 
 ## 더 많은 조직 관련 프로젝트들
 
-이러한 저장소들은 추가적인 통합 기능, 공유되는 런타임 코드, 그리고 예제들도 제공합니다. 이러한 저장소들이 존재한다고 해서, 버전 관리된 CLI 카탈로그에 새로운 어댑터가 추가되는 것은 아닙니다. 각 저장소와 `dcc-mcp-cli dcc-types`를 확인하여 사용 가능 여부를 확인해 주세요.
+이러한 저장소들은 추가적인 통합 기능, 공유되는 런타임 코드, 그리고 예제들도 제공합니다. 이러한 저장소들이 존재한다고 해서, 버전 관리된 CLI 카탈로그에 새로운 어댑터가 추가되는 것은 아닙니다. 각 저장소와 `dccmcp dcc-types`를 확인하여 사용 가능 여부를 확인해 주세요.
 
 - [폴리 피자](https://github.com/dcc-mcp/dcc-asset-poly-pizza): 라이선스가 부여된 저해상도 모델들을 찾아서 다운로드할 수 있습니다.
 - [공유 어댑터 런타임](https://github.com/dcc-mcp/dcc-mcp-runtime): 외부 DCC-MCP 어댑터를 위한 PyOxidizer 런타임입니다.

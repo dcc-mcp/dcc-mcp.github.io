@@ -47,7 +47,7 @@ Installation du plugin natif de Claude Code : `>`/plugin marketplace add dcc-mcp
 
 La compétence fournie une méthode de manipulation. La configuration initiale nécessite également l’utilisation de l’interface CLI, du Gateway, ainsi que de l’adaptateur de l’application cible. Vérifiez donc les installations existantes avant d’ajouter des composants supplémentaires. Configuration : https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started
 
-Actualisez le projet Skill en utilisant `npx --yes skills@1.5.23 update -p -y`, ou pour une installation globale, utilisez `npx --yes skills@1.5.23 update -g -y`. Vérifiez l’état du système via la CLI avec `dcc-mcp-cli update check`. Exécutez `dcc-mcp-cli update apply` uniquement après que l’utilisateur ait approuvé le changement local. Ne utilisez pas le paramètre `--force` lors des mises à jour automatiques du projet Skill.
+Actualisez le projet Skill en utilisant `npx --yes skills@1.5.23 update -p -y`, ou pour une installation globale, utilisez `npx --yes skills@1.5.23 update -g -y`. Vérifiez l’état du système via la CLI avec `dccmcp update check`. Exécutez `dccmcp update` uniquement après que l’utilisateur ait approuvé le changement local. Ne utilisez pas le paramètre `--force` lors des mises à jour automatiques du projet Skill.
 
 ## Cherchez les alias et les réponses directes.
 
@@ -110,11 +110,11 @@ DCC-MCP Core 0.20.39 indique l’installation de 38 adaptateurs listés dans le 
 - [Wwise](https://dcc-mcp.github.io/fr/control/wwise)
 - [ZBrush](https://dcc-mcp.github.io/fr/control/zbrush)
 
-L’inventaire du guide public couvre 46 applications et pipelines : 38 identifiants d’adaptateurs listés dans le catalogue, un itinéraire partagé, six integrations publiées indépendamment en dehors du catalogue, ainsi qu’une compétence proposée sur le Marketplace. Veuillez consulter `dcc-mcp-cli dcc-types` et le dépôt de données lié avant de procéder à l’opération.
+L’inventaire du guide public couvre 46 applications et pipelines : 38 identifiants d’adaptateurs listés dans le catalogue, un itinéraire partagé, six integrations publiées indépendamment en dehors du catalogue, ainsi qu’une compétence proposée sur le Marketplace. Veuillez consulter `dccmcp dcc-types` et le dépôt de données lié avant de procéder à l’opération.
 
 ## Plus de projets d’organisation
 
-Ces dépôts fournissent des integrations supplémentaires, du code partagé pour le runtime, ainsi que des exemples d’utilisation. Leur présence ici ne signifie pas pour autant que l’adaptateur est disponible dans le catalogue de la CLI versionnée. Il est donc nécessaire de vérifier chaque dépôt, ainsi que le fichier `dcc-mcp-cli dcc-types`, pour savoir s’il est disponible.
+Ces dépôts fournissent des integrations supplémentaires, du code partagé pour le runtime, ainsi que des exemples d’utilisation. Leur présence ici ne signifie pas pour autant que l’adaptateur est disponible dans le catalogue de la CLI versionnée. Il est donc nécessaire de vérifier chaque dépôt, ainsi que le fichier `dccmcp dcc-types`, pour savoir s’il est disponible.
 
 - [Poly Pizza](https://github.com/dcc-mcp/dcc-asset-poly-pizza) : Trouvez et téléchargez des modèles en format low-poly, qui sont libres d’utilisation.
 - [Lancement partagé de l’adaptateur](https://github.com/dcc-mcp/dcc-mcp-runtime) : Lancement de PyOxidizer pour les adaptateurs DCC-MCP externes.
@@ -125,15 +125,15 @@ Ces dépôts fournissent des integrations supplémentaires, du code partagé pou
 ## Contrat de Marketplace CLI
 
 ```text
-dcc-mcp-cli marketplace search --query "rigging"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "rigging"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 Vérifiez les paquets inconnus avant leur installation. Lorsque l’identifiant exact est connu, installez-le directement en utilisant le commande `--reload`. Assurez-vous toujours de obtenir le consentement de l’utilisateur avant de modifier l’état local du système.
 
 ## Contrat de rapport des erreurs et des échecs
 
-Préserve le `request_id` de la tentative d’exécution échouée. Exécute `dcc-mcp-cli doctor`, examine les données filtrées pour les erreurs dans `dcc-mcp-cli stats`, puis découvre et utilise `dcc_feedback__report`. Vérifie les preuves publiques avant de les partager, et ne crée jamais de problèmes externes sans l’autorisation explicite de l’utilisateur.
+Préserve le `request_id` de la tentative d’exécution échouée. Exécute `dccmcp doctor`, examine les données filtrées pour les erreurs dans `dccmcp stats`, puis découvre et utilise `dcc_feedback__report`. Vérifie les preuves publiques avant de les partager, et ne crée jamais de problèmes externes sans l’autorisation explicite de l’utilisateur.
 
 ## Guide entièrement lisible par machine
 

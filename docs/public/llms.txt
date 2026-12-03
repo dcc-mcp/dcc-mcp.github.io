@@ -46,7 +46,9 @@ Claude Code native plugin install: `/plugin marketplace add dcc-mcp/dcc-mcp-agen
 
 The Skill provides the operating guide. First-time setup also requires the CLI, Gateway, and target application's adapter; check existing installations before adding components. Setup: https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started
 
-Update the project Skill with `npx --yes skills@1.5.23 update -p -y` or the global installation with `npx --yes skills@1.5.23 update -g -y`. Check the CLI with `dcc-mcp-cli update check`; run `dcc-mcp-cli update apply` only after the user approves the local change. Do not add `--force` to unattended Skill updates.
+The standalone CLI's primary command is `dccmcp`; `dcc-mcp-cli` remains a compatibility entry point in distributions that include it. Installation: https://github.com/dcc-mcp/dcc-mcp-cli#install
+
+Update the project Skill with `npx --yes skills@1.5.23 update -p -y` or the global installation with `npx --yes skills@1.5.23 update -g -y`. Check the CLI with `dccmcp update check`; `dccmcp update` checks, downloads and stages an update for a later eligible launch. It does not restart a running server or host. Do not add `--force` to unattended Skill updates.
 
 ## Search aliases and direct answers
 
@@ -109,11 +111,11 @@ DCC-MCP Core 0.20.39 reports 38 catalog-listed adapter `dcc-types` (`3dsmax`, `a
 - [Wwise](https://dcc-mcp.github.io/control/wwise)
 - [ZBrush](https://dcc-mcp.github.io/control/zbrush)
 
-The public guide inventory covers 46 applications and pipelines: 38 catalog-listed adapter identifiers, one shared Office route, six independently released integrations outside the catalog, and one Marketplace Skill. Check `dcc-mcp-cli dcc-types` and the linked repository before operating.
+The public guide inventory covers 46 applications and pipelines: 38 catalog-listed adapter identifiers, one shared Office route, six independently released integrations outside the catalog, and one Marketplace Skill. Check `dccmcp dcc-types` and the linked repository before operating.
 
 ## More organization projects
 
-These repositories provide additional integrations, shared runtime code, and examples. Their presence here does not add a released adapter to the versioned CLI catalog above; check each repository and `dcc-mcp-cli dcc-types` for availability.
+These repositories provide additional integrations, shared runtime code, and examples. Their presence here does not add a released adapter to the versioned CLI catalog above; check each repository and `dccmcp dcc-types` for availability.
 
 - [Poly Pizza](https://github.com/dcc-mcp/dcc-asset-poly-pizza): Find and download licensed low-poly models.
 - [Shared adapter runtime](https://github.com/dcc-mcp/dcc-mcp-runtime): PyOxidizer runtime for external DCC-MCP adapters.
@@ -124,8 +126,8 @@ These repositories provide additional integrations, shared runtime code, and exa
 ## Marketplace CLI contract
 
 ```text
-dcc-mcp-cli marketplace search --query "rigging"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "rigging"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 Inspect unfamiliar packages before installation. When the exact ID is known,
@@ -133,7 +135,7 @@ install it directly with `--reload`; always obtain user consent before changing 
 
 ## Failure and bug-report contract
 
-Preserve the failed call's `request_id`. Run `dcc-mcp-cli doctor`, inspect failure-filtered `dcc-mcp-cli stats`, then discover and use `dcc_feedback__report`. Review public-safe evidence before sharing it, and never create an external issue without explicit user authorization.
+Preserve the failed call's `request_id`. Run `dccmcp doctor`, inspect failure-filtered `dccmcp stats`, then discover and use `dcc_feedback__report`. Review public-safe evidence before sharing it, and never create an external issue without explicit user authorization.
 
 ## Full machine-readable guide
 

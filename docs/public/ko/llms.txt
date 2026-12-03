@@ -49,7 +49,7 @@ Codex Native Marketplace를 설치하려면, 다음 명령을 입력해야 합�
 
 이 스킬은 사용 방법을 안내해줍니다. 처음으로 설정하려면 CLI, 게이트웨이, 그리고 대상 애플리케이션의 어댑터도 필요합니다. 새로운 구성 요소를 추가하기 전에, 이미 설치된 구성 요소들이 있는지 먼저 확인해야 합니다. 설정 방법: <https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started>
 
-프로젝트의 스킬을 업데이트하려면 `npx --yes skills@1.5.23 update -p -y`를 사용하세요. 또는 전역 설치를 위해 `npx --yes skills@1.5.23 update -g -y`를 사용할 수도 있습니다. CLI를 확인하려면 `dcc-mcp-cli update check`를 실행하세요. 로컬 변경 사항을 승인한 후에야 `dcc-mcp-cli update apply`를 실행해야 합니다. 무인 스킬 업데이트 시 `--force` 옵션을 사용하지 마세요.
+프로젝트의 스킬을 업데이트하려면 `npx --yes skills@1.5.23 update -p -y`를 사용하세요. 또는 전역 설치를 위해 `npx --yes skills@1.5.23 update -g -y`를 사용할 수도 있습니다. CLI를 확인하려면 `dccmcp update check`를 실행하세요. 로컬 변경 사항을 승인한 후에야 `dccmcp update`를 실행해야 합니다. 무인 스킬 업데이트 시 `--force` 옵션을 사용하지 마세요.
 
 ## 다른 이름이나 직접적인 답변을 찾아보세요.
 
@@ -112,11 +112,11 @@ DCC-MCP Core 0.20.39은 38개의 카탈로그에 등재된 어댑터를 보고�
 - [Wwise](https://dcc-mcp.github.io/ko/control/wwise)
 - [ZBrush](https://dcc-mcp.github.io/ko/control/zbrush)
 
-공개된 가이드 목록에는 46개의 애플리케이션과 파이프라인이 포함되어 있습니다. 그 중 38개는 카탈로그에 등재된 어댑터 식별자이며, 1개는 공유된 오피스 경로입니다. 또한, 카탈로그 외부에서 독립적으로 배포된 6개의 통합 기능과 1개의 마켓플레이스 스킬도 포함되어 있습니다. 사용하기 전에 `dcc-mcp-cli dcc-types`와 관련된 리포지토리를 반드시 확인해 주세요.
+공개된 가이드 목록에는 46개의 애플리케이션과 파이프라인이 포함되어 있습니다. 그 중 38개는 카탈로그에 등재된 어댑터 식별자이며, 1개는 공유된 오피스 경로입니다. 또한, 카탈로그 외부에서 독립적으로 배포된 6개의 통합 기능과 1개의 마켓플레이스 스킬도 포함되어 있습니다. 사용하기 전에 `dccmcp dcc-types`와 관련된 리포지토리를 반드시 확인해 주세요.
 
 ## 더 많은 조직 관련 프로젝트들
 
-이러한 저장소들은 추가적인 통합 기능, 공유되는 런타임 코드, 그리고 예제들도 제공합니다. 이러한 저장소들이 존재한다고 해서, 버전 관리된 CLI 카탈로그에 새로운 어댑터가 추가되는 것은 아닙니다. 각 저장소와 `dcc-mcp-cli dcc-types`를 확인하여 사용 가능 여부를 확인해 주세요.
+이러한 저장소들은 추가적인 통합 기능, 공유되는 런타임 코드, 그리고 예제들도 제공합니다. 이러한 저장소들이 존재한다고 해서, 버전 관리된 CLI 카탈로그에 새로운 어댑터가 추가되는 것은 아닙니다. 각 저장소와 `dccmcp dcc-types`를 확인하여 사용 가능 여부를 확인해 주세요.
 
 - [폴리 피자](https://github.com/dcc-mcp/dcc-asset-poly-pizza): 라이선스가 부여된 저해상도 모델들을 찾아서 다운로드할 수 있습니다.
 - [공유 어댑터 런타임](https://github.com/dcc-mcp/dcc-mcp-runtime): 외부 DCC-MCP 어댑터를 위한 PyOxidizer 런타임입니다.
@@ -127,15 +127,15 @@ DCC-MCP Core 0.20.39은 38개의 카탈로그에 등재된 어댑터를 보고�
 ## 마켓플레이스 CLI 계약
 
 ```text
-dcc-mcp-cli marketplace search --query "rigging"
-dcc-mcp-cli marketplace install <package-name> --dcc <dcc-type> --reload
+dccmcp marketplace search --query "rigging"
+dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
 설치하기 전에, 익숙하지 않은 패키지들을 반드시 점검해야 합니다. 정확한 ID가 알려져 있다면, `--reload` 옵션을 사용하여 직접 설치할 수 있습니다. 하지만 로컬 상태를 변경하기 전에는 반드시 사용자의 동의를 얻어야 합니다.
 
 ## 실패 및 버그 보고 관련 계약
 
-`request_id`을 보존하세요. `dcc-mcp-cli doctor`를 실행하여 오류가 발생한 `dcc-mcp-cli stats`을 확인한 후, `dcc_feedback__report`를 찾아 활용하세요. 공개 가능한 증거를 공유하기 전에 반드시 검토하세요. 또한, 사용자의 명시적인 승인 없이는 외부 문제를 발생시키지 마세요.
+`request_id`을 보존하세요. `dccmcp doctor`를 실행하여 오류가 발생한 `dccmcp stats`을 확인한 후, `dcc_feedback__report`를 찾아 활용하세요. 공개 가능한 증거를 공유하기 전에 반드시 검토하세요. 또한, 사용자의 명시적인 승인 없이는 외부 문제를 발생시키지 마세요.
 
 ## 전체가 기계가 읽을 수 있는 가이드입니다.
 
