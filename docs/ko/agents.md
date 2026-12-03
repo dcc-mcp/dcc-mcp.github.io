@@ -68,12 +68,14 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-DCC-MCP CLI를 별도로 확인한 후, 승인을 받은 경우에만 업데이트를 적용해야 합니다.
+독립 실행형 CLI의 기본 명령은 `dccmcp`이며, `dcc-mcp-cli`는 이를 포함한 배포판에서 호환 진입점으로 유지됩니다. CLI가 없으면 [공식 설치 프로그램](https://github.com/dcc-mcp/dcc-mcp-cli#install)을 실행하기 전에 허가를 받으세요. Linux의 독립 실행형 0.23.0 및 0.23.1 설치는 기존 `--install-dir`을 지정해 먼저 공식 설치 프로그램을 다시 실행하세요. 이전 업데이터가 실행 권한을 제거할 수 있습니다. `dccmcp update`는 업데이트를 확인하고 다운로드하여 이후 적용 가능한 실행을 위해 준비합니다. `dccmcp list` 같은 적용 가능한 일반 명령은 `--no-update-maintenance`가 설정되지 않았다면 준비된 업데이트를 적용합니다. 도움말, 버전, `dccmcp update inspect`, `dccmcp update discover`는 이를 보류합니다. `dccmcp update check`도 시작할 때 이전에 준비된 업데이트를 적용할 수 있으므로, 이 유지 관리를 건너뛰려면 `--no-update-maintenance`를 사용하세요. 업데이트는 실행 중인 `dcc-mcp-server`나 DCC 호스트를 교체하거나 재시작하지 않습니다.
 
 ```bash
 dccmcp update check
 dccmcp update
 ```
+
+설치 전 익숙하지 않은 패키지를 검토하고 로컬 상태를 변경하기 전에 허가를 받으세요. `--reload`는 다시 로드를 요청합니다. 결과와 사용 가능 여부를 확인하세요. 설치 성공만으로 실행 중인 DCC가 패키지를 로드했다고 증명할 수 없습니다.
 
 OpenClaw와 직접적인 ClawHub 설치 방식은 각각 자신만의 녹음된 소스와 업데이트 명령을 사용합니다. 자세한 내용은 [스킬을 최신 상태로 유지하기](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current)를 참조하세요. 무인 업데이트 시 `--force` 옵션을 추가하지 마세요. 고정된 스킬이나 로컬에서 수정된 스킬들은 검토를 위해 중단되어야 합니다.
 

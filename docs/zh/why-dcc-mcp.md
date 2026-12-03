@@ -75,7 +75,7 @@ Gateway REST API；MCP 提供 `search`、`describe`、`load_skill` 和
 校验、路由、策略和调用服务。
 
 
-> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+> Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207) 的 Gateway 契约：`/mcp` 通过 `tools/list` 公布 `search`、`describe`、`load_skill` 和 `call`，并通过 `tools/call` 调用它们。REST 执行使用 `/v1/call` 或 `/v1/call_batch`。后端代理端点具有独立的接口。请核对已安装的 Core 版本。
 
 | 使用方 | 推荐入口 | 是否需要 AI Agent |
 | --- | --- | --- |

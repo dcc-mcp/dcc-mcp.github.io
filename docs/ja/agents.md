@@ -68,12 +68,14 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-DCC-MCP CLIを別途確認し、その後、同意が得られた場合にのみ、更新プログラムを適用してください。
+独立した CLI の主コマンドは `dccmcp` です。`dcc-mcp-cli` は、それを含む配布物では互換用の入口として残ります。CLI がない場合は、[公式インストーラー](https://github.com/dcc-mcp/dcc-mcp-cli#install)を実行する前に許可を得てください。Linux の独立版 0.23.0 または 0.23.1 では、既存の `--install-dir` を指定して先に公式インストーラーを再実行してください。旧アップデーターが実行権限を失わせる場合があります。`dccmcp update` は更新を確認・ダウンロードし、後の対象となる起動のために準備します。`dccmcp list` などの対象となる通常コマンドは、`--no-update-maintenance` が指定されていなければ準備済み更新を適用します。ヘルプ、バージョン、`dccmcp update inspect`、`dccmcp update discover` では適用されず保留されます。`dccmcp update check` も起動時に以前の準備済み更新を適用する場合があります。このメンテナンスを省くには `--no-update-maintenance` を使用してください。更新によって実行中の `dcc-mcp-server` や DCC ホストが置き換えられたり再起動されたりすることはありません。
 
 ```bash
 dccmcp update check
 dccmcp update
 ```
+
+不明なパッケージはインストール前に確認し、ローカル状態を変更する前に許可を得てください。`--reload` は再読み込みを要求します。結果と利用可能性を確認してください。インストール成功だけでは、実行中の DCC がパッケージを読み込んだ証拠にはなりません。
 
 OpenClawや直接ClawHubを利用する場合、それぞれ独自の記録されたソースや更新コマンドを使用します。詳細は[Keep installed Skills current](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current)をご覧ください。無人での更新時に `--force`オプションを追加しないでください。固定されているスキルや、ローカルで変更されたスキルは、確認のために停止されるべきです。
 

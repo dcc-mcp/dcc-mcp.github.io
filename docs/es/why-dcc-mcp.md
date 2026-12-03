@@ -68,7 +68,7 @@ La [documentación de la arquitectura básica](https://dcc-mcp.github.io/dcc-mcp
 El código de servicio compartido y el contrato de REST/OpenAPI son las herramientas de implementación. `dcc-mcp-cli` llama a la API REST del gateway. MCP se mantiene simple: `search`, `describe`, `load_skill` y `call` son funciones que permiten que los clientes que solo utilizan MCP puedan acceder al mismo flujo de trabajo. Ambas rutas utilizan los mismos servicios de descubrimiento, validación, enrutamiento, políticas y llamadas.
 
 
-> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+> Contrato del Gateway en Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` anuncia `search`, `describe`, `load_skill` y `call` mediante `tools/list`; se invocan con `tools/call`. La ejecución REST utiliza `/v1/call` o `/v1/call_batch`. Los endpoints proxy de los backends tienen interfaces independientes. Comprueba la versión de Core instalada.
 
 | Consumidores | Superficie preferida | Requiere la intervención de un agente de inteligencia artificial. |
 | --- | --- | --- |

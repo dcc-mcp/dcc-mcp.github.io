@@ -10,6 +10,6 @@ aside: false
 
 El [DCC-MCP Marketplace](https://github.com/dcc-mcp/marketplace) enumera las habilidades disponibles, los proveedores de recursos, las integraciones con estudios y la infraestructura compartida. Seleccione un DCC como destino, y luego copie ya sea una instrucción de configuración o el comando CLI exacto.
 
-Comprueba el contenido de los paquetes que no conozcas. Una vez que autorices el cambio, `dccmcp marketplace install ... --reload` instala el paquete con el identificador elegido y recarga la aplicación. La instalación se ejecuta en tu equipo.
+Este sitio web no instala software. Tras autorizar el cambio, `dccmcp marketplace install ... --reload` instala el paquete con el ID seleccionado y solicita una recarga. Inspecciona primero los paquetes que no conozcas y comprueba el resultado de la recarga; la instalación por sí sola no demuestra que un DCC en ejecución haya cargado el paquete.
 
 <MarketplaceSearch />

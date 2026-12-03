@@ -71,11 +71,11 @@ outline: [2, 2]
 - [MotionBuilder](https://github.com/dcc-mcp/dcc-mcp-mobu) – Autodesk MotionBuilder。
 - [Nuke](https://github.com/dcc-mcp/dcc-mcp-nuke) — Foundry社のNukeです。
 - [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) – エクスプロイス処理によるシーンの検査や、タイプされた録音の制御を行います。CLI 0.20.39で確認したカタログには、`obs`として記載されています。アダプターをインストールしても、OBS Studioはインストールされません。
-- [Office](https://github.com/dcc-mcp/dcc-mcp-office) — 共有`office`アプリケーションルート：office-rpc/1プロトコル、C# COMサイドカー、Open XMLワーカー、Microsoft Graphコネクタ、およびOffice全体にわたるスキル。この共有ルートは、CLI 0.20.39で報告されている38のアダプター識別子とは別です。アプリケーション固有の機能は、各アダプターが独自に管理しています。
+- [Office](https://github.com/dcc-mcp/dcc-mcp-office) — 共有の `office` アプリケーションルートです。office-rpc/1 プロトコル、C# COM サイドカー、Open XML ワーカー、Office 全体で使える Skills を含みます。Graph コネクタは計画中です。この共有ルートは CLI 0.20.39 が報告する 38 個のアダプター識別子とは別で、アプリケーションごとの提供状況は各アダプターに依存します。
 - [PowerPoint](https://github.com/dcc-mcp/dcc-mcp-powerpoint) – Deck IRからOpen XML形式に変換し、デスクトップ上でCOMレンダリングを行うことで作成されるデッキです。CLI 0.20.39でチェックされたカタログには、バージョン0.1.0が記載されており、「`catalog_install_available=false`」と表示されています。
-- [Word](https://github.com/dcc-mcp/dcc-mcp-word) – Wordドキュメント、フィールド、リフロードに関する処理。このアダプターのリポジトリはまだプレースホルダ的な状態であり、実際に利用可能になるまでは何も変更されていません。
-- [Excel](https://github.com/dcc-mcp/dcc-mcp-excel) – ワークブック、数式、チャート、およびプロダクション用のダッシュボードです。ただし、このアダプターのリポジトリはまだプレースホルダとしての状態であり、実際に利用可能になるのは後日です。
-- [Outlook](https://github.com/dcc-mcp/dcc-mcp-outlook) – メールのドラフトやカレンダー機能です。これは、フェーズ3で実装予定の機能であり、評価は`host_limited`とされています。この機能は、ローカルにインストールされたOutlookをMAPI/COMを通じて制御します。そのため、最初の実行時にユーザーの同意が必要です。したがって、ヘッドレスパスは存在せず、CIでの検証が不可能です。また、CIによる検証の対象外となります。Microsoft Graph経由でのアクセスが必要であり、それによってのみ、CIで検証可能なルートが得られます。
+- [Word](https://github.com/dcc-mcp/dcc-mcp-word) — リリース済みのアダプターで、Word の中間表現をヘッドレスで DOCX にコンパイルし、読み戻せます。フィールドの更新と再レイアウトにはホスト側の作業が必要です。[v0.1.2 リリース](https://github.com/dcc-mcp/dcc-mcp-word/releases/tag/v0.1.2)を参照してください。
+- [Excel](https://github.com/dcc-mcp/dcc-mcp-excel) — リリース済みのアダプターで、ワークブックをヘッドレスでコンパイルし、読み戻せます。ヘッドレスコンパイラーはグラフやピボットのオブジェクトを生成しません。[v0.1.3 リリース](https://github.com/dcc-mcp/dcc-mcp-excel/releases/tag/v0.1.3)を参照してください。
+- [Outlook](https://github.com/dcc-mcp/dcc-mcp-outlook) — メールとカレンダーの統合は計画中です。リポジトリはプレースホルダーであり、提案されている従来版 Outlook の COM ルートと Graph/Office.js ルートはどちらも実装されていません。
 - [OpenSCAD](https://github.com/dcc-mcp/dcc-mcp-openscad) – 宣言型のパラメトリックCADの検証、プレビューレンダリング、メッシュのエクスポートが可能です。
 - [OpenScreen](https://github.com/dcc-mcp/dcc-mcp-openscreen) — v0.1.1として独立してリリースされました ([リリースソース](https://github.com/dcc-mcp/dcc-mcp-openscreen/tree/5a32837d9d1b3bd2aea04bf61e61b4a54bbd5262))。タイプ入力による`sources`、`record`、`export`操作が可能です。これは、CLI 0.20.39でチェックされるカタログ内のアダプター識別子ではありません。ソーステストでは、実際のWindowsでの録画の受け入れが確認されていません。サポートされていないウィンドウの選択は、dcc-cuaとui-controlによって管理されています。詳細は[OpenScreenコントロールガイド](/ja/control/openscreen)をご覧ください。
 - [ParaView](https://github.com/dcc-mcp/dcc-mcp-paraview) – 永続的なParaViewパイプラインを使用しています。制限されたプリミティブ、平面のクリップやスライス、コントールの抽出、検証済みのデータセットのエクスポート、PVSMの状態の保存、そして表示用のPNGビューイングなどが可能です。ソースコードはCoreおよびサーバー0.20.41に固定されています。ネイティブな再認証はまだ待たれています。公開されているバージョンはありません。また、CLI 0.20.39でチェックされたカタログには、アダプターの識別子が含まれていません。

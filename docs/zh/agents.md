@@ -75,12 +75,17 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-DCC-MCP CLI 需要单独检查；确认后再应用经过验证的更新：
+DCC-MCP CLI 需要单独检查并暂存更新。Linux 独立安装的 CLI 0.23.0 和
+0.23.1 的更新器可能移除可执行权限；请先说明并在获得用户同意后，在原有 `--install-dir` 上重新运行官方安装器：
 
 ```bash
 dccmcp update check
 dccmcp update
 ```
+
+`dccmcp update` 下载、校验并暂存更新。随后运行普通命令（例如 `dccmcp list`）
+时会应用暂存更新，除非设置了 `--no-update-maintenance`；`dccmcp update check` 启动时也可能应用先前暂存的更新。帮助、版本、`update inspect`
+和 `update discover` 不会应用它。更新不会替换或重启正在运行的 `dcc-mcp-server` 或 DCC 宿主。
 
 OpenClaw 与 ClawHub 直接安装会记录各自的来源和更新方式，详见
 [更新已安装 Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current)。

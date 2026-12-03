@@ -68,12 +68,14 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-Verifique o DCC-MCP CLI separadamente. Após isso, aplicar a atualização verificada apenas com o consentimento do usuário.
+O comando principal da CLI independente é `dccmcp`; `dcc-mcp-cli` continua como entrada de compatibilidade nas distribuições que a incluem. Se a CLI estiver ausente, peça autorização antes de executar o [instalador oficial](https://github.com/dcc-mcp/dcc-mcp-cli#install). No Linux, para instalações independentes 0.23.0 e 0.23.1, execute primeiro novamente esse instalador com o `--install-dir` existente: o atualizador antigo pode remover a permissão de execução. `dccmcp update` verifica, baixa e prepara uma atualização para uma execução posterior elegível. Um comando comum elegível, como `dccmcp list`, aplica a atualização, a menos que `--no-update-maintenance` esteja definido. Ajuda, versão, `dccmcp update inspect` e `dccmcp update discover` a deixam pendente. Até `dccmcp update check` pode aplicar uma atualização já preparada ao iniciar; use `--no-update-maintenance` para pular essa manutenção. A atualização não substitui nem reinicia um `dcc-mcp-server` ou host DCC em execução.
 
 ```bash
 dccmcp update check
 dccmcp update
 ```
+
+Examine pacotes desconhecidos antes da instalação e obtenha autorização para alterar o estado local. `--reload` solicita uma recarga: verifique o resultado e a disponibilidade; a instalação por si só não comprova que um DCC em execução carregou o pacote.
 
 O OpenClaw e as instalações diretas do ClawHub utilizam suas próprias fontes de dados e comandos de atualização. Veja [Mantendo as habilidades instaladas atualizadas](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current). Não adicione o parâmetro `--force` às atualizações automáticas; as habilidades que foram modificadas localmente ou fixadas devem ser retidas para revisão posterior.
 

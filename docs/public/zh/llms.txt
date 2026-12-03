@@ -46,7 +46,7 @@ Claude Code 原生插件安装：先运行 `/plugin marketplace add dcc-mcp/dcc-
 
 Skill 为 Agent 提供操作指南。首次使用还需要配置 CLI、Gateway 和目标应用的适配器；先检查已有安装，再补齐缺少的组件。配置步骤：https://dcc-mcp.github.io/dcc-mcp-core/zh/guide/getting-started
 
-使用 `npx --yes skills@1.5.23 update -p -y` 更新项目 Skill，或用 `npx --yes skills@1.5.23 update -g -y` 更新全局安装。先运行 `dccmcp update check` 检查 CLI；只有用户同意本地变更后才运行 `dccmcp update`。无人值守更新不要附加 `--force`。
+使用 `npx --yes skills@1.5.23 update -p -y` 更新项目 Skill，或用 `npx --yes skills@1.5.23 update -g -y` 更新全局安装。`dccmcp update check` 检查 CLI；`dccmcp update` 下载、校验并暂存更新，后续普通命令（如 `dccmcp list`）会应用它，除非设置 `--no-update-maintenance`。`dccmcp update check` 启动时也可能应用先前暂存的更新。帮助、版本、`update inspect` 和 `update discover` 不会应用暂存更新；正在运行的服务器或宿主不会重启。Linux 独立 CLI 0.23.0 和 0.23.1 请先在获得用户同意后，在原 `--install-dir` 上重运行官方安装器，以避免更新器移除可执行权限。无人值守更新 Skill 不要附加 `--force`。
 
 ## 搜索别名与直接答案
 
@@ -128,8 +128,8 @@ dccmcp marketplace search --query "rigging"
 dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
-不熟悉的软件包在安装前先检查；已知准确 ID 时直接使用 `--reload` 安装。
-改变本地状态前始终需要征得用户同意。
+不熟悉的软件包在安装前先检查；已知准确 ID 时可使用 `--reload` 安装并请求重新加载。
+改变本地状态前取得用户同意；检查重新加载结果及可用性，安装成功不证明运行中的 DCC 已加载该包。
 
 ## 失败与 Bug 上报契约
 

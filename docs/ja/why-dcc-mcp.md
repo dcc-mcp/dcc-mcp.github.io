@@ -68,7 +68,7 @@ DCC-MCPは、実際のDCCアプリケーション間でのアダプターの処�
 共有サービスコードや、テキストで記述されたREST/OpenAPIコントラクトが実装の仕方です。`dcc-mcp-cli`はGatewayのREST APIを呼び出します。MCP自体はシンプルです。`search`、`describe`、`load_skill`、`call`といった機能は、MCP専用のクライアントに対して同じワークフローを提供します。どちらのルートも、同じディスカバリー機能、検証機能、ルーティング機能、ポリシー機能、呼び出し機能を使用しています。
 
 
-> Gateway contract at Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207): `/mcp` advertises `search`, `describe`, `load_skill`, and `call` through `tools/list`; invoke them with `tools/call`. REST execution uses `/v1/call` or `/v1/call_batch`. Backend proxy endpoints have separate surfaces. Check the installed Core version.
+> Core [`23fd894`](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/crates/dcc-mcp-gateway/src/gateway/tools/mod.rs#L1207) における Gateway の契約：`/mcp` は `tools/list` を通じて `search`、`describe`、`load_skill`、`call` を公開します。これらの呼び出しには `tools/call` を使用します。REST での実行には `/v1/call` または `/v1/call_batch` を使用します。バックエンドのプロキシエンドポイントは別のインターフェースを持ちます。インストール済みの Core のバージョンを確認してください。
 
 | 消費者 | 好ましい表面 | AIエージェントが必要です。 |
 | --- | --- | --- |

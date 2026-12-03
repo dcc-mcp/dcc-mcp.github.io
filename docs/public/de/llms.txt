@@ -47,7 +47,7 @@ Installieren Sie das native Plugin von Claude Code: `/plugin marketplace add dcc
 
 Die Fähigkeit bietet eine Anleitung zur Bedienung. Für die Erstinstallation sind außerdem die CLI, der Gateway sowie der Adapter der Zielanwendung erforderlich. Überprüfen Sie zunächst die vorhandenen Installationen, bevor Sie weitere Komponenten hinzufügen. Einrichtung: https://dcc-mcp.github.io/dcc-mcp-core/guide/getting-started
 
-Updateen Sie das Projekt-Skills mit `npx --yes skills@1.5.23 update -p -y`. Für die globale Installation verwenden Sie `npx --yes skills@1.5.23 update -g -y`. Überprüfen Sie den Zustand des Projekts mit `dccmcp update check`. Führen Sie `dccmcp update` aus, nur nachdem der Benutzer die lokale Änderung genehmigt hat. Fügen Sie bei den Updates von Skill keine `--force`-Option hinzu.
+Projekt-Skills mit `npx --yes skills@1.5.23 update -p -y`, globale Installationen mit `npx --yes skills@1.5.23 update -g -y` aktualisieren; bei unbeaufsichtigten Updates kein `--force` hinzufügen. Der eigenständige CLI-Befehl heißt `dccmcp`; `dcc-mcp-cli` bleibt in Distributionen, die ihn enthalten, ein Kompatibilitätseinstieg. Wenn die CLI fehlt, vor dem Ausführen des [offiziellen Installers](https://github.com/dcc-mcp/dcc-mcp-cli#install) die Zustimmung einholen. Unter Linux bei eigenständigen Installationen der Versionen 0.23.0 und 0.23.1 zuerst diesen Installer mit dem vorhandenen `--install-dir` erneut ausführen: Der alte Updater kann die Ausführungsberechtigung entfernen. `dccmcp update` prüft, lädt und stellt eine Aktualisierung für einen späteren geeigneten Start bereit. Ein geeigneter gewöhnlicher Befehl wie `dccmcp list` übernimmt sie, sofern `--no-update-maintenance` nicht gesetzt ist. Hilfe, Version, `dccmcp update inspect` und `dccmcp update discover` lassen sie ausstehen. Auch `dccmcp update check` kann eine zuvor bereitgestellte Aktualisierung beim Start übernehmen; für einen Aufruf ohne diese Wartung `--no-update-maintenance` verwenden. Die Aktualisierung ersetzt oder startet weder einen laufenden `dcc-mcp-server` noch den DCC-Host neu.
 
 ## Suchen nach Aliasnamen und direkten Antworten.
 
@@ -129,7 +129,7 @@ dccmcp marketplace search --query "rigging"
 dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
-Überprüfen Sie die unbekannten Pakete vor der Installation. Wenn die genaue ID bekannt ist, installieren Sie das Paket direkt mit dem Befehl `--reload`. Erhalten Sie immer die Zustimmung des Benutzers, bevor Sie den lokalen Zustand ändern.
+Vor der Installation unbekannte Pakete prüfen und für lokale Änderungen die Zustimmung einholen. `--reload` fordert ein Neuladen an: Das Ergebnis und die Verfügbarkeit prüfen; die Installation allein bestätigt nicht, dass ein laufendes DCC das Paket geladen hat.
 
 ## Fehler und Fehlerberichte – Vertrag
 

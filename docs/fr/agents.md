@@ -68,12 +68,14 @@ npx --yes skills@1.5.23 update -p -y
 npx --yes skills@1.5.23 update -g -y
 ```
 
-Vérifiez le DCC-MCP CLI séparément. Ensuite, appliquez l’update validé uniquement avec le consentement des parties concernées.
+La commande principale de la CLI autonome est `dccmcp` ; `dcc-mcp-cli` reste un point d’entrée de compatibilité dans les distributions qui le fournissent. Si la CLI manque, demandez l’autorisation avant d’exécuter l’[installateur officiel](https://github.com/dcc-mcp/dcc-mcp-cli#install). Sous Linux, pour les installations autonomes 0.23.0 et 0.23.1, relancez d’abord cet installateur avec le `--install-dir` existant : l’ancien programme de mise à jour peut retirer le droit d’exécution. `dccmcp update` vérifie, télécharge et prépare une mise à jour pour un lancement ultérieur éligible. Une commande ordinaire éligible telle que `dccmcp list` l’applique, sauf si `--no-update-maintenance` est défini. L’aide, la version, `dccmcp update inspect` et `dccmcp update discover` la laissent en attente. Même `dccmcp update check` peut appliquer au démarrage une mise à jour déjà préparée ; utilisez `--no-update-maintenance` pour éviter cette maintenance. La mise à jour ne remplace ni ne redémarre un `dcc-mcp-server` ou un hôte DCC en cours d’exécution.
 
 ```bash
 dccmcp update check
 dccmcp update
 ```
+
+Examinez les paquets inconnus avant l’installation et obtenez l’autorisation de modifier l’état local. `--reload` demande un rechargement : vérifiez son résultat et la disponibilité ; l’installation seule ne prouve pas qu’un DCC en cours d’exécution a chargé le paquet.
 
 OpenClaw et les installations directes de ClawHub utilisent leurs propres sources de données enregistrées, ainsi que des commandes pour mettre à jour ces informations. Veuillez consulter la section [Mettre à jour les compétences installées](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#keep-installed-skills-current). Ne pas utiliser le paramètre `--force` pour les mises à jour automatiques ; les compétences mémorisées ou modifiées localement doivent être arrêtées afin d’être revues.
 

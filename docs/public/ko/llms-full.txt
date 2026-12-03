@@ -18,7 +18,7 @@ GitHub 조직: <https://github.com/dcc-mcp>
 
 1. Agent 작업 공간에서 `npx --yes skills@1.5.23 add dcc-mcp/dcc-mcp-agent-plugins --skill dcc-mcp`를 실행합니다. 그리고, 호스트가 Skills를 시작 시에만 발견하는 경우에는 새로운 에이전트가 시작됩니다. Codex에서는 `codex plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`를 사용하고, 그 후에 `codex plugin add dcc-mcp@dcc-mcp`를 실행합니다. Claude Code에서는 `/plugin marketplace add dcc-mcp/dcc-mcp-agent-plugins`를 사용하고, 그 후에 `/plugin install dcc-mcp@dcc-mcp`를 실행합니다. 프로젝트의 설치를 업데이트하려면 `npx --yes skills@1.5.23 update -p -y`를 사용합니다. 전역 설치를 업데이트하려면 `npx --yes skills@1.5.23 update -g -y`를 사용합니다. unattended 업데이트를 위해 `--force` 옵션을 추가하지 마세요.
 2. `dccmcp health`, `dccmcp dcc-types`, 그리고 `dccmcp list` 명령을 사용하여 CLI의 상태를 확인해 보세요.
-3. 만약 CLI가 없다면, 공식적인 설치 프로그램을 사용해야 하며, 실행하기 전에 반드시 허가를 받아야 합니다. 이미 존재하는 공식 버전의 경우, `dccmcp update check`를 사용하여 업데이트를 확인한 후, 동의를 얻은 다음 `dccmcp update`를 실행해야 합니다.
+3. 독립 실행형 CLI의 기본 명령은 `dccmcp`이며, `dcc-mcp-cli`는 이를 포함한 배포판에서 호환 진입점으로 유지됩니다. CLI가 없으면 [공식 설치 프로그램](https://github.com/dcc-mcp/dcc-mcp-cli#install)을 실행하기 전에 허가를 받으세요. Linux의 독립 실행형 0.23.0 및 0.23.1 설치는 기존 `--install-dir`을 지정해 먼저 공식 설치 프로그램을 다시 실행하세요. 이전 업데이터가 실행 권한을 제거할 수 있습니다. `dccmcp update`는 업데이트를 확인하고 다운로드하여 이후 적용 가능한 실행을 위해 준비합니다. `dccmcp list` 같은 적용 가능한 일반 명령은 `--no-update-maintenance`가 설정되지 않았다면 준비된 업데이트를 적용합니다. 도움말, 버전, `dccmcp update inspect`, `dccmcp update discover`는 이를 보류합니다. `dccmcp update check`도 시작할 때 이전에 준비된 업데이트를 적용할 수 있으므로, 이 유지 관리를 건너뛰려면 `--no-update-maintenance`를 사용하세요. 업데이트는 실행 중인 `dcc-mcp-server`나 DCC 호스트를 교체하거나 재시작하지 않습니다.
 4. 좁은 범위로 검색하기 위해 다음 명령을 사용합니다: `dccmcp search --query <intent> --dcc-type <host>`.
 5. 반환된 `next_step`을 그대로 따라가세요. 요청이 있을 때만 데이터를 로드하거나 설명해 주세요.
 6. 도구 검색에서 반환된 식별자를 사용해 `dccmcp call <slug> --json <arguments>`를 실행하세요.
@@ -164,7 +164,7 @@ dccmcp marketplace search --query "<intent>"
 dccmcp marketplace install <package-name> --dcc <dcc-type> --reload
 ```
 
-검색은 워크플로우 관련 용어, 패키지 이름, 태그, 카테고리, 또는 DCC 식별자 등을 대상으로 할 수 있습니다. 설치하기 전에 익숙하지 않은 패키지들은 반드시 확인해야 합니다. 정확한 패키지 ID가 알려져 있다면, 한 번의 명령어로 선택된 DCC의 스킬 카탈로그를 설치하고 다시 로드할 수 있습니다. 소프트웨어를 설치하거나 로컬 상태를 변경하기 전에는 반드시 사용자의 동의를 얻어야 하며, 그 후에는 해당 소프트웨어가 사용 가능한지 확인해야 합니다.
+검색은 워크플로우 관련 용어, 패키지 이름, 태그, 카테고리, 또는 DCC 식별자 등을 대상으로 할 수 있습니다. 설치 전 익숙하지 않은 패키지를 검토하고 로컬 상태를 변경하기 전에 허가를 받으세요. `--reload`는 다시 로드를 요청합니다. 결과와 사용 가능 여부를 확인하세요. 설치 성공만으로 실행 중인 DCC가 패키지를 로드했다고 증명할 수 없습니다.
 
 ## 실패 분석, 피드백, 버그 보고
 
