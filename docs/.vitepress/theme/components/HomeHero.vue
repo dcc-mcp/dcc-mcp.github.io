@@ -76,5 +76,86 @@ const copy = computed(() => localCopy.value ?? (props.locale === 'zh' ? {
       <a class="site-button secondary" :href="`https://dcc-mcp.github.io/showcase/${locale === 'zh' ? 'zh/' : ''}`" target="_self">{{ copy.explore }} <span aria-hidden="true">→</span></a>
     </div>
     <p class="home-hero-note">{{ copy.note }}</p>
+    <div class="home-hero-voxy-stage">
+      <a class="home-hero-voxy-card" href="https://github.com/dcc-mcp/dcc-buddy" target="_blank" rel="noreferrer">
+        <img
+          src="/dcc-mcp-voxy-banner.gif"
+          :alt="locale === 'zh' ? 'Voxy 观察 Blender、Houdini 和 Unreal Engine，把任务分派给 Rig、Param 和 Lookdev 专员，并逐项校验结果' : 'Voxy observes Blender, Houdini and Unreal Engine, hands tasks to Rig, Param and Lookdev specialists, and verifies each result'"
+          width="2172"
+          height="724"
+          loading="eager"
+        >
+        <span class="home-hero-voxy-caption">
+          <span class="home-hero-voxy-dot" aria-hidden="true"></span>
+          <span>{{ locale === 'zh' ? 'Voxy 实时协作演示 · 观察 → 规划 → 执行 → 校验' : 'Voxy live orchestration · Observe → Plan → Act → Verify' }}</span>
+        </span>
+      </a>
+    </div>
   </header>
 </template>
+
+<style scoped>
+.home-hero-voxy-stage {
+  margin-top: 36px;
+}
+
+.home-hero-voxy-card {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider, rgba(60, 60, 67, 0.14));
+  background: #f6f9fd;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+  text-decoration: none;
+}
+
+.home-hero-voxy-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(22, 185, 230, 0.16);
+  border-color: rgba(22, 185, 230, 0.45);
+}
+
+.home-hero-voxy-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-hero-voxy-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--dcc-muted, #64748b);
+  border-top: 1px solid var(--vp-c-divider, rgba(60, 60, 67, 0.1));
+  background: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.85));
+}
+
+.home-hero-voxy-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #16b9e6;
+  box-shadow: 0 0 0 0 rgba(22, 185, 230, 0.55);
+  animation: voxyPulse 2.2s ease-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes voxyPulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 185, 230, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(22, 185, 230, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 185, 230, 0); }
+}
+
+@media (max-width: 640px) {
+  .home-hero-voxy-stage {
+    margin-top: 24px;
+  }
+  .home-hero-voxy-card {
+    border-radius: 12px;
+  }
+}
+</style>
