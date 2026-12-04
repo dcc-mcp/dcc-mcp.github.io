@@ -8,6 +8,36 @@ Official website and unified documentation portal for the [DCC-MCP ecosystem](ht
 
 The portal owns shared onboarding, English and Simplified Chinese agent workflows, development routes, the ecosystem directory, and an Admin-aligned live Marketplace with source-pinned showcase media. Detailed host installation and API reference remain with their owning repositories.
 
+## Get started with the official CLI
+
+`dccmcp` is the official standalone CLI for discovering DCC installations, installing adapter Skills, and connecting agents to MCP endpoints. `dcc-mcp-cli` remains a compatibility alias for existing automation; new installations use the [official CLI installer](https://github.com/dcc-mcp/dcc-mcp-cli#install).
+
+On Linux and macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+On Windows with PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Review the installer before running it. It places `dccmcp` on `PATH` and creates the `dcc-mcp-cli` compatibility alias. Verify the installation and discover available tools:
+
+```bash
+dccmcp --version
+dccmcp health
+dccmcp list
+```
+
+See [Use DCC-MCP from an agent](https://dcc-mcp.github.io/agents/) for the official Skill setup, Gateway configuration, and troubleshooting. Host-specific installation and API details remain in the owning adapter repositories.
+
 ## Local development
 
 ```bash
