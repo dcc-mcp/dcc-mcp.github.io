@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WorkflowMark from './WorkflowMark.vue'
 import { formatMessage, localePrefix, siteLocale } from '../../i18n/locales'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useData } from 'vitepress'
@@ -20,30 +21,6 @@ type MarketplaceSkill = {
 const props = defineProps<{ preview?: boolean }>()
 
 const catalogUrl = 'https://raw.githubusercontent.com/dcc-mcp/marketplace/main/marketplace.json'
-const dccLogos: Record<string, string> = {
-  '3dsmax': '/dcc-logos/3dsmax.png',
-  aftereffects: '/dcc-logos/aftereffects.svg',
-  blender: '/dcc-logos/blender.svg',
-  godot: '/dcc-logos/godot.svg',
-  houdini: '/dcc-logos/houdini.svg',
-  katana: '/dcc-logos/katana.png',
-  marmoset: '/dcc-logos/marmoset.png',
-  maya: '/dcc-logos/maya.svg',
-  mobu: '/dcc-logos/motionbuilder.png',
-  nuke: '/dcc-logos/nuke.png',
-  openusd: '/dcc-logos/openusd.svg',
-  photoshop: '/dcc-logos/photoshop.png',
-  premiere: '/dcc-logos/premiere.svg',
-  renderdoc: '/dcc-logos/renderdoc.svg',
-  shogun: '/dcc-logos/shogun.svg',
-  shotgrid: '/dcc-logos/shotgrid.png',
-  substance: '/dcc-logos/substance3d-painter.svg',
-  substance3d_designer: '/dcc-logos/substance3d-designer.svg',
-  substance3d_painter: '/dcc-logos/substance3d-painter.svg',
-  unity: '/dcc-logos/unity.png',
-  unreal: '/dcc-logos/unreal.svg',
-  zbrush: '/dcc-logos/zbrush.png',
-}
 
 const messages = {
   en: {
@@ -115,7 +92,7 @@ const skills = ref<MarketplaceSkill[]>((catalogSnapshot as { skills: Marketplace
 const query = ref('')
 const dcc = ref('')
 const category = ref('')
-const loading = ref(false)
+const loading = ref(skills.value.length === 0)
 const error = ref('')
 const copied = ref('')
 const selectedDcc = reactive<Record<string, string>>({})
@@ -148,10 +125,6 @@ const visibleSkills = computed(() => props.preview ? previewSkills.value : filte
 function targetDcc(skill: MarketplaceSkill) {
   if (dcc.value && skill.dcc.includes(dcc.value)) return dcc.value
   return selectedDcc[skill.name] || skill.dcc[0]
-}
-
-function logoFor(skill: MarketplaceSkill) {
-  return dccLogos[skill.dcc[0]]
 }
 
 function showcaseUrl(skill: MarketplaceSkill) {
@@ -248,7 +221,9 @@ watch(query, (value) => {
       <span class="active">{{ text.browse }}</span>
     </div>
 
-    <p v-if="!props.preview || loading || error" class="marketplace-status">
+    <p v-if="!props.preview || loading || error" class="marketplace-status" :class="{ 'has-error': error }">
+      <img v-if="loading" src="/brand/voxy/work.svg" alt="" width="48" height="48">
+      <img v-else-if="error" src="/brand/voxy/warn.svg" alt="" width="48" height="48">
       <template v-if="loading">{{ text.loading }}</template>
       <template v-else-if="error">{{ text.unavailable }} <a href="https://github.com/dcc-mcp/marketplace">{{ text.openGithub }}</a></template>
       <template v-else>{{ text.results(filtered.length, skills.length) }}</template>
@@ -296,9 +271,7 @@ watch(query, (value) => {
             @error="failedMedia[skill.name] = true"
           >
           <div v-else class="marketplace-card-fallback" aria-hidden="true">
-            <span class="marketplace-card-grid" />
-            <img v-if="logoFor(skill)" :src="logoFor(skill)" alt="">
-            <b v-else>{{ skill.name.charAt(0).toUpperCase() }}</b>
+            <WorkflowMark :host="skill.dcc[0] || skill.name" />
           </div>
           <span class="marketplace-card-version">v{{ skill.version }}</span>
         </div>
@@ -306,8 +279,7 @@ watch(query, (value) => {
         <div class="marketplace-card-body">
           <div class="marketplace-card-head">
             <span class="marketplace-card-icon">
-              <img v-if="logoFor(skill)" :src="logoFor(skill)" alt="">
-              <b v-else>{{ skill.name.charAt(0).toUpperCase() }}</b>
+              <WorkflowMark :host="skill.dcc[0] || skill.name" />
             </span>
             <div>
               <h2>{{ skill.name }}</h2>
@@ -353,6 +325,9 @@ watch(query, (value) => {
       </article>
     </div>
 
-    <p v-if="!loading && !error && !visibleSkills.length" class="marketplace-empty">{{ text.empty }}</p>
+    <p v-if="!loading && !error && !visibleSkills.length" class="marketplace-empty">
+      <img src="/brand/voxy/look.svg" alt="" width="64" height="64">
+      {{ text.empty }}
+    </p>
   </section>
 </template>

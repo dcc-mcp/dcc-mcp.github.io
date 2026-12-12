@@ -1,13 +1,29 @@
 # Brand assets
 
+## Voxy and the DCC-MCP family
+
+The homepage and repository README link to [Agent Buddy](https://github.com/dcc-mcp/dcc-buddy) through Voxy. The navigation and footer keep the official Core Admin logos. The family master remains unchanged.
+
+These files come from the DCC-MCP artwork repository, Studio `0.2.0-rc.1` (2026-12-12). All images are byte-for-byte copies of the supplied web assets.
+
+| Site file | Artwork source | Use |
+| --- | --- | --- |
+| `voxy/keyframe.webp` | `studio/art/hero.webp` | Classic and Fold adjusting a keyframe. This 1672 × 941 illustration (125,278 bytes) replaces the autoplay GIF on the homepage. |
+| `voxy/{look,work,happy,warn}.svg` | `studio/pets/classic/` | Search, loading, successful copy and failure feedback. Text conveys each state independently. |
+| `workflows/<host>.svg` | `studio/ui/workflows/<host>-light.svg` | Original workflow symbols for eight hosts. CSS masks use the active theme color alongside the application name. Other hosts use initials. |
+
+[Studio tokens](../../.vitepress/theme/studio.css) mirror `studio/ui/tokens.css` from `studio/system.json`, with `:root.dark` added to the dark selector for VitePress. The [theme stylesheet](../../.vitepress/theme/styles.css) maps these values to VitePress and the site components.
+
+## Existing artwork
+
 - `agent-crew/` contains the five original AI-assisted role characters adapted from the Monica Agent Team sharing project. The [source record](agent-crew/README.md) includes geometry definitions, unmodified PNG/GIF derivatives and MIT notices. These illustrate creative workflow roles; they do not display live Agent status or replace the official DCC-MCP logo.
 
-- `dcc-mcp-logo.png` is an exact copy of the authoritative lockup used by the DCC-MCP-Core README. The site header, hero, social card, and repository README reuse it without redrawing the mark.
+- The header, README and favicon use the [Studio family](https://github.com/dcc-mcp/artwork/tree/2651d268dfa0aba4408db74a895cc45fac1dd5bd/studio/brand/family).
 - `dcc-mcp-hero-atmosphere-source.png` is the original supporting background generated with OpenAI ImageGen on 2026-07-29. It intentionally contains no logo, text, third-party marks, or product UI.
-- `dcc-mcp-hero-atmosphere.webp` is the optimized web derivative used by the homepage theme.
+- `dcc-mcp-hero-atmosphere.webp` is the optimized web derivative of the original atmosphere.
 - `dcc-mcp-logo-dark-source.png` is the original ImageGen dark-mode lockup created from the official logo on 2026-07-29 after explicit approval to optimize the website palette. The source logo remains unchanged.
 - `dcc-mcp-logo-dark-transparent.webp` removes only the generated near-black canvas so the optimized lockup can sit cleanly in the site header and homepage hero.
-- `dcc-mcp-logo-admin-light.png` and `dcc-mcp-logo-admin-dark.png` are exact copies of the official light/dark lockups used by the DCC-MCP Core Admin UI. The website navigation reuses them so both products share one theme-aware brand treatment.
+- Both Admin PNGs render the matching outlined mark at 1083 × 288. Earlier campaign artwork is retained as source material.
 - `social-card.png` is a deterministic composition of the authoritative logo and generated atmosphere for link previews.
 - `dcc-mcp-wwise.svg` and `dcc-mcp-wwise-dark.svg` are deterministic light and dark Wwise lockups generated with the `dcc-brand-lockup` contract. Product identity is carried by the audio waveform motif and the `WWISE` footer label without placing a product badge over the shared mark.
 
@@ -25,7 +41,7 @@ The initial request with a local reference failed with an `AbsolutePathBuf` seri
 
 ## Minimal homepage production concepts, 2026-11-17
 
-The current neutral light/dark homepage uses three original built-in ImageGen concepts. Both languages label these as generated production concepts, not software captures or verified adapter outputs. Canonical production cases still come from the unchanged, immutable Showcase collection.
+The light/dark homepage uses three original built-in ImageGen concepts. Both languages label these as generated production concepts, not software captures or verified adapter outputs. Canonical production cases still come from the unchanged, immutable Showcase collection.
 
 | Preserved generated source | Full-composition web derivative | Owning workflow |
 | --- | --- | --- |

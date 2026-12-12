@@ -250,9 +250,9 @@ export default defineConfig({
 
   head: [
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
-    ['meta', { name: 'theme-color', content: '#fcfcfc', media: '(prefers-color-scheme: light)' }],
-    ['meta', { name: 'theme-color', content: '#151517', media: '(prefers-color-scheme: dark)' }],
-    ['link', { rel: 'icon', type: 'image/png', href: '/brand/dcc-mcp-logo.png' }],
+    ['meta', { name: 'theme-color', content: '#F1F5F9', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#0D1728', media: '(prefers-color-scheme: dark)' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/brand/dcc-mcp-icon.png' }],
     ['meta', { property: 'og:site_name', content: 'DCC-MCP' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: `${siteUrl}brand/social-card.png` }],

@@ -108,18 +108,11 @@ async function copyCommand() {
     <p class="agent-install-status" role="status">{{ state === 'error' ? copy.error : '' }}</p>
 
     <div id="agent-logo-caption" class="agent-install-divider">{{ copy.worksWith }}</div>
-    <div id="agent-logo-rail" class="logo-strip agent-logo-rail" role="group" aria-labelledby="agent-logo-caption">
-      <div class="logo-strip-track">
-        <div v-for="repeat in 2" :key="repeat" class="logo-strip-group agent-logo-group"
-          :aria-hidden="repeat === 2 ? true : undefined">
-          <button v-for="agent in featuredAgentInstallers" :key="agent.id" type="button"
-            :tabindex="repeat === 2 ? -1 : undefined" :aria-pressed="agent.id === selected.id"
-            @click="selectAgent(agent.id)">
-            <span class="agent-logo" :style="{ '--logo': `url('/agent-logos/${agent.id}.svg')` }" aria-hidden="true" />
-            <span>{{ agent.name }}</span>
-          </button>
-        </div>
-      </div>
+    <div id="agent-logo-rail" class="agent-shortcuts" role="group" aria-labelledby="agent-logo-caption">
+      <button v-for="agent in featuredAgentInstallers" :key="agent.id" type="button"
+        :aria-pressed="agent.id === selected.id" @click="selectAgent(agent.id)">
+        {{ agent.name }}
+      </button>
     </div>
 
     <details class="agent-install-details">

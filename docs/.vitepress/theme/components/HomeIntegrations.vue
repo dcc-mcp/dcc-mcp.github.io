@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WorkflowMark from './WorkflowMark.vue'
 import { type SiteLocale, localePrefix, formatMessage } from '../../i18n/locales'
 import { useHomeTranslations } from '../data/home-translations'
 import { computed } from 'vue'
@@ -16,31 +17,29 @@ const copy = computed(() => localCopy.value ?? (props.locale === 'zh' ? {
   catalog: `The Core 0.20.39 catalog lists ${releasedIntegrations.length} adapter identifiers. Each guide explains installation requirements, independent releases, and verification limits.`,
   all: `Explore all ${dccIntegrations.length} integration guides`, directory: 'Find your tools', evidence: 'Read the versioned catalog',
 }))
-const logos: Record<string, string> = {
-  '3ds-max': '3dsmax.png', 'after-effects': 'aftereffects.svg', blender: 'blender.svg', cinema4d: 'cinema4d.png', comfyui: 'comfyui.svg', freecad: 'freecad.png', godot: 'godot.svg', houdini: 'houdini.svg', illustrator: 'illustrator.svg', katana: 'katana.png', maya: 'maya.svg', marmoset: 'marmoset.png', mari: 'mari.svg', motionbuilder: 'motionbuilder.png', nuke: 'nuke.png', openusd: 'openusd.svg', openscad: 'openscad.png', photoshop: 'photoshop.png', 'premiere-pro': 'premiere.svg', renderdoc: 'renderdoc.svg', sketchup: 'sketchup.svg', shogun: 'shogun.svg', touchdesigner: 'touchdesigner-reference.svg', 'flow-production-tracking': 'shotgrid.png', 'substance-3d-designer': 'substance3d-designer.svg', 'substance-3d-painter': 'substance3d-painter.svg', unity: 'unity.png', 'unreal-engine': 'unreal.svg', wwise: 'wwise.png', zbrush: 'zbrush.png',
-}
-const marqueeApps = [
-  { name: 'Maya', slug: 'maya', mask: 'maya' }, { name: 'Blender', slug: 'blender', mask: 'blender' },
-  { name: 'Houdini', slug: 'houdini', mask: 'houdini' }, { name: 'Unreal Engine', slug: 'unreal-engine', mask: 'unreal' },
-  { name: 'Photoshop', slug: 'photoshop', mask: 'photoshop' }, { name: 'Unity', slug: 'unity', mask: 'unity' },
-  { name: 'Nuke', slug: 'nuke', mask: 'nuke' }, { name: 'Godot', slug: 'godot', mask: 'godot' },
-]
+const featured = new Set([
+  'maya', 'blender', 'houdini', 'unreal-engine', 'photoshop', 'unity', 'nuke', 'godot',
+  '3ds-max', 'cinema-4d', 'zbrush',
+])
+const featuredApps = dccIntegrations.filter(app => featured.has(app.slug))
 </script>
 <template>
   <section class="home-section home-integrations" aria-labelledby="integrations-title">
     <div class="section-intro"><h2 id="integrations-title">{{ copy.title }}</h2><p>{{ copy.description }}</p></div>
-    <div id="integration-marquee" class="logo-strip integration-marquee">
-      <div class="logo-strip-track">
-        <div v-for="repeat in 2" :key="repeat" class="logo-strip-group integration-marquee-group"
-          :aria-hidden="repeat === 2 ? true : undefined">
-          <a v-for="app in marqueeApps" :key="app.slug" :href="`${prefix}/control/${app.slug}`"
-            :tabindex="repeat === 2 ? -1 : undefined" :aria-label="app.name" :title="app.name">
-            <span class="integration-mark" :style="{ '--integration-logo': `url('/dcc-logos/monochrome/${app.mask}.svg')` }" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+    <div id="integration-marquee" class="integration-shortcuts">
+      <a v-for="app in featuredApps" :key="app.slug" :href="`${prefix}/control/${app.slug}`">
+        <WorkflowMark :host="app.dccType || app.slug" />{{ app.name }}
+      </a>
     </div>
-    <details class="integration-disclosure"><summary>{{ formatMessage(copy.all, { total: dccIntegrations.length }) }}</summary><p class="integration-catalog-note">{{ formatMessage(copy.catalog, { released: releasedIntegrations.length }) }} <a href="/catalog/core-v0.20.39-dcc-types.json">{{ copy.evidence }}</a></p><div class="integration-directory"><a v-for="app in dccIntegrations" :key="app.slug" :href="`${prefix}/control/${app.slug}`"><span class="integration-icon" :class="{ 'on-dark': ['wwise', 'mari', 'shogun'].includes(app.slug) }"><img v-if="logos[app.slug]" :src="`/dcc-logos/${logos[app.slug]}`" :alt="app.name" :class="{ 'dcc-logo-invert-dark': app.slug === 'unreal-engine' }" width="28" height="28" loading="lazy"><span v-else aria-hidden="true">{{ app.name.slice(0, 2) }}</span></span>{{ app.name }} <span class="integration-arrow" aria-hidden="true">↗</span></a></div></details>
+    <details class="integration-disclosure">
+      <summary>{{ formatMessage(copy.all, { total: dccIntegrations.length }) }}</summary>
+      <p class="integration-catalog-note">{{ formatMessage(copy.catalog, { released: releasedIntegrations.length }) }} <a href="/catalog/core-v0.20.39-dcc-types.json">{{ copy.evidence }}</a></p>
+      <div class="integration-directory">
+        <a v-for="app in dccIntegrations" :key="app.slug" :href="`${prefix}/control/${app.slug}`">
+          {{ app.name }} <span class="integration-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </details>
     <a class="text-link" :href="`${prefix}/use-cases`">{{ copy.directory }} <span aria-hidden="true">→</span></a>
   </section>
 </template>

@@ -38,7 +38,6 @@
 .collection-record ul { padding-left: 18px; }
 .collection-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding-top: 24px; border-top: 1px solid var(--dcc-line); }
 .home-page .collection-footer p { max-width: 700px; font-size: 12px; }
-.collection-empty { padding-block: 40px; }
 .home-install-options { margin-bottom: 32px; }
 .agent-install-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 12px; }
 .agent-install-heading .install-card-eyebrow { margin: 0; }
@@ -52,25 +51,6 @@
 .agent-install-status { min-height: 20px; margin: 8px 0 0; color: var(--dcc-muted); font-size: 12px; }
 .agent-install-divider { display: flex; align-items: center; gap: 18px; margin: 30px 0 18px; color: var(--dcc-muted); font-size: 11px; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
 .agent-install-divider::before, .agent-install-divider::after { height: 1px; flex: 1; background: var(--dcc-line); content: ''; }
-.agent-logo-rail {
-  --logo-strip-duration: 42s;
-  padding-block: 12px;
-}
-.agent-logo-group button {
-  display: grid;
-  flex: 0 0 clamp(104px, 14vw, 148px);
-  justify-items: center;
-  align-content: center;
-  gap: 10px;
-  padding: 10px 4px;
-  color: var(--dcc-muted);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.agent-logo-group button:hover, .agent-logo-group button:focus-visible, .agent-logo-group button[aria-pressed='true'] { color: var(--dcc-ink); }
-.agent-logo-group button[aria-pressed='true'] > :last-child { text-decoration: underline; text-underline-offset: 4px; }
-.agent-logo { width: 44px; height: 44px; background: currentColor; mask: var(--logo) center / contain no-repeat; }
 .agent-install-details { margin-top: 20px; border-top: 1px solid var(--dcc-line); border-bottom: 1px solid var(--dcc-line); }
 .agent-install-details summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; color: var(--dcc-ink); cursor: pointer; font-size: 13px; }
 .agent-install-details summary span { color: var(--dcc-muted); font-size: 12px; }
