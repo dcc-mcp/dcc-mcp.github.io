@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { integrationCatalogLimits, loadIntegrationCatalog } from './integration-catalog-reader.mjs'
+import { capabilityGrades, integrationCatalogLimits, loadIntegrationCatalog } from './integration-catalog-reader.mjs'
 
 const fixtureRoot = mkdtempSync(join(tmpdir(), 'dcc-mcp-catalog-reader-'))
 const fields = (slugExpression = '"probe"') => `
@@ -110,6 +110,45 @@ try {
   const [statusIntegration] = loadCase('optional-catalog-status', statusLiteral)()
   assert.equal(statusIntegration.catalogStatusEn, 'Independent release')
   assert.equal(statusIntegration.catalogStatusZh, '独立发布')
+
+  assert.deepEqual(capabilityGrades, ['verified', 'partial', 'host_limited', 'untested'])
+  for (const grade of capabilityGrades) {
+    const source = staticLiteral.replace(
+      '"tasksZh": ["one", "two", "three"]',
+      `"tasksZh": ["one", "two", "three"],\n    "capabilityGrade": "${grade}",\n    "capabilityReasonEn": "Why this grade",\n    "capabilityReasonZh": "分级原因"`,
+    )
+    const [integration] = loadCase(`capability-grade-${grade}`, source)()
+    assert.equal(integration.capabilityGrade, grade)
+    assert.equal(integration.capabilityReasonEn, 'Why this grade')
+    assert.equal(integration.capabilityReasonZh, '分级原因')
+  }
+  const invalidGradeSource = staticLiteral.replace(
+    '"tasksZh": ["one", "two", "three"]',
+    '"tasksZh": ["one", "two", "three"],\n    "capabilityGrade": "fully-verified"',
+  )
+  assert.throws(
+    loadCase('capability-grade-invalid', invalidGradeSource),
+    /has invalid capabilityGrade: fully-verified; expected one of verified, partial, host_limited, untested/,
+    'an unknown capabilityGrade must be rejected with the allowed values',
+  )
+  const emptyGradeSource = staticLiteral.replace(
+    '"tasksZh": ["one", "two", "three"]',
+    '"tasksZh": ["one", "two", "three"],\n    "capabilityGrade": ""',
+  )
+  assert.throws(
+    loadCase('capability-grade-empty', emptyGradeSource),
+    /has an invalid capabilityGrade/,
+    'an empty capabilityGrade must be rejected',
+  )
+  const uppercaseGradeSource = staticLiteral.replace(
+    '"tasksZh": ["one", "two", "three"]',
+    '"tasksZh": ["one", "two", "three"],\n    "capabilityGrade": "VERIFIED"',
+  )
+  assert.throws(
+    loadCase('capability-grade-case-sensitive', uppercaseGradeSource),
+    /has invalid capabilityGrade: VERIFIED/,
+    'capabilityGrade values are case-sensitive',
+  )
 
   const validSurrogatePair = staticLiteral.replace(
     '"English summary"',

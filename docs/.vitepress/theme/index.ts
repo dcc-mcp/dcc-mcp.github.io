@@ -4,6 +4,7 @@ import MarketplaceSearch from './components/MarketplaceSearch.vue'
 import ShowcaseGallery from './components/ShowcaseGallery.vue'
 import HomeIntroVideo from './components/HomeIntroVideo.vue'
 import AgentCrew from './components/AgentCrew.vue'
+import CapabilityCaveat from './components/CapabilityCaveat.vue'
 import '@fontsource-variable/geist'
 import './styles.css'
 import HomePage from './components/HomePage.vue'
@@ -18,5 +19,6 @@ export default {
     app.component('ShowcaseGallery', ShowcaseGallery)
     app.component('HomeIntroVideo', HomeIntroVideo)
     app.component('AgentCrew', AgentCrew)
+    app.component('CapabilityCaveat', CapabilityCaveat)
   },
 }

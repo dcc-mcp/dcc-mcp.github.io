@@ -25,6 +25,15 @@ const optionalStringFields = Object.freeze([
   'availabilityZh',
   'catalogStatusEn',
   'catalogStatusZh',
+  'capabilityGrade',
+  'capabilityReasonEn',
+  'capabilityReasonZh',
+])
+export const capabilityGrades = Object.freeze([
+  'verified',
+  'partial',
+  'host_limited',
+  'untested',
 ])
 const taskFields = Object.freeze(['tasksEn', 'tasksZh'])
 const allowedFields = new Set([...requiredStringFields, ...optionalStringFields, ...taskFields])
@@ -255,6 +264,12 @@ const validateIntegration = (integration, index) => {
     if (integration[field] !== undefined && (typeof integration[field] !== 'string' || !integration[field])) {
       throw new Error(`DCC integration ${index} has an invalid ${field}`)
     }
+  }
+  if (integration.capabilityGrade !== undefined && !capabilityGrades.includes(integration.capabilityGrade)) {
+    throw new Error(
+      `DCC integration ${index} has invalid capabilityGrade: ${integration.capabilityGrade}; `
+      + `expected one of ${capabilityGrades.join(', ')}`,
+    )
   }
   for (const field of taskFields) {
     if (!Array.isArray(integration[field])

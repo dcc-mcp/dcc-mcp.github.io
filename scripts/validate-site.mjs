@@ -730,6 +730,26 @@ for (const file of [join(dist, 'ecosystem.html'), join(dist, 'zh', 'ecosystem.ht
   if (missing.length) throw new Error(`${file} is missing active organization repositories: ${missing.join(', ')}`)
 }
 
+// Capability caveats must be generated from catalog fields, not maintained as prose.
+const chineseEcosystem = readFileSync(join(dist, 'zh', 'ecosystem.html'), 'utf8')
+const englishEcosystem = readFileSync(join(dist, 'ecosystem.html'), 'utf8')
+for (const integration of integrations) {
+  if (!integration.capabilityGrade) continue
+  const reason = integration.capabilityReasonEn
+  if (!reason) throw new Error(`${integration.slug} has a capabilityGrade without capabilityReasonEn`)
+  if (!integration.capabilityReasonZh) {
+    throw new Error(`${integration.slug} has a capabilityGrade without capabilityReasonZh`)
+  }
+  if (!englishEcosystem.includes(`data-capability-grade="${integration.capabilityGrade}"`)
+    || !englishEcosystem.includes(reason)) {
+    throw new Error(`${integration.slug} English capability caveat was not rendered from catalog fields`)
+  }
+  if (!chineseEcosystem.includes(`data-capability-grade="${integration.capabilityGrade}"`)
+    || !chineseEcosystem.includes(integration.capabilityReasonZh)) {
+    throw new Error(`${integration.slug} Chinese capability caveat was not rendered from catalog fields`)
+  }
+}
+
 const showcaseSource = readFileSync(join(root, 'docs', '.vitepress', 'theme', 'components', 'ShowcaseGallery.vue'), 'utf8')
 for (const asset of ['blender-lookdev.webp', 'marmoset-pbr-lookdev.webp', 'dcc-mcp-wwise-dark.svg', 'houdini-portal.png', 'hunyuan3d.webp', 'geospatial-city.webp', 'maya-architecture.jpg', 'kenney-assets.webp', 'cache-inspection-workflow.webp', 'cinema4d-typed-scene.webp', 'comfyui-typed-workflow.webp', 'freecad-game-ready-pipeline.webp', 'illustrator-typed-vector-workflow.webp', 'openscad-parametric-pipeline.webp', 'sketchup-typed-modeling.webp', 'shogun-typed-mocap-workflow.webp', 'touchdesigner-typed-operator-workflow.webp', 'tiled-typed-map-workflow.webp', 'material-maker-typed-material-workflow.webp', 'speedtree-to-unreal-engine.webp', 'krita-typed-paint-workflow.webp', 'gimp-typed-image-workflow.webp', 'katana-typed-lookdev-workflow.webp', 'premiere-typed-edit-workflow.webp']) {
   if (!showcaseSource.includes(asset)) throw new Error(`Showcase gallery is missing ${asset}`)

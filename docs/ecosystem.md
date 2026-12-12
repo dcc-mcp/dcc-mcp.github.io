@@ -52,6 +52,14 @@ identifiers. Catalog installation is available for 33; `kdenlive`,
 `catalog_install_available=false`. A catalog definition or an independent
 adapter release does not establish a live host or completed production acceptance.
 
+## Capability grades
+
+<CapabilityCaveat language="en" />
+
+The machine-readable grade and reason for each entry come from the shared integration
+catalog; the explanations below are generated from those fields rather than maintained
+as prose.
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) — Autodesk 3ds Max.
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) — Bounded synthetic volumes, material phantoms, and sphere meshes with NRRD/STL export, MRB scene round-trips, camera and slice setup, and PNG previews. Synthetic data only: no patient data, DICOM import, clinical claims, or arbitrary scene loading. Source candidate pinned to Core and server 0.20.41 with native requalification pending; not an adapter identifier in the catalog checked by CLI 0.20.39.
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) — Adobe After Effects.
@@ -70,7 +78,7 @@ adapter release does not establish a live host or completed production acceptanc
 - [Illustrator](https://github.com/dcc-mcp/dcc-mcp-illustrator) — Typed Adobe Illustrator documents, vector artwork, official DOM editing, and production export.
 - [Inkscape](https://github.com/dcc-mcp/dcc-mcp-inkscape) — Source integration outside the catalog checked by CLI 0.20.39. The cloud MCP production workflow remains blocked by provenance validation; see the [cloud test record](/cloud-agents#cloud-mcp-tests).
 - [Katana](https://github.com/dcc-mcp/dcc-mcp-katana) — Foundry Katana.
-- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) — Project authoring, MLT rendering, and shared DCC-CUA editor control. The repository has independently released v0.1.1 ([release source](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e)); the catalog checked by CLI 0.20.39 lists `kdenlive` at 0.1.0 with `catalog_install_available=false`. This catalog check did not perform live editor or render acceptance. See the [Kdenlive control guide](/control/kdenlive).
+- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) — Project authoring, MLT rendering, and shared DCC-CUA editor control. The repository has independently released v0.1.1 ([release source](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e)); the catalog checked by CLI 0.20.39 lists `kdenlive` at 0.1.0 with `catalog_install_available=false`. See the capability grade above and the [Kdenlive control guide](/control/kdenlive).
 - [KiCad](https://github.com/dcc-mcp/dcc-mcp-kicad) — Typed headless KiCad 9 board work through the native `pcbnew` API and `kicad-cli`; it owns an isolated board instead of attaching to PCB Editor or providing IPC/UI control. Source candidate pinned to Core and server 0.20.41 with native requalification pending; no release, and not an adapter identifier in the catalog checked by CLI 0.20.39.
 - [Krita](https://github.com/dcc-mcp/dcc-mcp-krita) — Krita.
 - [LiquiGen](https://github.com/dcc-mcp/dcc-mcp-liquigen) — Typed node-graph inspection, bounded simulation controls, VAT export, and Unreal Engine handoff; listed as `liquigen` in the catalog checked by CLI 0.20.39.

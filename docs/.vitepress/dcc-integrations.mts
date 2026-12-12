@@ -17,6 +17,9 @@ export type DccIntegration = {
   availabilityZh?: string
   catalogStatusEn?: string
   catalogStatusZh?: string
+  capabilityGrade?: 'verified' | 'partial' | 'host_limited' | 'untested'
+  capabilityReasonEn?: string
+  capabilityReasonZh?: string
 }
 
 export const dccIntegrations: DccIntegration[] = dccIntegrationCatalog
