@@ -18,12 +18,12 @@ These files come from the DCC-MCP artwork repository, Studio `0.2.0-rc.1` (2026-
 
 - `agent-crew/` contains the five original AI-assisted role characters adapted from the Monica Agent Team sharing project. The [source record](agent-crew/README.md) includes geometry definitions, unmodified PNG/GIF derivatives and MIT notices. These illustrate creative workflow roles; they do not display live Agent status or replace the official DCC-MCP logo.
 
-- `dcc-mcp-logo.png` is an exact copy of the authoritative lockup used by the DCC-MCP-Core README. The social card and repository README reuse it without redrawing the mark.
+- The header, README and favicon use the [Studio family](https://github.com/dcc-mcp/artwork/tree/2651d268dfa0aba4408db74a895cc45fac1dd5bd/studio/brand/family).
 - `dcc-mcp-hero-atmosphere-source.png` is the original supporting background generated with OpenAI ImageGen on 2026-07-29. It intentionally contains no logo, text, third-party marks, or product UI.
 - `dcc-mcp-hero-atmosphere.webp` is the optimized web derivative of the original atmosphere.
 - `dcc-mcp-logo-dark-source.png` is the original ImageGen dark-mode lockup created from the official logo on 2026-07-29 after explicit approval to optimize the website palette. The source logo remains unchanged.
 - `dcc-mcp-logo-dark-transparent.webp` removes only the generated near-black canvas so the optimized lockup can sit cleanly in the site header and homepage hero.
-- `dcc-mcp-logo-admin-light.png` and `dcc-mcp-logo-admin-dark.png` are exact copies of the official light/dark lockups used by the DCC-MCP Core Admin UI. The website navigation reuses them so both products share one theme-aware brand treatment.
+- Both Admin PNGs render the matching outlined mark at 1083 × 288. Earlier campaign artwork is retained as source material.
 - `social-card.png` is a deterministic composition of the authoritative logo and generated atmosphere for link previews.
 - `dcc-mcp-wwise.svg` and `dcc-mcp-wwise-dark.svg` are deterministic light and dark Wwise lockups generated with the `dcc-brand-lockup` contract. Product identity is carried by the audio waveform motif and the `WWISE` footer label without placing a product badge over the shared mark.
 

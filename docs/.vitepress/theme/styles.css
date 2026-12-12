@@ -48,7 +48,7 @@ a, button, input, select, summary { touch-action: manipulation; }
 .VPNavBar .divider-line { background: var(--dcc-line); }
 .VPNavBar .container { padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); }
 .VPNavBarTitle .title { gap: 9px; font-weight: 650; letter-spacing: -.035em; }
-.VPNavBarTitle .logo { width: 64px; height: 30px; object-fit: contain; }
+.VPNavBarTitle .logo { width: 100px; height: 30px; object-fit: contain; }
 .VPNavBarMenuLink, .VPNavBarMenuGroup .button { font-size: 13px !important; }
 .VPNavBarMenuGroup .menu { max-height: calc(100dvh - var(--vp-nav-height) - 24px); overflow-y: auto; overscroll-behavior: contain; }
 .VPNavBarSearch .DocSearch-Button { border-radius: 999px; border-color: var(--dcc-line); background: transparent; }
