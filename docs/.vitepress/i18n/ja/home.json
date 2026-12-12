@@ -28,6 +28,8 @@
     "demos": "制作手順と作例"
   },
   "HomeHero": {
+    "voxyAlt": "アニメーションカーブのキーフレームを一緒に調整する Voxy の Classic と Fold",
+    "voxyLink": "Agent Buddy で Voxy に会う",
     "eyebrow": "制作ツールをつなぐ",
     "title": "いつもの制作環境で",
     "appPrefix": "",

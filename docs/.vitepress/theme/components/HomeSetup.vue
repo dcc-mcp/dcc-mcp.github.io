@@ -34,8 +34,15 @@ onBeforeUnmount(() => clearTimeout(timer))
   <section id="install-prompt" class="home-section home-setup" aria-labelledby="setup-title">
     <div class="section-intro"><p class="home-eyebrow">{{ copy.eyebrow }}</p><h2 id="setup-title">{{ copy.title }}</h2><p>{{ copy.description }}</p></div>
     <HomeInstallOptions :locale="locale" />
-    <div class="setup-prompt"><p>{{ copy.prompt }}</p><button type="button" class="site-button primary" @click="copyPrompt">{{ state === 'copied' ? copy.copied : copy.button }} <span aria-hidden="true">{{ state === 'copied' ? '✓' : '↗' }}</span></button></div>
-    <p class="copy-status" role="status">{{ state === 'error' ? copy.error : state === 'copied' ? copy.copied : '' }}</p>
+    <div class="setup-prompt">
+      <img :src="`/brand/voxy/${state === 'copied' ? 'happy' : state === 'error' ? 'warn' : 'look'}.svg`"
+        alt="" width="64" height="64" loading="lazy">
+      <p>{{ copy.prompt }}</p>
+      <button type="button" class="site-button primary" @click="copyPrompt">
+        {{ state === 'copied' ? copy.copied : copy.button }} <span aria-hidden="true">{{ state === 'copied' ? '✓' : '↗' }}</span>
+      </button>
+    </div>
+    <p class="copy-status" :data-state="state" role="status">{{ state === 'error' ? copy.error : state === 'copied' ? copy.copied : '' }}</p>
     <details class="setup-details"><summary>{{ copy.details }}</summary><pre><code>{{ fullPrompt }}</code></pre></details>
     <a class="text-link" :href="`${localePrefix(locale)}/agents`">{{ copy.guide }} <span aria-hidden="true">→</span></a>
   </section>

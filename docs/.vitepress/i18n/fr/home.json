@@ -28,6 +28,8 @@
     "demos": "Rôles de production et démonstrations"
   },
   "HomeHero": {
+    "voxyAlt": "Classic et Fold, les deux Voxy, ajustent une image clé sur une courbe d’animation",
+    "voxyLink": "Découvrir Voxy dans Agent Buddy",
     "eyebrow": "Outils de production",
     "title": "Reliez vos outils",
     "appPrefix": "à",

@@ -28,6 +28,8 @@
     "demos": "Rollen und Produktionsabläufe ansehen"
   },
   "HomeHero": {
+    "voxyAlt": "Voxy Classic und Fold justieren gemeinsam einen Keyframe auf einer Animationskurve",
+    "voxyLink": "Voxy in Agent Buddy kennenlernen",
     "eyebrow": "Werkzeuge für die Produktion",
     "title": "Verbinde deine Werkzeuge",
     "appPrefix": "mit",

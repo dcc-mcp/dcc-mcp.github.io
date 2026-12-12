@@ -79,7 +79,11 @@ function reset() { query.value = ''; onlyPlayable.value = false }
         </details>
       </article>
     </div>
-    <div v-if="visible.length === 0" class="collection-empty"><p>{{ copy.empty }}</p><button type="button" @click="reset">{{ copy.reset }}</button></div>
+    <div v-if="visible.length === 0" class="collection-empty">
+      <img src="/brand/voxy/look.svg" alt="" width="64" height="64">
+      <p>{{ copy.empty }}</p>
+      <button type="button" @click="reset">{{ copy.reset }}</button>
+    </div>
     <footer class="collection-footer"><p>{{ copy.provenance }}</p><a :href="prefix" target="_self">{{ copy.collection }} <span aria-hidden="true">↗</span></a></footer>
   </section>
 </template>

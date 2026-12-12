@@ -28,6 +28,8 @@
     "demos": "역할별 작업과 제작 사례"
   },
   "HomeHero": {
+    "voxyAlt": "애니메이션 곡선의 키프레임을 함께 조정하는 Voxy의 Classic과 Fold",
+    "voxyLink": "Agent Buddy에서 Voxy 만나기",
     "eyebrow": "제작 도구 연동",
     "title": "제작 도구 연결",
     "appPrefix": "",
