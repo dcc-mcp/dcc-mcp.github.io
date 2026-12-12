@@ -13,49 +13,49 @@
       {
         "id": "model",
         "name": "Modeling",
-        "purpose": "model",
+        "purpose": "Check wing topology",
         "task": "Check the edge loops along each wing fold and keep the mesh editable.",
         "href": "/control/blender"
       },
       {
         "id": "rig",
         "name": "Rigging",
-        "purpose": "rig",
+        "purpose": "Place wing pivots",
         "task": "Place the pivots on the folds and test the full range of both wings.",
         "href": "/control/maya"
       },
       {
         "id": "skin",
         "name": "Skinning",
-        "purpose": "skin",
+        "purpose": "Blend skin weights",
         "task": "Blend the weights at the wing roots without pulling the body out of shape.",
         "href": "/control/maya"
       },
       {
         "id": "anim",
         "name": "Animation",
-        "purpose": "anim",
+        "purpose": "Time a wingbeat",
         "task": "Animate one wingbeat in 24 frames and mark the highest point.",
         "href": "/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "Parameters",
-        "purpose": "param",
+        "purpose": "Compare fold angles",
         "task": "Compare three fold angles with the camera locked.",
         "href": "/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "Look development",
-        "purpose": "lookdev",
+        "purpose": "Test paper finishes",
         "task": "Try two paper finishes under the same soft light and save both previews.",
         "href": "/marketplace"
       },
       {
         "id": "code",
         "name": "Code & docs",
-        "purpose": "code",
+        "purpose": "Check wing names",
         "task": "Write a script that checks the wing names and document how to run it.",
         "href": "/developers"
       }

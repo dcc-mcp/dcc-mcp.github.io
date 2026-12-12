@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "Modélisation",
-        "purpose": "model",
+        "purpose": "Vérifier la topologie",
         "task": "Vérifie les arêtes le long des plis des ailes et garde le maillage modifiable.",
         "href": "/fr/control/blender"
       },
       {
         "id": "rig",
         "name": "Rigging",
-        "purpose": "rig",
+        "purpose": "Placer les pivots",
         "task": "Place les pivots sur les plis et teste l’amplitude des deux ailes.",
         "href": "/fr/control/maya"
       },
       {
         "id": "skin",
         "name": "Skinning",
-        "purpose": "skin",
+        "purpose": "Lisser les poids",
         "task": "Lisse les poids à la base des ailes sans déformer le corps.",
         "href": "/fr/control/maya"
       },
       {
         "id": "anim",
         "name": "Animation",
-        "purpose": "anim",
+        "purpose": "Animer un battement d’ailes",
         "task": "Anime un battement sur 24 images et marque le point le plus haut.",
         "href": "/fr/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "Réglages",
-        "purpose": "param",
+        "purpose": "Comparer les angles de pliage",
         "task": "Compare trois angles de pliage à caméra fixe.",
         "href": "/fr/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "Matières et lumière",
-        "purpose": "lookdev",
+        "purpose": "Tester les papiers",
         "task": "Teste deux papiers sous la même lumière douce et enregistre les deux aperçus.",
         "href": "/fr/marketplace"
       },
       {
         "id": "code",
         "name": "Code et documentation",
-        "purpose": "code",
+        "purpose": "Vérifier les noms des ailes",
         "task": "Écris un script pour vérifier les noms des ailes et explique comment le lancer.",
         "href": "/fr/developers"
       }

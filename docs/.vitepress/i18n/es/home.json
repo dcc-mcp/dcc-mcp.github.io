@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "Modelado",
-        "purpose": "model",
+        "purpose": "Revisar la topología",
         "task": "Revisa las aristas en los pliegues de las alas y conserva la malla editable.",
         "href": "/es/control/blender"
       },
       {
         "id": "rig",
         "name": "Rigging",
-        "purpose": "rig",
+        "purpose": "Situar los pivotes",
         "task": "Coloca los pivotes en los pliegues y prueba el recorrido de ambas alas.",
         "href": "/es/control/maya"
       },
       {
         "id": "skin",
         "name": "Pesos",
-        "purpose": "skin",
+        "purpose": "Suavizar los pesos",
         "task": "Suaviza los pesos en la base de las alas sin deformar el cuerpo.",
         "href": "/es/control/maya"
       },
       {
         "id": "anim",
         "name": "Animación",
-        "purpose": "anim",
+        "purpose": "Animar un aleteo",
         "task": "Anima un aleteo en 24 fotogramas y marca el punto más alto.",
         "href": "/es/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "Parámetros",
-        "purpose": "param",
+        "purpose": "Comparar ángulos de pliegue",
         "task": "Compara tres ángulos de plegado con la cámara fija.",
         "href": "/es/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "Materiales y luz",
-        "purpose": "lookdev",
+        "purpose": "Probar acabados de papel",
         "task": "Prueba dos acabados de papel con la misma luz suave y guarda ambas vistas previas.",
         "href": "/es/marketplace"
       },
       {
         "id": "code",
         "name": "Código y documentación",
-        "purpose": "code",
+        "purpose": "Validar nombres de alas",
         "task": "Escribe un script para comprobar los nombres de las alas y explica cómo ejecutarlo.",
         "href": "/es/developers"
       }

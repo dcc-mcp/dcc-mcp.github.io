@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "モデリング",
-        "purpose": "model",
+        "purpose": "翼のトポロジーを確認",
         "task": "翼の折り目に沿ってエッジを確認し、メッシュを編集できる状態にしてください。",
         "href": "/ja/control/blender"
       },
       {
         "id": "rig",
         "name": "リギング",
-        "purpose": "rig",
+        "purpose": "回転軸を配置",
         "task": "折り目に回転軸を置き、両翼の可動域を確認してください。",
         "href": "/ja/control/maya"
       },
       {
         "id": "skin",
         "name": "スキニング",
-        "purpose": "skin",
+        "purpose": "ウェイトを滑らかに調整",
         "task": "翼を上げても胴体が崩れないように付け根のウェイトをなじませてください。",
         "href": "/ja/control/maya"
       },
       {
         "id": "anim",
         "name": "アニメーション",
-        "purpose": "anim",
+        "purpose": "羽ばたきのタイミングを調整",
         "task": "24フレームで一度羽ばたかせ、翼端の最高点に印を付けてください。",
         "href": "/ja/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "パラメータ調整",
-        "purpose": "param",
+        "purpose": "折り角を比較",
         "task": "カメラを固定し、3種類の折り角を比較してください。",
         "href": "/ja/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "質感と照明",
-        "purpose": "lookdev",
+        "purpose": "紙の質感をテスト",
         "task": "同じ柔らかい光で2種類の紙の質感を試し、両方のプレビューを保存してください。",
         "href": "/ja/marketplace"
       },
       {
         "id": "code",
         "name": "コードと文書",
-        "purpose": "code",
+        "purpose": "翼の名前を検証",
         "task": "翼の名前を確認するスクリプトを書き、実行方法を説明してください。",
         "href": "/ja/developers"
       }

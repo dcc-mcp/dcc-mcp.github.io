@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "Modellierung",
-        "purpose": "model",
+        "purpose": "Flügeltopologie prüfen",
         "task": "Prüfe den Kantenverlauf an den Flügelfalten und halte das Netz editierbar.",
         "href": "/de/control/blender"
       },
       {
         "id": "rig",
         "name": "Rigging",
-        "purpose": "rig",
+        "purpose": "Drehpunkte setzen",
         "task": "Setze die Drehpunkte auf die Falten und teste den Bewegungsumfang beider Flügel.",
         "href": "/de/control/maya"
       },
       {
         "id": "skin",
         "name": "Skinning",
-        "purpose": "skin",
+        "purpose": "Gewichte glätten",
         "task": "Glätte die Gewichte an den Flügelansätzen, damit der Körper seine Form behält.",
         "href": "/de/control/maya"
       },
       {
         "id": "anim",
         "name": "Animation",
-        "purpose": "anim",
+        "purpose": "Flügelschlag animieren",
         "task": "Animiere einen Flügelschlag in 24 Bildern und markiere den höchsten Punkt.",
         "href": "/de/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "Parameter",
-        "purpose": "param",
+        "purpose": "Faltwinkel vergleichen",
         "task": "Vergleiche drei Faltwinkel bei fester Kamera.",
         "href": "/de/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "Material und Licht",
-        "purpose": "lookdev",
+        "purpose": "Papierarten testen",
         "task": "Teste zwei Papiersorten im selben weichen Licht und speichere beide Vorschauen.",
         "href": "/de/marketplace"
       },
       {
         "id": "code",
         "name": "Code und Doku",
-        "purpose": "code",
+        "purpose": "Flügelnamen prüfen",
         "task": "Schreibe ein Skript zur Prüfung der Flügelnamen und erkläre den Aufruf.",
         "href": "/de/developers"
       }

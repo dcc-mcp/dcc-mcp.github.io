@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "Modelagem",
-        "purpose": "model",
+        "purpose": "Verificar a topologia",
         "task": "Confira as arestas nas dobras das asas e mantenha a malha editável.",
         "href": "/pt/control/blender"
       },
       {
         "id": "rig",
         "name": "Rigging",
-        "purpose": "rig",
+        "purpose": "Posicionar os pivôs",
         "task": "Posicione os pivôs nas dobras e teste a amplitude das duas asas.",
         "href": "/pt/control/maya"
       },
       {
         "id": "skin",
         "name": "Pesos",
-        "purpose": "skin",
+        "purpose": "Suavizar os pesos",
         "task": "Suavize os pesos na base das asas sem deformar o corpo.",
         "href": "/pt/control/maya"
       },
       {
         "id": "anim",
         "name": "Animação",
-        "purpose": "anim",
+        "purpose": "Animar uma batida de asas",
         "task": "Anime uma batida de asas em 24 quadros e marque o ponto mais alto.",
         "href": "/pt/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "Parâmetros",
-        "purpose": "param",
+        "purpose": "Comparar ângulos de dobra",
         "task": "Compare três ângulos de dobra com a câmera fixa.",
         "href": "/pt/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "Materiais e luz",
-        "purpose": "lookdev",
+        "purpose": "Testar acabamentos do papel",
         "task": "Teste dois acabamentos de papel sob a mesma luz suave e salve as duas prévias.",
         "href": "/pt/marketplace"
       },
       {
         "id": "code",
         "name": "Código e documentação",
-        "purpose": "code",
+        "purpose": "Verificar nomes das asas",
         "task": "Escreva um script para verificar os nomes das asas e explique como executá-lo.",
         "href": "/pt/developers"
       }

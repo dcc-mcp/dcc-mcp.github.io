@@ -523,49 +523,49 @@
       {
         "id": "model",
         "name": "모델링",
-        "purpose": "model",
+        "purpose": "날개 토폴로지 확인",
         "task": "날개 접힌 선을 따라 에지 흐름을 확인하고 메시를 편집할 수 있게 유지해 주세요.",
         "href": "/ko/control/blender"
       },
       {
         "id": "rig",
         "name": "리깅",
-        "purpose": "rig",
+        "purpose": "회전축 배치",
         "task": "접힌 선에 회전축을 놓고 양쪽 날개의 동작 범위를 확인해 주세요.",
         "href": "/ko/control/maya"
       },
       {
         "id": "skin",
         "name": "스키닝",
-        "purpose": "skin",
+        "purpose": "가중치 다듬기",
         "task": "날개를 올려도 몸통이 변형되지 않게 날개 뿌리의 가중치를 부드럽게 조정해 주세요.",
         "href": "/ko/control/maya"
       },
       {
         "id": "anim",
         "name": "애니메이션",
-        "purpose": "anim",
+        "purpose": "날갯짓 타이밍 조정",
         "task": "24프레임으로 날갯짓 한 번을 만들고 날개 끝이 가장 높은 프레임을 표시해 주세요.",
         "href": "/ko/control/unreal-engine"
       },
       {
         "id": "param",
         "name": "매개변수 조정",
-        "purpose": "param",
+        "purpose": "접는 각도 비교",
         "task": "카메라를 고정하고 접는 각도 세 가지를 비교해 주세요.",
         "href": "/ko/control/houdini"
       },
       {
         "id": "lookdev",
         "name": "재질과 조명",
-        "purpose": "lookdev",
+        "purpose": "종이 질감 테스트",
         "task": "같은 부드러운 조명에서 두 종류의 종이 질감을 시험하고 미리보기를 각각 저장해 주세요.",
         "href": "/ko/marketplace"
       },
       {
         "id": "code",
         "name": "코드와 문서",
-        "purpose": "code",
+        "purpose": "날개 이름 검사",
         "task": "날개 이름을 검사하는 스크립트를 작성하고 실행 방법을 설명해 주세요.",
         "href": "/ko/developers"
       }

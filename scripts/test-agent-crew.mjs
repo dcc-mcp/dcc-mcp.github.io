@@ -25,6 +25,12 @@ for (const locale of ['en', 'zh', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru']) {
   for (const role of copy.roles) {
     assert(role.href.startsWith(locale === 'en' ? '/' : '/' + locale + '/'))
     assert(role.task && role.name)
+    const purpose = role.purpose.trim()
+    assert(purpose && !ids.includes(purpose.toLowerCase()), `${locale}/${role.id}: expected a display subtitle`)
+    if (locale !== 'en') {
+      const english = translations.en.roles.find(item => item.id === role.id)
+      assert.notEqual(purpose, english.purpose, `${locale}/${role.id}: missing subtitle translation`)
+    }
     for (const pose of ['look', 'idle']) {
       assert(manifest.files.some(asset => asset.source === `studio/pets/${role.id}/${pose}.svg`))
     }
