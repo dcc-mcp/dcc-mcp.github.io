@@ -25,11 +25,11 @@
     "developerBody": "Conecte ferramentas internas e procedimentos de produção para que outras pessoas da equipe possam reutilizá-los.",
     "developerLink": "Guia de desenvolvimento",
     "githubLink": "Ver no GitHub",
-    "demos": "Funções da equipe e demonstrações"
+    "demos": "Vídeos do fluxo de trabalho"
   },
   "HomeHero": {
-    "voxyAlt": "Classic e Fold da Voxy ajustam um quadro-chave em uma curva de animação",
-    "voxyLink": "Conheça Voxy no Agent Buddy",
+    "voxyAlt": "Xiao L, Xiao X e Xiao C no ateliê do grou de papel",
+    "voxyLink": "Conheça a equipe",
     "eyebrow": "Ferramentas de produção",
     "title": "Conecte suas ferramentas",
     "appPrefix": "ao",
@@ -510,55 +510,64 @@
     ]
   },
   "AgentCrew": {
-    "kicker": "A Equipe Criativa",
-    "title": "Dê um rosto ao trabalho.",
-    "description": "Dê a cada etapa do seu fluxo de trabalho criativo um papel específico: torne o texto da descrição do trabalho claro, utilize as ferramentas adequadas, verifique o resultado e, em seguida, passe-o para a próxima pessoa responsável.",
-    "demo": "Papéis ilustrados",
+    "kicker": "DCC Buddy",
+    "title": "Sete especialistas e um grou de papel",
+    "description": "Escolha uma especialidade para ver um exemplo de pedido.",
+    "demo": "Exemplos de funções",
     "play": "Reproduzir animação",
     "pause": "Pausar",
     "reduced": "A animação foi interrompida devido às suas preferências de movimento.",
-    "taskLabel": "Tente uma frase curta como esta:",
-    "linkLabel": "Explore esse fluxo de trabalho.",
+    "taskLabel": "Exemplo de pedido",
+    "linkLabel": "Ver o processo",
     "roles": [
       {
-        "id": "plan",
-        "asset": "planner",
-        "name": "O planejador",
-        "purpose": "Transforme uma ideia ampla em uma tarefa pequena e clara.",
-        "task": "Planeje um modelo de plataforma de exibição de produtos: um único modelo, um fundo neutro e uma lista curta de fotos para serem revisadas.",
-        "href": "/pt/use-cases"
-      },
-      {
-        "id": "make",
-        "asset": "maker",
-        "name": "O criador",
-        "purpose": "Crie e ajuste a cena com as suas ferramentas criativas.",
-        "task": "Crie uma cena simples no Blender. Mantenha os objetos editáveis e salve o projeto para posterior revisão.",
+        "id": "model",
+        "name": "Modelagem",
+        "purpose": "Verificar a topologia",
+        "task": "Confira as arestas nas dobras das asas e mantenha a malha editável.",
         "href": "/pt/control/blender"
       },
       {
-        "id": "look",
-        "asset": "lookdev",
-        "name": "A aparência da artista",
-        "purpose": "Trabalho com materiais, iluminação e no visual geral do produto final.",
-        "task": "Tente usar uma luz suave no estúdio, além de duas opções de materiais para a decoração. Mantenha ambas as versões para poder compará-las.",
+        "id": "rig",
+        "name": "Rigging",
+        "purpose": "Posicionar os pivôs",
+        "task": "Posicione os pivôs nas dobras e teste a amplitude das duas asas.",
+        "href": "/pt/control/maya"
+      },
+      {
+        "id": "skin",
+        "name": "Pesos",
+        "purpose": "Suavizar os pesos",
+        "task": "Suavize os pesos na base das asas sem deformar o corpo.",
+        "href": "/pt/control/maya"
+      },
+      {
+        "id": "anim",
+        "name": "Animação",
+        "purpose": "Animar uma batida de asas",
+        "task": "Anime uma batida de asas em 24 quadros e marque o ponto mais alto.",
+        "href": "/pt/control/unreal-engine"
+      },
+      {
+        "id": "param",
+        "name": "Parâmetros",
+        "purpose": "Comparar ângulos de dobra",
+        "task": "Compare três ângulos de dobra com a câmera fixa.",
+        "href": "/pt/control/houdini"
+      },
+      {
+        "id": "lookdev",
+        "name": "Materiais e luz",
+        "purpose": "Testar acabamentos do papel",
+        "task": "Teste dois acabamentos de papel sob a mesma luz suave e salve as duas prévias.",
         "href": "/pt/marketplace"
       },
       {
-        "id": "review",
-        "asset": "reviewer",
-        "name": "O revisor",
-        "purpose": "Verifique o resultado em comparação com o pedido original.",
-        "task": "Verifique a cena salva, o enquadramento da câmera e o resultado do render. Diga-me o que ainda precisa ser ajustado.",
-        "href": "/pt/showcase"
-      },
-      {
-        "id": "deliver",
-        "asset": "producer",
-        "name": "O produtor",
-        "purpose": "Entregue os arquivos para que outra pessoa possa pegá-los.",
-        "task": "Recolha o projeto editável, faça uma visualização preliminar e leia uma breve nota explicando como abrir e continuar o trabalho.",
-        "href": "/pt/agents"
+        "id": "code",
+        "name": "Código e documentação",
+        "purpose": "Verificar nomes das asas",
+        "task": "Escreva um script para verificar os nomes das asas e explique como executá-lo.",
+        "href": "/pt/developers"
       }
     ]
   },

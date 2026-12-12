@@ -9,10 +9,32 @@ import { createRenderer, createSSRApp, nextTick } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const assetRoot = join(root, 'docs/public/brand/agent-crew')
-const manifest = JSON.parse(readFileSync(join(assetRoot, 'source-manifest.json'), 'utf8'))
+const assetRoot = join(root, 'docs/public/brand')
+const manifest = JSON.parse(readFileSync(join(assetRoot, 'artwork.json'), 'utf8'))
 for (const asset of manifest.files) {
-  assert.equal(createHash('sha256').update(readFileSync(join(assetRoot, asset.file))).digest('hex'), asset.sha256)
+  const bytes = readFileSync(join(root, asset.file))
+  // Match repository bytes on Windows checkouts with automatic CRLF conversion.
+  const content = /\.(css|svg)$/.test(asset.file) ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes
+  assert.equal(createHash('sha256').update(content).digest('hex'), asset.outputSha256 ?? asset.sha256, asset.file)
+}
+const ids = ['model', 'rig', 'skin', 'anim', 'param', 'lookdev', 'code']
+const translations = JSON.parse(readFileSync(join(root, 'docs/.vitepress/theme/components/AgentCrew.content.json'), 'utf8'))
+for (const locale of ['en', 'zh', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru']) {
+  const copy = translations[locale] ?? JSON.parse(readFileSync(join(root, 'docs/.vitepress/i18n', locale, 'home.json'), 'utf8')).AgentCrew
+  assert.deepEqual(copy.roles.map(role => role.id), ids)
+  for (const role of copy.roles) {
+    assert(role.href.startsWith(locale === 'en' ? '/' : '/' + locale + '/'))
+    assert(role.task && role.name)
+    const purpose = role.purpose.trim()
+    assert(purpose && !ids.includes(purpose.toLowerCase()), `${locale}/${role.id}: expected a display subtitle`)
+    if (locale !== 'en') {
+      const english = translations.en.roles.find(item => item.id === role.id)
+      assert.notEqual(purpose, english.purpose, `${locale}/${role.id}: missing subtitle translation`)
+    }
+    for (const pose of ['look', 'idle']) {
+      assert(manifest.files.some(asset => asset.source === `studio/pets/${role.id}/${pose}.svg`))
+    }
+  }
 }
 const componentPath = join(root, 'docs/.vitepress/theme/components/AgentCrew.vue')
 const directory = mkdtempSync(join(root, 'node_modules/.crew-test-'))
@@ -35,7 +57,7 @@ try {
   const { default: AgentCrew } = await import(pathToFileURL(modulePath).href)
   for (const locale of ['en', 'zh']) {
     const html = await renderToString(createSSRApp(AgentCrew, { locale }))
-    assert.equal((html.match(/class="crew-role"/g) ?? []).length, 5)
+    assert.equal((html.match(/class="crew-role"/g) ?? []).length, 7)
     assert(!html.includes('.gif'), 'Server rendering must not auto-load animations')
     assert(html.includes(locale === 'zh' ? '角色示意' : 'Illustrated roles'))
   }
@@ -69,31 +91,36 @@ try {
   const images = () => all(tree).filter((item) => item.type === 'img')
   const roles = () => all(tree).filter((item) => item.props.class === 'crew-role')
   const toggle = all(tree).find((item) => item.type === 'button')
-  assert(images().every((item) => item.props.src.endsWith('.png')))
+  const animated = () => all(tree).some(item => item.props.class === 'crew-roles animated')
+  assert.equal(animated(), false)
+  assert.deepEqual(images().map(item => item.props.src), ids.map((id, index) =>
+    `/brand/specialists/${id}/${index ? 'idle' : 'look'}.svg`))
   toggle.props.onClick()
   await nextTick()
-  assert.equal(images().filter((item) => item.props.src.endsWith('.gif')).length, 1)
+  assert.equal(animated(), true)
   toggle.props.onClick()
   await nextTick()
-  assert(images().every((item) => item.props.src.endsWith('.png')), 'Pause must unload the animated image')
+  assert.equal(animated(), false)
   toggle.props.onClick()
   await nextTick()
-  roles()[2].props.onClick()
-  await nextTick()
-  assert.equal(roles()[2].props['aria-pressed'], true)
-  assert(images()[2].props.src.endsWith('.gif'))
-  assert(images()[0].props.src.endsWith('.png'))
-  assert(all(tree).some((item) => item.text.includes('two material options')))
+  for (const [index, id] of ids.entries()) {
+    roles()[index].props.onClick()
+    await nextTick()
+    assert.equal(roles()[index].props['aria-pressed'], true)
+    assert.equal(images()[index].props.src, `/brand/specialists/${id}/look.svg`)
+    assert.equal(images().filter(item => item.props.src.endsWith('/look.svg')).length, 1)
+    assert(all(tree).some(item => item.text === translations.en.roles[index].task))
+  }
   query.matches = true
   listeners.forEach((callback) => callback())
   await nextTick()
   assert.equal(toggle.props.disabled, true)
-  assert(images().every((item) => item.props.src.endsWith('.png')))
+  assert.equal(animated(), false)
   query.matches = false
   listeners.forEach((callback) => callback())
   await nextTick()
   assert.equal(toggle.props.disabled, false)
-  assert(images().every((item) => item.props.src.endsWith('.png')), 'Preference changes must not restart animation')
+  assert.equal(animated(), false, 'Preference changes must not restart animation')
   app.unmount()
   assert.equal(listeners.size, 0)
   delete globalThis.window

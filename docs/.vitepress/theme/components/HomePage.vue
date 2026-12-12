@@ -55,9 +55,9 @@ const copy = computed(() => props.translations?.HomePage ?? (locale.value === 'z
       <a class="text-link" :href="`${localePrefix(locale)}/why-dcc-mcp`">{{ copy.whyLink }} <span aria-hidden="true">→</span></a>
     </section>
     <div class="home-section"><CollectionMasonry :locale="locale" /></div>
+    <AgentCrew class="home-section" :locale="locale" />
     <details class="home-demonstrations home-section">
-      <summary>{{ translations?.HomePage.demos ?? (locale === 'zh' ? '看看创作分工与工作流演示' : 'Explore creative roles and workflow films') }}</summary>
-      <AgentCrew :locale="locale" />
+      <summary>{{ translations?.HomePage.demos ?? (locale === 'zh' ? '工作流演示视频' : 'Workflow films') }}</summary>
       <HomeIntroVideo :locale="locale" />
     </details>
     <section class="home-section home-marketplace-section" aria-labelledby="home-marketplace-title">

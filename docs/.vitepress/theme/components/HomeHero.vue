@@ -37,13 +37,13 @@ onBeforeUnmount(() => {
 })
 
 const copy = computed(() => localCopy.value ?? (props.locale === 'zh' ? {
-  voxyAlt: 'Voxy 方糖和折角团一起调整动画曲线上的关键帧', voxyLink: '在 Agent Buddy 认识 Voxy',
+  voxyAlt: '小L、小X和小C在纸鹤工作室', voxyLink: '认识三位搭档',
   eyebrow: '连接你已经在用的工具', title: '让工作流', appPrefix: '连接', punctuation: '等软件。',
   accessibleTitle: '让工作流连接 Maya、Blender、Houdini 等软件，由 Agent 协调制作、检查与交付。',
   description: '给 Agent 一个目标。DCC-MCP 通过经过验证的工具，把制作、检查和交付串起来；团队继续使用熟悉的软件、脚本和服务。',
   start: '接入你的工作流', explore: '浏览真实案例', note: '开源 · 本地运行 · 基于现有工具', prefix: '/zh',
 } : {
-  voxyAlt: 'Voxy Classic and Fold balance a keyframe on an animation curve', voxyLink: 'Meet Voxy in Agent Buddy',
+  voxyAlt: 'Xiao L, Xiao X and Xiao C in the paper crane studio', voxyLink: 'Meet the team',
   eyebrow: 'CONNECT THE TOOLS YOU ALREADY USE', title: 'Connect your pipeline', appPrefix: 'to', punctuation: '.',
   accessibleTitle: 'Connect your existing pipeline to Maya, Blender, Houdini, and the creative applications your team already uses.',
   description: 'Give your agent a goal. DCC-MCP connects verified tools across production, review, and delivery, so your team can keep its software, scripts, and handoffs.',
@@ -75,8 +75,12 @@ const copy = computed(() => localCopy.value ?? (props.locale === 'zh' ? {
       <p class="home-hero-note">{{ copy.note }}</p>
     </div>
     <a class="home-hero-voxy" href="https://github.com/dcc-mcp/dcc-buddy" target="_blank" rel="noreferrer">
-      <img src="/brand/voxy/keyframe.webp" :alt="copy.voxyAlt" width="1672" height="941" fetchpriority="high">
-      <span>{{ copy.voxyLink }} <span aria-hidden="true">↗</span></span>
+      <img src="/brand/studio.webp" :alt="copy.voxyAlt" width="1672" height="941" fetchpriority="high">
+      <span>
+        <img src="/brand/dcc-buddy-light.svg" class="buddy-logo light" width="421" height="96" alt="DCC Buddy">
+        <img src="/brand/dcc-buddy-dark.svg" class="buddy-logo dark" width="421" height="96" alt="DCC Buddy">
+        <span>{{ copy.voxyLink }} <span aria-hidden="true">↗</span></span>
+      </span>
     </a>
   </header>
 </template>

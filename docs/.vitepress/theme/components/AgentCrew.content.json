@@ -1,38 +1,126 @@
 {
   "en": {
-    "kicker": "THE CREATIVE CREW",
-    "title": "Put a face to the work.",
-    "description": "Give the steps in your creative workflow a role: make the brief clear, build in your tools, check the result, and pass it on.",
+    "kicker": "DCC Buddy",
+    "title": "Seven specialists, one paper crane",
+    "description": "Choose a specialist to see how they would work on the crane.",
     "demo": "Illustrated roles",
     "play": "Animate selected character",
     "pause": "Pause animation",
     "reduced": "Animation paused by your motion preference",
-    "taskLabel": "Try a brief like this",
-    "linkLabel": "Explore this workflow",
+    "taskLabel": "Sample brief",
+    "linkLabel": "Explore the workflow",
     "roles": [
-      { "id": "plan", "asset": "planner", "name": "The planner", "purpose": "Turn a broad idea into a small, clear task.", "task": "Plan a product turntable: one model, a neutral background, and a short list of shots to review.", "href": "/use-cases" },
-      { "id": "make", "asset": "maker", "name": "The maker", "purpose": "Build and adjust the scene in your creative tools.", "task": "Create a simple scene in Blender, keep the objects editable, and save the project for review.", "href": "/control/blender" },
-      { "id": "look", "asset": "lookdev", "name": "The look artist", "purpose": "Work on materials, lighting, and the final look.", "task": "Try a soft studio light and two material options. Keep both versions so I can compare them.", "href": "/marketplace" },
-      { "id": "review", "asset": "reviewer", "name": "The reviewer", "purpose": "Check the result against the original request.", "task": "Check the saved scene, camera framing, and render output. Tell me what still needs attention.", "href": "/showcase" },
-      { "id": "deliver", "asset": "producer", "name": "The producer", "purpose": "Hand over files someone else can pick up.", "task": "Collect the editable project, preview, and a short note explaining how to open and continue the work.", "href": "/agents" }
+      {
+        "id": "model",
+        "name": "Modeling",
+        "purpose": "Check wing topology",
+        "task": "Check the edge loops along each wing fold and keep the mesh editable.",
+        "href": "/control/blender"
+      },
+      {
+        "id": "rig",
+        "name": "Rigging",
+        "purpose": "Place wing pivots",
+        "task": "Place the pivots on the folds and test the full range of both wings.",
+        "href": "/control/maya"
+      },
+      {
+        "id": "skin",
+        "name": "Skinning",
+        "purpose": "Blend skin weights",
+        "task": "Blend the weights at the wing roots without pulling the body out of shape.",
+        "href": "/control/maya"
+      },
+      {
+        "id": "anim",
+        "name": "Animation",
+        "purpose": "Time a wingbeat",
+        "task": "Animate one wingbeat in 24 frames and mark the highest point.",
+        "href": "/control/unreal-engine"
+      },
+      {
+        "id": "param",
+        "name": "Parameters",
+        "purpose": "Compare fold angles",
+        "task": "Compare three fold angles with the camera locked.",
+        "href": "/control/houdini"
+      },
+      {
+        "id": "lookdev",
+        "name": "Look development",
+        "purpose": "Test paper finishes",
+        "task": "Try two paper finishes under the same soft light and save both previews.",
+        "href": "/marketplace"
+      },
+      {
+        "id": "code",
+        "name": "Code & docs",
+        "purpose": "Check wing names",
+        "task": "Write a script that checks the wing names and document how to run it.",
+        "href": "/developers"
+      }
     ]
   },
   "zh": {
-    "kicker": "认识创作搭档",
-    "title": "给每一份工作，一张熟悉的面孔。",
-    "description": "用角色组织自己的创作流程：说清需求，在软件里制作，检查结果，再把成果交给下一位。",
+    "kicker": "DCC Buddy",
+    "title": "七位专员，一只纸鹤",
+    "description": "选一位专员，看看纸鹤制作的每一步可以怎样交代。",
     "demo": "角色示意",
     "play": "播放所选角色动画",
     "pause": "暂停动画",
     "reduced": "已按系统偏好暂停动画",
-    "taskLabel": "可以这样交代一个任务",
-    "linkLabel": "看看相关工作流",
+    "taskLabel": "示例任务",
+    "linkLabel": "查看相关工作流",
     "roles": [
-      { "id": "plan", "asset": "planner", "name": "任务规划", "purpose": "把宽泛的想法，整理成一件说得清的小事。", "task": "帮我规划一段产品转台：一个模型、干净的背景，再列出需要检查的几个镜头。", "href": "/zh/use-cases" },
-      { "id": "make", "asset": "maker", "name": "场景制作", "purpose": "在熟悉的创作软件里，搭建和调整场景。", "task": "在 Blender 里搭一个简单场景，保留可编辑的物体，保存工程供我检查。", "href": "/zh/control/blender" },
-      { "id": "look", "asset": "lookdev", "name": "材质灯光", "purpose": "尝试材质、灯光和画面的整体感觉。", "task": "试一组柔和的棚拍灯光，做两种材质方案，保留两个版本让我比较。", "href": "/zh/marketplace" },
-      { "id": "review", "asset": "reviewer", "name": "结果检查", "purpose": "对照最初的要求，看成果还缺什么。", "task": "检查保存的工程、镜头构图和渲染文件，把还需要处理的地方告诉我。", "href": "/zh/showcase" },
-      { "id": "deliver", "asset": "producer", "name": "成果交付", "purpose": "整理好文件，让别人能顺手接着做。", "task": "把可编辑工程、预览图和简短说明放在一起，告诉下一位怎么打开、从哪里继续。", "href": "/zh/agents" }
+      {
+        "id": "model",
+        "name": "拓扑方糖",
+        "purpose": "建模",
+        "task": "检查两翼折痕上的布线，保留可编辑的网格。",
+        "href": "/zh/control/blender"
+      },
+      {
+        "id": "rig",
+        "name": "关节豆",
+        "purpose": "绑定",
+        "task": "把旋转支点放在折痕上，测试两翼的活动范围。",
+        "href": "/zh/control/maya"
+      },
+      {
+        "id": "skin",
+        "name": "笔尖团",
+        "purpose": "蒙皮",
+        "task": "让翼根权重平滑过渡，抬翅时保持身体轮廓。",
+        "href": "/zh/control/maya"
+      },
+      {
+        "id": "anim",
+        "name": "帧章",
+        "purpose": "动画",
+        "task": "用 24 帧做一次振翅，标出翅尖最高的那一帧。",
+        "href": "/zh/control/unreal-engine"
+      },
+      {
+        "id": "param",
+        "name": "刻度团",
+        "purpose": "调参",
+        "task": "固定相机，对比三种折叠角度。",
+        "href": "/zh/control/houdini"
+      },
+      {
+        "id": "lookdev",
+        "name": "灯滴",
+        "purpose": "材质灯光",
+        "task": "在同一盏柔光灯下试两种纸张质感，分别保存预览。",
+        "href": "/zh/marketplace"
+      },
+      {
+        "id": "code",
+        "name": "折页团",
+        "purpose": "代码文档",
+        "task": "写一个检查双翼命名的脚本，附上运行说明。",
+        "href": "/zh/developers"
+      }
     ]
   }
 }

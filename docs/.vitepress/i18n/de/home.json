@@ -25,11 +25,11 @@
     "developerBody": "Binde interne Werkzeuge und erprobte Abläufe so ein, dass andere sie weiterverwenden können.",
     "developerLink": "Entwicklerleitfaden",
     "githubLink": "Auf GitHub ansehen",
-    "demos": "Rollen und Produktionsabläufe ansehen"
+    "demos": "Videos zum Arbeitsablauf"
   },
   "HomeHero": {
-    "voxyAlt": "Voxy Classic und Fold justieren gemeinsam einen Keyframe auf einer Animationskurve",
-    "voxyLink": "Voxy in Agent Buddy kennenlernen",
+    "voxyAlt": "Xiao L, Xiao X und Xiao C in der Papierkranich-Werkstatt",
+    "voxyLink": "Das Team kennenlernen",
     "eyebrow": "Werkzeuge für die Produktion",
     "title": "Verbinde deine Werkzeuge",
     "appPrefix": "mit",
@@ -510,55 +510,64 @@
     ]
   },
   "AgentCrew": {
-    "kicker": "Die kreative Gruppe",
-    "title": "Verleihen Sie jedem Aufgabe eine bestimmte Person.",
-    "description": "Geben Sie den Schritten in Ihrem kreativen Arbeitsablauf eine bestimmte Bedeutung zu: Machen Sie die Anweisungen klar, nutzen Sie die entsprechenden Tools, überprüfen Sie das Ergebnis und geben Sie es anschließend weiter.",
-    "demo": "Bildeteilige Rollen",
+    "kicker": "DCC Buddy",
+    "title": "Sieben Fachleute für einen Papierkranich",
+    "description": "Wählen Sie ein Fachgebiet, um eine Beispielaufgabe für den Kranich zu sehen.",
+    "demo": "Rollenbeispiele",
     "play": "Animation abspielen",
     "pause": "Pausieren",
     "reduced": "Die Animation wird durch Ihre Bewegungsvorlieben unterbrochen.",
-    "taskLabel": "Versuchen Sie, einen kurzen Text wie diesen zu schreiben:",
-    "linkLabel": "Erkunden Sie diesen Arbeitsablauf.",
+    "taskLabel": "Beispielauftrag",
+    "linkLabel": "Zum Arbeitsablauf",
     "roles": [
       {
-        "id": "plan",
-        "asset": "planner",
-        "name": "Der Planer",
-        "purpose": "Verwandeln Sie eine grobe Idee in eine kleine, klare Aufgabe.",
-        "task": "Planen Sie eine Produkt-Turnierplatte: Ein Modell, ein neutrales Hintergrundbild sowie eine kurze Liste von Bildern, die besprochen werden sollen.",
-        "href": "/de/use-cases"
-      },
-      {
-        "id": "make",
-        "asset": "maker",
-        "name": "Der Schöpfer",
-        "purpose": "Erstellen und anpassen Sie die Szene in Ihren kreativen Tools.",
-        "task": "Erstellen Sie eine einfache Szene in Blender. Die Objekte sollten weiterhin bearbeitbar bleiben. Speichern Sie das Projekt anschließend zur weiteren Überprüfung.",
+        "id": "model",
+        "name": "Modellierung",
+        "purpose": "Flügeltopologie prüfen",
+        "task": "Prüfe den Kantenverlauf an den Flügelfalten und halte das Netz editierbar.",
         "href": "/de/control/blender"
       },
       {
-        "id": "look",
-        "asset": "lookdev",
-        "name": "Der Ausdruck des Künstlers",
-        "purpose": "Arbeiten an den Materialien, der Beleuchtung sowie am endgültigen Erscheinungsbild des Produkts.",
-        "task": "Versuchen Sie es mit einer sanften Studiobeleuchtung sowie zwei verschiedenen Materialien. Halten Sie beide Versionen bei, damit ich sie vergleichen kann.",
+        "id": "rig",
+        "name": "Rigging",
+        "purpose": "Drehpunkte setzen",
+        "task": "Setze die Drehpunkte auf die Falten und teste den Bewegungsumfang beider Flügel.",
+        "href": "/de/control/maya"
+      },
+      {
+        "id": "skin",
+        "name": "Skinning",
+        "purpose": "Gewichte glätten",
+        "task": "Glätte die Gewichte an den Flügelansätzen, damit der Körper seine Form behält.",
+        "href": "/de/control/maya"
+      },
+      {
+        "id": "anim",
+        "name": "Animation",
+        "purpose": "Flügelschlag animieren",
+        "task": "Animiere einen Flügelschlag in 24 Bildern und markiere den höchsten Punkt.",
+        "href": "/de/control/unreal-engine"
+      },
+      {
+        "id": "param",
+        "name": "Parameter",
+        "purpose": "Faltwinkel vergleichen",
+        "task": "Vergleiche drei Faltwinkel bei fester Kamera.",
+        "href": "/de/control/houdini"
+      },
+      {
+        "id": "lookdev",
+        "name": "Material und Licht",
+        "purpose": "Papierarten testen",
+        "task": "Teste zwei Papiersorten im selben weichen Licht und speichere beide Vorschauen.",
         "href": "/de/marketplace"
       },
       {
-        "id": "review",
-        "asset": "reviewer",
-        "name": "Der Rezensent",
-        "purpose": "Prüfen Sie das Ergebnis mit dem ursprünglichen Anforderungsinhalt ab.",
-        "task": "Überprüfen Sie die gespeicherte Szene, die Kamerapositionierung sowie die Ergebnisse der Rendering-Operationen. Sagen Sie mir, was noch beachtet werden muss.",
-        "href": "/de/showcase"
-      },
-      {
-        "id": "deliver",
-        "asset": "producer",
-        "name": "Der Produzent",
-        "purpose": "Übergibt die Dateien an jemanden, der sie sonst selbst abholen kann.",
-        "task": "Entnehmen Sie das bearbeitbare Projekt, zeigen Sie es an und erhalten Sie eine kurze Anleitung, wie man das Projekt öffnen und fortführen kann.",
-        "href": "/de/agents"
+        "id": "code",
+        "name": "Code und Doku",
+        "purpose": "Flügelnamen prüfen",
+        "task": "Schreibe ein Skript zur Prüfung der Flügelnamen und erkläre den Aufruf.",
+        "href": "/de/developers"
       }
     ]
   },

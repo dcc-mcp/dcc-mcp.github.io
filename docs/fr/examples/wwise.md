@@ -7,11 +7,9 @@ pageClass: wwise-audio-page
 # Audio interactif avec Wwise
 
 <p class="wwise-audio-lockup">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/brand/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="/brand/dcc-mcp-wwise.svg">
-    <img src="/brand/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE">
-  </picture>
+  <img class="light-only" src="/brand/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise">
+  <img class="dark-only" src="/brand/dcc-mcp-wwise-dark.svg" alt="DCC Buddy for Wwise">
+  <span class="compact-wwise">DCC Buddy for Wwise</span>
 </p>
 
 Les fichiers WAV importés, organisés, ajustés, prévisualisés et sauvegardés sont ensuite stockés dans un projet de test local de Wwise. Ce projet n’est pas publié ; cette page contient les fichiers audio ainsi qu’un lien vers le document de validation.

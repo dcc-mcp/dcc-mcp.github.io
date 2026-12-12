@@ -1,22 +1,18 @@
 # Brand assets
 
-## Voxy and the DCC-MCP family
+## DCC Buddy and the DCC-MCP organization
 
-The homepage and repository README link to [Agent Buddy](https://github.com/dcc-mcp/dcc-buddy) through Voxy. The navigation and footer keep the official Core Admin logos. The family master remains unchanged.
+[Artwork manifest](artwork.json) records repository-relative destinations, Studio source paths and SHA-256 hashes. The source is Studio 0.2.0-rc.1 (candidate). Only exported or adapted files have a separate output digest. No build fetches artwork.
 
-These files come from the DCC-MCP artwork repository, Studio `0.2.0-rc.1` (2026-12-12). All images are byte-for-byte copies of the supplied web assets.
-
-| Site file | Artwork source | Use |
-| --- | --- | --- |
-| `voxy/keyframe.webp` | `studio/art/hero.webp` | Classic and Fold adjusting a keyframe. This 1672 × 941 illustration (125,278 bytes) replaces the autoplay GIF on the homepage. |
-| `voxy/{look,work,happy,warn}.svg` | `studio/pets/classic/` | Search, loading, successful copy and failure feedback. Text conveys each state independently. |
-| `workflows/<host>.svg` | `studio/ui/workflows/<host>-light.svg` | Original workflow symbols for eight hosts. CSS masks use the active theme color alongside the application name. Other hosts use initials. |
-
-[Studio tokens](../../.vitepress/theme/studio.css) mirror `studio/ui/tokens.css` from `studio/system.json`, with `:root.dark` added to the dark selector for VitePress. The [theme stylesheet](../../.vitepress/theme/styles.css) maps these values to VitePress and the site components.
+- The homepage and README use the three companions in `studio.webp` and the light/dark Buddy lockups. Navigation, footer and favicon identify the organization.
+- Setup uses Xiao L, collection search uses Xiao X, and Marketplace uses Xiao C. The seven local portrait frames cover only these states. State text remains independent of imagery.
+- The seven [R2 specialists](specialists/) show idle or looking poses for example briefs. The optional motion is a manual preview. No tool activity is implied.
+- Local adapter icons follow the VitePress theme. The Wwise example retains both public SVG paths. Unknown adapters use text.
+- [Studio tokens](../../.vitepress/theme/studio.css) add the VitePress dark selector.
 
 ## Existing artwork
 
-- `agent-crew/` contains the five original AI-assisted role characters adapted from the Monica Agent Team sharing project. The [source record](agent-crew/README.md) includes geometry definitions, unmodified PNG/GIF derivatives and MIT notices. These illustrate creative workflow roles; they do not display live Agent status or replace the official DCC-MCP logo.
+- `agent-crew/` contains the five original AI-assisted role characters adapted from the Monica Agent Team sharing project. The [source record](agent-crew/README.md) includes geometry definitions, unmodified PNG/GIF derivatives and MIT notices. These retired illustrations remain available at their published URLs.
 
 - The header, README and favicon use the [Studio family](https://github.com/dcc-mcp/artwork/tree/2651d268dfa0aba4408db74a895cc45fac1dd5bd/studio/brand/family).
 - `dcc-mcp-hero-atmosphere-source.png` is the original supporting background generated with OpenAI ImageGen on 2026-07-29. It intentionally contains no logo, text, third-party marks, or product UI.
@@ -25,7 +21,6 @@ These files come from the DCC-MCP artwork repository, Studio `0.2.0-rc.1` (2026-
 - `dcc-mcp-logo-dark-transparent.webp` removes only the generated near-black canvas so the optimized lockup can sit cleanly in the site header and homepage hero.
 - Both Admin PNGs render the matching outlined mark at 1083 × 288. Earlier campaign artwork is retained as source material.
 - `social-card.png` is a deterministic composition of the authoritative logo and generated atmosphere for link previews.
-- `dcc-mcp-wwise.svg` and `dcc-mcp-wwise-dark.svg` are deterministic light and dark Wwise lockups generated with the `dcc-brand-lockup` contract. Product identity is carried by the audio waveform motif and the `WWISE` footer label without placing a product badge over the shared mark.
 
 The generated atmosphere uses the DCC-MCP navy, blue, cyan, and teal palette to suggest one shared gateway connecting creative tools. It is decorative only; product identity and written information remain in HTML and the authoritative logo asset.
 
