@@ -7,11 +7,9 @@ pageClass: wwise-audio-page
 # Wwise 인터랙티브 오디오
 
 <p class="wwise-audio-lockup">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/brand/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="/brand/dcc-mcp-wwise.svg">
-    <img src="/brand/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE">
-  </picture>
+  <img class="light-only" src="/brand/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise">
+  <img class="dark-only" src="/brand/dcc-mcp-wwise-dark.svg" alt="DCC Buddy for Wwise">
+  <span class="compact-wwise">DCC Buddy for Wwise</span>
 </p>
 
 타이핑된 WAAPI 호출들은 가져온 후, 정리되고 조정된 다음, 미리 볼 수 있도록 처리된 후, 로컬의 Wwise 테스트 프로젝트에 저장됩니다. 이 프로젝트는 공개되지 않습니다. 이 페이지에는 오디오 파일들과 함께, 검증 기록에 대한 링크가 포함되어 있습니다.

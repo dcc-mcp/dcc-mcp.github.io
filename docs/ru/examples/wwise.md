@@ -7,11 +7,9 @@ pageClass: wwise-audio-page
 # Интерактивный звук в Wwise
 
 <p class="wwise-audio-lockup">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/brand/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="/brand/dcc-mcp-wwise.svg">
-    <img src="/brand/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE">
-  </picture>
+  <img class="light-only" src="/brand/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise">
+  <img class="dark-only" src="/brand/dcc-mcp-wwise-dark.svg" alt="DCC Buddy for Wwise">
+  <span class="compact-wwise">DCC Buddy for Wwise</span>
 </p>
 
 Введенные в формате WAAPI данные сохраняются в локальном тестовом проекте Wwise. Эти файлы WAV преобразуются, организуются, а затем сохраняются в нужном формате. Проект не публикуется; на этой странице находятся аудиофайлы, а также ссылка на запись проверки.

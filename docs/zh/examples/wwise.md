@@ -7,11 +7,9 @@ pageClass: wwise-audio-page
 # Wwise 交互音频
 
 <p class="wwise-audio-lockup">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/brand/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="/brand/dcc-mcp-wwise.svg">
-    <img src="/brand/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE">
-  </picture>
+  <img class="light-only" src="/brand/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise">
+  <img class="dark-only" src="/brand/dcc-mcp-wwise-dark.svg" alt="DCC Buddy for Wwise">
+  <span class="compact-wwise">DCC Buddy for Wwise</span>
 </p>
 
 这些 WAV 通过类型化 WAAPI 调用完成导入、整理、属性调整、试听和保存。验证使用的

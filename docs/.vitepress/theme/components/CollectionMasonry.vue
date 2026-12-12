@@ -80,7 +80,7 @@ function reset() { query.value = ''; onlyPlayable.value = false }
       </article>
     </div>
     <div v-if="visible.length === 0" class="collection-empty">
-      <img src="/brand/voxy/look.svg" alt="" width="64" height="64">
+      <img src="/brand/portraits/fold.webp" alt="" width="56" height="56">
       <p>{{ copy.empty }}</p>
       <button type="button" @click="reset">{{ copy.reset }}</button>
     </div>

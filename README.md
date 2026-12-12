@@ -1,6 +1,20 @@
 <p align="center">
-  <a href="https://dcc-mcp.github.io/"><img src="docs/public/brand/dcc-mcp-logo.png" alt="DCC-MCP" width="252" align="middle"></a>
-  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="docs/public/brand/voxy/keyframe.webp" alt="Agent Buddy — Voxy Classic and Fold balance a keyframe on an animation curve" width="408" align="middle"></a>
+  <a href="https://dcc-mcp.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/dcc-mcp-logo-admin-dark.png">
+      <img src="docs/public/brand/dcc-mcp-logo.png" alt="DCC-MCP" width="192" align="middle">
+    </picture>
+  </a>
+  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="docs/public/brand/studio.webp" alt="Xiao L, Xiao X and Xiao C in the paper crane studio" width="408" align="middle"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dcc-mcp/dcc-buddy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/dcc-buddy-dark.svg">
+      <img src="docs/public/brand/dcc-buddy-light.svg" width="252" alt="DCC Buddy">
+    </picture>
+  </a>
 </p>
 
 # DCC-MCP website
@@ -9,7 +23,7 @@ Official website and unified documentation portal for the [DCC-MCP ecosystem](ht
 
 The portal owns shared onboarding, agent workflows in nine languages, development routes, the ecosystem directory, and an Admin-aligned live Marketplace with source-pinned showcase media. Detailed host installation and API reference remain with their owning repositories.
 
-The [brand asset guide](docs/public/brand/README.md) records the Voxy artwork and [theme tokens](docs/.vitepress/theme/studio.css) used by the VitePress site.
+The [brand asset guide](docs/public/brand/README.md) records the DCC Buddy artwork and [theme tokens](docs/.vitepress/theme/studio.css) used by the VitePress site.
 
 ## Local development
 

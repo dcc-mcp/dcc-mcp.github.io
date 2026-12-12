@@ -222,8 +222,8 @@ watch(query, (value) => {
     </div>
 
     <p v-if="!props.preview || loading || error" class="marketplace-status" :class="{ 'has-error': error }">
-      <img v-if="loading" src="/brand/voxy/work.svg" alt="" width="48" height="48">
-      <img v-else-if="error" src="/brand/voxy/warn.svg" alt="" width="48" height="48">
+      <img v-if="loading" src="/brand/portraits/chick-searching.webp" alt="" width="48" height="48">
+      <img v-else-if="error" src="/brand/portraits/chick-failed.webp" alt="" width="48" height="48">
       <template v-if="loading">{{ text.loading }}</template>
       <template v-else-if="error">{{ text.unavailable }} <a href="https://github.com/dcc-mcp/marketplace">{{ text.openGithub }}</a></template>
       <template v-else>{{ text.results(filtered.length, skills.length) }}</template>
@@ -326,7 +326,7 @@ watch(query, (value) => {
     </div>
 
     <p v-if="!loading && !error && !visibleSkills.length" class="marketplace-empty">
-      <img src="/brand/voxy/look.svg" alt="" width="64" height="64">
+      <img src="/brand/portraits/chick.webp" alt="" width="56" height="56">
       {{ text.empty }}
     </p>
   </section>

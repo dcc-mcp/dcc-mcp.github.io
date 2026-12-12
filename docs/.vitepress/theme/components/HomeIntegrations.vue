@@ -36,7 +36,7 @@ const featuredApps = dccIntegrations.filter(app => featured.has(app.slug))
       <p class="integration-catalog-note">{{ formatMessage(copy.catalog, { released: releasedIntegrations.length }) }} <a href="/catalog/core-v0.20.39-dcc-types.json">{{ copy.evidence }}</a></p>
       <div class="integration-directory">
         <a v-for="app in dccIntegrations" :key="app.slug" :href="`${prefix}/control/${app.slug}`">
-          {{ app.name }} <span class="integration-arrow" aria-hidden="true">↗</span>
+          <WorkflowMark :host="app.dccType || app.slug" />{{ app.name }} <span class="integration-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </details>

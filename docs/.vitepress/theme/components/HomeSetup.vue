@@ -35,8 +35,8 @@ onBeforeUnmount(() => clearTimeout(timer))
     <div class="section-intro"><p class="home-eyebrow">{{ copy.eyebrow }}</p><h2 id="setup-title">{{ copy.title }}</h2><p>{{ copy.description }}</p></div>
     <HomeInstallOptions :locale="locale" />
     <div class="setup-prompt">
-      <img :src="`/brand/voxy/${state === 'copied' ? 'happy' : state === 'error' ? 'warn' : 'look'}.svg`"
-        alt="" width="64" height="64" loading="lazy">
+      <img :src="`/brand/portraits/classic${state === 'copied' ? '-success' : state === 'error' ? '-failed' : ''}.webp`"
+        alt="" width="56" height="56" loading="lazy">
       <p>{{ copy.prompt }}</p>
       <button type="button" class="site-button primary" @click="copyPrompt">
         {{ state === 'copied' ? copy.copied : copy.button }} <span aria-hidden="true">{{ state === 'copied' ? '✓' : '↗' }}</span>

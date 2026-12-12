@@ -7,11 +7,9 @@ pageClass: wwise-audio-page
 # Wwise のインタラクティブオーディオ
 
 <p class="wwise-audio-lockup">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/brand/dcc-mcp-wwise-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="/brand/dcc-mcp-wwise.svg">
-    <img src="/brand/dcc-mcp-wwise.svg" alt="DCC-MCP · WWISE">
-  </picture>
+  <img class="light-only" src="/brand/dcc-mcp-wwise.svg" alt="DCC Buddy for Wwise">
+  <img class="dark-only" src="/brand/dcc-mcp-wwise-dark.svg" alt="DCC Buddy for Wwise">
+  <span class="compact-wwise">DCC Buddy for Wwise</span>
 </p>
 
 タイプされたWAAPIコールをインポートし、整理・調整した後、これらのWAVファイルをローカルのWwiseテストプロジェクトに保存します。このプロジェクトは公開されていません。このページには、音声ファイルと、その検証結果へのリンクが表示されています。
