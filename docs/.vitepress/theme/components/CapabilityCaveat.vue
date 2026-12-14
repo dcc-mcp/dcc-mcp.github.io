@@ -27,12 +27,43 @@ const gradeLabels: Record<string, Record<string, string>> = {
   },
 }
 
-const isZh = props.language === 'zh'
-const prefix = localePrefix(props.language)
+// Only English and Chinese carry field-driven reasons in the catalog. Other
+// editions keep their own localized explanation in the ecosystem bullet, so
+// showing the English reason there would mix languages (and drop that prose).
+const reasonLocales = new Set(['en', 'zh'])
+const gradeHeadings: Record<string, string> = {
+  en: 'Capability grade:', zh: '能力分级：', de: 'Fähigkeitsstufe:', es: 'Nivel de capacidad:',
+  fr: 'Niveau de capacité :', ja: '機能レベル：', ko: '기능 등급:', pt: 'Nível de capacidade:',
+  ru: 'Уровень возможностей:',
+}
+const guideLabels: Record<string, string> = {
+  en: 'Read the control guide', zh: '查看操作指南', de: 'Kontrollhandbuch lesen',
+  es: 'Consultar la guía de control', fr: 'Consulter le guide de contrôle',
+  ja: '操作ガイドを読む', ko: '제어 가이드 읽기', pt: 'Ler o guia de controle',
+  ru: 'Читать руководство по управлению',
+}
+const localizedReasonNotices: Record<string, string> = {
+  de: 'Die lokalisierte Erklärung steht im Eintrag unten',
+  es: 'La explicación localizada está en la entrada siguiente',
+  fr: 'L’explication localisée figure dans l’entrée ci-dessous',
+  ja: 'ローカライズされた説明は下の項目に記載',
+  ko: '현지화된 설명은 아래 항목에 표기',
+  pt: 'A explicação localizada está na entrada abaixo',
+  ru: 'Локализованное объяснение приведено в записи ниже',
+}
+
+const language = props.language
+const isZh = language === 'zh'
+const showsReason = reasonLocales.has(language)
+const reasonField = isZh ? 'capabilityReasonZh' : 'capabilityReasonEn'
+const gradeHeading = gradeHeadings[language] ?? gradeHeadings.en
+const guideLabel = guideLabels[language] ?? guideLabels.en
+const localizedReasonNotice = localizedReasonNotices[language] ?? ''
+const prefix = localePrefix(language)
 
 const graded = dccIntegrations.filter((entry) => (
   entry.capabilityGrade
-  && (isZh ? entry.capabilityReasonZh : entry.capabilityReasonEn)
+  && (!showsReason || entry[reasonField])
   && (!props.slug || entry.slug === props.slug)
 )).map((entry) => {
   const grade = entry.capabilityGrade as string
@@ -40,8 +71,8 @@ const graded = dccIntegrations.filter((entry) => (
     slug: entry.slug,
     name: entry.name,
     grade,
-    label: gradeLabels[grade]?.[props.language] ?? gradeLabels[grade]?.en ?? grade,
-    reason: (isZh ? entry.capabilityReasonZh : entry.capabilityReasonEn) as string,
+    label: gradeLabels[grade]?.[language] ?? gradeLabels[grade]?.en ?? grade,
+    reason: showsReason ? (entry[reasonField] as string) : '',
     guideLink: `${prefix}/control/${entry.slug}`,
   }
 })
@@ -51,11 +82,12 @@ const graded = dccIntegrations.filter((entry) => (
   <ul v-if="graded.length" class="capability-caveats">
     <li v-for="item in graded" :key="item.slug" class="capability-caveat" :data-capability-grade="item.grade">
       <strong>{{ item.name }}</strong>
-      — {{ isZh ? '能力分级' : 'Capability grade' }}:
+      — {{ gradeHeading }}
       <span class="capability-grade-label">{{ item.label }}</span>
       <code>{{ item.grade }}</code>.
-      {{ item.reason }}
-      <a :href="item.guideLink">{{ isZh ? '查看操作指南' : 'Read the control guide' }}</a>.
+      <template v-if="item.reason">{{ item.reason }}</template>
+      <template v-else>{{ localizedReasonNotice }}.</template>
+      <a :href="item.guideLink">{{ guideLabel }}</a>.
     </li>
   </ul>
 </template>

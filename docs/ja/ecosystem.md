@@ -45,7 +45,7 @@ outline: [2, 2]
 
 <CapabilityCaveat language="ja" />
 
-各エントリの機能レベルと理由は共有インテグレーションカタログから取得されます。以下の説明はこれらのフィールドから生成され、個別の文章として管理されていません。
+各エントリの機能レベルは共有インテグレーションカタログから取得されます。ローカライズされた説明は下の該当項目に記載されています。機能レベルはカタログのフィールドから生成され、個別の文章として管理されていません。
 
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Maxです。
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – 境界が明確な合成体、材料の仮想モデル、およびNRRD/STL形式でエクスポート可能な球体メッシュ。MRBシーンのリトライ機能、カメラやスライスの設定、PNG形式でのプレビュー機能もあります。合成データのみです。患者データやDICOMファイルのインポート、臨床的なデータの取り込みは行えません。ソースコードはCoreおよびサーバー0.20.41に固定されています。ネイティブな再認証が待たれています。CLI 0.20.39では、カタログ内でこのアダプターの識別子は確認されていません。
@@ -65,7 +65,7 @@ outline: [2, 2]
 - [イラストレーター](https://github.com/dcc-mcp/dcc-mcp-illustrator) – Adobe Illustratorで作成されたドキュメントやベクターアートワークの編集、公式のDOM操作、および作品のエクスポートを行います。
 - [Inkscape](https://github.com/dcc-mcp/dcc-mcp-inkscape) – CLI 0.20.39では、カタログ外のソースの統合が行われていません。クラウドベースのMCP生産ワークフローは、情報源の検証によって妨げられています。詳細については、[クラウドテスト記録](/ja/cloud-agents#cloud-mcp-tests)をご覧ください。
 - [カタナ](https://github.com/dcc-mcp/dcc-mcp-katana) — Foundryのカタナです。
-- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) – プロジェクトの作成、MLTのレンダリング、そして共有されたDCC-CUAエディターの制御機能を提供します。このリポジトリでは、v0.1.1が既にリリースされています([リリース情報](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e))。CLI 0.20.39で確認したカタログには、`kdenlive`のバージョンが0.1.0として記載されており、`catalog_install_available=false`となっています。機能レベルは上記を参照してください。ホストの設定については対象リポジトリを確認してください。詳しくは[Kdenliveの操作ガイド](/ja/control/kdenlive)をご覧ください。
+- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) – プロジェクトの作成、MLTのレンダリング、そして共有されたDCC-CUAエディターの制御機能を提供します。このリポジトリでは、v0.1.1が既にリリースされています([リリース情報](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e))。CLI 0.20.39で確認したカタログには、`kdenlive`のバージョンが0.1.0として記載されており、`catalog_install_available=false`となっています。このカタログの確認では、実際のエディターやレンダリングの検証は行われていません。詳しくは[Kdenliveの操作ガイド](/ja/control/kdenlive)をご覧ください。
 - [KiCad](https://github.com/dcc-mcp/dcc-mcp-kicad) – ネイティブの`pcbnew` APIや`kicad-cli`を通じて、ヘッドレスでキーボード入力による作業が可能なKiCad 9用のボード作成ツールです。このツールは、PCBエディターに接続したり、IPC/UIコントロールを提供したりするのではなく、独立したボードを扱います。ソースコードはCoreおよびサーバー0.20.41に固定されており、ネイティブな再認証が待ち望まれています。しかし、現在はリリースされておらず、CLI 0.20.39でカタログ内でアダプターの識別子も確認されていません。
 - [Krita](https://github.com/dcc-mcp/dcc-mcp-krita) – Krita。
 - [LiquiGen](https://github.com/dcc-mcp/dcc-mcp-liquigen) – ノードグラフのチェック、制限付きシミュレーションの制御、VATのエクスポート、そしてUnreal Engineとの連携機能を備えています。CLI 0.20.39で確認されたカタログには、`liquigen`として記載されています。
