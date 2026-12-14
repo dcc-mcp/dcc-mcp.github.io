@@ -334,8 +334,8 @@
     "availabilityEn": "The verified Core 0.20.39 catalog lists `material-maker` at adapter definition 0.3.1, with `catalog_install_available=false`. Follow the owning repository's current setup; listing is not automatic installation or live-host acceptance.",
     "availabilityZh": "已核实的 Core 0.20.39 目录列出 `material-maker`，适配器定义版本为 0.3.1，且 `catalog_install_available=false`。请遵循所属仓库的当前安装说明；目录列出不等于可自动安装或已完成 Host 验收。",
     "capabilityGrade": "untested",
-    "capabilityReasonEn": "Untested: the release workflow's publish-pypi step failed (https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980), so no installable package exists on PyPI; publication must be repaired before any live-host acceptance can run.",
-    "capabilityReasonZh": "未测试（untested）：Release workflow 的 publish-pypi step 失败（https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980），PyPI 上没有可安装包；必须先修复发布，才可能进行任何 Host 验收。"
+    "capabilityReasonEn": "Untested: 0.4.1 is now published on PyPI as a wheel and sdist with a public GitHub Release v0.4.1, but there is no recorded live-host acceptance run for Material Maker, and the verified Core catalog still lists it at adapter definition 0.3.1 with catalog_install_available=false and no pinned install entry. An earlier publish-pypi run failed (https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980); that attempt did not publish, but a later release did, so a package existing is not the same as an accepted host route.",
+    "capabilityReasonZh": "未测试（untested）：0.4.1 现已发布到 PyPI（wheel 与 sdist），GitHub Release v0.4.1 也已公开，但尚无 Material Maker 的真机验收记录；已核实的 Core 目录仍以适配器定义 0.3.1 列出它，`catalog_install_available=false` 且无 pinned 安装条目。此前一次 publish-pypi run 失败（https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980），该次未发布成功，但后续版本已发布——目录有包不等于已完成 Host 验收。"
   },
   {
     "slug": "maya",
@@ -782,8 +782,8 @@
     "catalogStatusEn": "Independently released v0.2.1; outside the verified Core 0.20.39 adapter catalog.",
     "catalogStatusZh": "已独立发布 v0.2.1；未列入已核实的 Core 0.20.39 适配器目录。",
     "capabilityGrade": "host_limited",
-    "capabilityReasonEn": "Host limited: engine inventory is plan-only without a verified native provider, and login, CAPTCHA, purchase, and license acceptance are human-owned steps that cannot be automated in CI.",
-    "capabilityReasonZh": "受宿主限制（host_limited）：缺少已验证的原生提供方时，引擎清单操作只能生成计划；登录、验证码、购买与许可接受均为人工步骤，无法在 CI 中自动化。"
+    "capabilityReasonEn": "Host limited: engine installation is plan-only without a verified native provider, while installed-build and Fab inventory inspection is supported; login, CAPTCHA, purchase, and license acceptance are human-owned steps that cannot be automated in CI.",
+    "capabilityReasonZh": "受宿主限制（host_limited）：缺少已验证原生提供方时，引擎安装只能生成计划，但已安装构建与 Fab 资产库的清单检查受支持；登录、验证码、购买与许可接受均为人工步骤，无法在 CI 中自动化。"
   },
   {
     "slug": "gaea",

@@ -45,7 +45,7 @@ const reasonEvidence = new Map([
   ['speedtree', { en: 'commercial-licensed host', zh: '商业授权宿主' }],
   ['epic-games', { en: 'human-owned', zh: '人工步骤' }],
   ['marvelous-designer', { en: 'PyPI', zh: 'PyPI' }],
-  ['material-maker', { en: 'publish-pypi', zh: 'publish-pypi' }],
+  ['material-maker', { en: 'catalog_install_available=false', zh: 'catalog_install_available=false' }],
 ])
 for (const [slug, tokens] of reasonEvidence) {
   const entry = find(slug)
@@ -60,9 +60,14 @@ assert.ok(speedtree.capabilityReasonEn.includes('1,234.383705 cm'))
 assert.ok(speedtree.capabilityReasonEn.includes('ST9'))
 assert.ok(speedtree.capabilityReasonZh.includes('1,234.383705 cm'))
 
-// The two unpublished adapters must point at their actual publication blocker.
+// material-maker is published (0.4.1 wheel/sdist + public Release v0.4.1), so its
+// reason must NOT claim there is no package. It stays untested only because no
+// live-host acceptance exists and the Core catalog has no pinned install entry;
+// the historical failed publish run may be cited as history, never as "no package".
 const materialMaker = find('material-maker')
-assert.ok(materialMaker.capabilityReasonEn.includes('36328370980'), 'material-maker reason must cite the failed publish run')
+assert.ok(!/no installable package exists|no package exists on PyPI/i.test(materialMaker.capabilityReasonEn), 'material-maker reason must not claim PyPI has no package')
+assert.ok(materialMaker.capabilityReasonEn.includes('0.4.1'), 'material-maker reason must acknowledge the published 0.4.1 package')
+assert.ok(materialMaker.capabilityReasonEn.includes('catalog_install_available=false'), 'material-maker reason must cite the missing pinned install entry')
 const marvelous = find('marvelous-designer')
 assert.ok(/404|pending publisher/i.test(marvelous.capabilityReasonEn), 'marvelous-designer reason must cite the unpublished package')
 
