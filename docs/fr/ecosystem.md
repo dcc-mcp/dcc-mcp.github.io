@@ -41,6 +41,12 @@ Pour les questions de contrôle en langue naturelle et les instructions sûres p
 
 Le catalogue distant signé, vérifié via la CLI officielle 0.20.39, liste 38 identifiants d’adaptateurs. L’installation du catalogue est disponible pour 33 d’entre eux ; `kdenlive`, `material-maker`, `powerpoint`, `tiled` et `wwise` ont `catalog_install_available=false`. Une définition de catalogue ou une sortie d’adaptateur indépendante ne garantit pas l’host en direct ou l’acceptation de la production complète.
 
+## Niveaux de capacité
+
+<CapabilityCaveat language="fr" />
+
+Le niveau de chaque entrée provient du catalogue d’intégrations partagé ; l’explication localisée figure dans l’entrée correspondante ci-dessous. Le niveau est généré à partir des champs du catalogue et n’est pas maintenu comme texte autonome.
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Max.
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – Volumes synthétiques limités, phantoms de matériaux, et mailles de sphères pouvant être exportées en format NRRD/STL. Possibilité de retourner les scènes vers le format MRB, d’ajuster la caméra et les positions des tranches, ainsi que de voir des prévisualisations en format PNG. Seuls les données synthétiques sont disponibles : aucune donnée provenant du patient, pas d’importation de données DICOM, pas de transfert de données cliniques, ni de chargement arbitraire de scènes. La source du logiciel est fixée à Core et au serveur 0.20.41. Une nouvelle qualification du logiciel est nécessaire. Ce n’est pas un identifiant d’adaptateur dans le catalogue, confirmé par CLI 0.20.39.
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) – Adobe After Effects.

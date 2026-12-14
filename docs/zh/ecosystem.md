@@ -48,6 +48,12 @@ outline: [2, 2]
 标记为 `catalog_install_available=false`。目录中存在定义或适配器已独立发布，
 不代表本机已有在线应用实例，也不代表已完成实际制作验收。
 
+## 能力分级
+
+<CapabilityCaveat language="zh" />
+
+每条记录的能力分级与原因来自共享集成目录；以下说明由这些字段生成，不作为散文单独维护。
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) — Autodesk 3ds Max。
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) — 通过类型化工具创建合成体素、材质模型和球体网格，导出 NRRD/STL，回转 MRB 工程，配置相机与切片并输出 PNG 预览。仅支持合成数据：不处理患者数据、DICOM 导入、临床判断或任意场景文件。源码候选版本锁定 Core 与 server 0.20.41，本机（原生）验收仍需重做；未列入 CLI 0.20.39 本次核查的适配器目录。
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) — Adobe After Effects。
@@ -66,7 +72,7 @@ outline: [2, 2]
 - [Illustrator](https://github.com/dcc-mcp/dcc-mcp-illustrator) — 通过类型化工具和官方 DOM 接口处理文档、编辑矢量图形并导出制作文件。
 - [Inkscape](https://github.com/dcc-mcp/dcc-mcp-inkscape) — 源码集成，未列入 CLI 0.20.39 本次核查的目录。云端 MCP 制作工作流仍被来源验证阻断；参见[云实测记录](/zh/cloud-agents#cloud-mcp-tests)。
 - [Katana](https://github.com/dcc-mcp/dcc-mcp-katana) — Foundry Katana。
-- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) — 制作 Kdenlive 工程、通过 MLT 渲染，并使用 DCC-CUA 操作编辑器。仓库已独立发布 v0.1.1（[发布源码](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e)）；CLI 0.20.39 本次核查的目录将 `kdenlive` 定义为 0.1.0，并标记 `catalog_install_available=false`。本次目录核查未进行实际编辑器或渲染验收。参见 [Kdenlive 控制指南](/zh/control/kdenlive)。
+- [Kdenlive](https://github.com/dcc-mcp/dcc-mcp-kdenlive) — 制作 Kdenlive 工程、通过 MLT 渲染，并使用 DCC-CUA 操作编辑器。仓库已独立发布 v0.1.1（[发布源码](https://github.com/dcc-mcp/dcc-mcp-kdenlive/tree/376c812047b308239174aa1bbb662da1908f829e)）；CLI 0.20.39 本次核查的目录将 `kdenlive` 定义为 0.1.0，并标记 `catalog_install_available=false`。能力分级见上文，参见 [Kdenlive 控制指南](/zh/control/kdenlive)。
 - [KiCad](https://github.com/dcc-mcp/dcc-mcp-kicad) — 通过原生 `pcbnew` API 与 `kicad-cli`，用类型化工具在无界面模式下处理 KiCad 9 电路板；它只操作自己创建的独立电路板，不连接 PCB Editor，也不提供 IPC 或界面控制。源码候选版本锁定 Core 与 server 0.20.41，本机（原生）验收仍需重做；尚未发布，也未列入 CLI 0.20.39 本次核查的适配器目录。
 - [Krita](https://github.com/dcc-mcp/dcc-mcp-krita) — Krita。
 - [LiquiGen](https://github.com/dcc-mcp/dcc-mcp-liquigen) — 通过类型化工具检查节点网络，在指定范围内运行模拟，导出 VAT 并交给 Unreal Engine 使用；已作为 `liquigen` 列入 CLI 0.20.39 本次核查的目录。

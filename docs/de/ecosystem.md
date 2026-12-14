@@ -41,6 +41,12 @@ Für Fragen bezüglich der Steuerung mit natürlicher Sprache sowie für sichere
 
 Der signierte Fernverzeichnisdienst, der von der offiziellen CLI 0.20.39 überprüft wurde, enthält 38 Adapteridentifikatoren. Die Installation des Verzeichnisses ist für 33 dieser Adapter möglich. Für `kdenlive`, `material-maker`, `powerpoint`, `tiled` und `wwise` gilt jedoch „`catalog_install_available=false`“. Eine Definition des Verzeichnisses oder eine separate Adapterveröffentlichung schafft keine Live-Host- oder Produktionszulassung.
 
+## Fähigkeitsstufen
+
+<CapabilityCaveat language="de" />
+
+Die Stufe für jeden Eintrag stammt aus dem gemeinsamen Integrationskatalog. Die lokalisierte Begründung steht beim jeweiligen Eintrag unten; die Bewertung selbst wird aus den Katalogfeldern erzeugt und nicht als eigener Text gepflegt.
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Max.
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – Begrenzte synthetische Volumina, Materialphänomene sowie Kugelmeshes, die in Form von NRRD/STL-Dateien exportiert werden können. Zudem gibt es Funktionen zur Umwandlung von MRB-Szenen, zur Einstellung der Kamera und der Schnitte sowie zur Anzeige von PNG-Vorlagen. Es werden nur synthetische Daten verarbeitet – keine Patientendaten, keine Importfunktionen für DICOM-Dateien, keine klinischen Angaben oder irgendwelche anderen Daten. Die Quelle der Daten ist auf Core und Server 0.20.41 festgelegt. Eine weitere Qualifizierung ist noch nicht abgeschlossen. Es handelt sich dabei nicht um einen Adapter-Identifikator, der im Katalog von CLI 0.20.39 überprüft wird.
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) – Adobe After Effects.

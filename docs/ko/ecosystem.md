@@ -41,6 +41,12 @@ outline: [2, 2]
 
 공식 CLI 0.20.39를 통해 확인된 원격 카탈로그에는 38개의 어댑터 식별자들이 나열되어 있습니다. 그 중 33개의 카탈로그는 설치가 가능합니다. 하지만 `kdenlive`, `material-maker`, `powerpoint`, `tiled`, `wwise`는 `catalog_install_available=false`로 표시되어 있습니다. 카탈로그 정의나 개별 어댑터의 출시는, 실제로 호스트가 작동하거나 생산적인 용도로 사용될 수 있도록 하는 것을 의미하지 않습니다.
 
+## 기능 등급
+
+<CapabilityCaveat language="ko" />
+
+각 항목의 기능 등급은 공유 통합 카탈로그에서 가져오며, 현지화된 설명은 아래 해당 항목에 표기되어 있습니다. 등급은 카탈로그 필드에서 생성되며 별도 문구로 관리되지 않습니다.
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Max.
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – 경계가 명확한 합성된 볼륨들, 재료의 가상 모델들, 그리고 NRRD/STL 형식으로 내보낼 수 있는 구형 메시들입니다. 또한, 카메라 설정 및 스라이스 설정 기능도 제공됩니다. PNG 형식의 미리보기도 가능합니다. 이 서비스는 합성된 데이터만을 처리하며, 환자 데이터나 DICOM 형식의 데이터는 처리하지 않습니다. 또한, 임상적인 정보나 임의의 장면 데이터도 처리하지 않습니다. 소스 데이터는 Core와 서버 0.20.41 버전에 고정되어 있습니다. 네이티브 재인증이 필요합니다. CLI 0.20.39에서는 이 서비스가 어댑터 식별자로 확인되지 않습니다.
 - [애프리케이션스](https://github.com/dcc-mcp/dcc-mcp-aftereffects) – 어도비 애프리케이션스.

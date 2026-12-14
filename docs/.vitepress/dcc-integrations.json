@@ -252,8 +252,11 @@
     ],
     "catalogStatusEn": "Catalog definition 0.1.0; no installable catalog artifact. Independent release v0.1.1.",
     "catalogStatusZh": "目录定义版本 0.1.0，尚无可安装目录制品；已独立发布 v0.1.1。",
-    "availabilityEn": "The verified Core 0.20.39 catalog lists `kdenlive` at definition 0.1.0 with `catalog_install_available=false`. The owning repository separately released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1). Project-file tools and MLT rendering are separate from editor UI routes; the experimental native bridge requires a separately built pinned host and has no validated complete host binary. This catalog refresh performed no live editing or render acceptance.",
-    "availabilityZh": "已核实的 Core 0.20.39 目录列出 `kdenlive`，定义版本为 0.1.0，且 `catalog_install_available=false`。所属仓库另已发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1)。工程文件工具与 MLT 渲染和编辑器 UI 路由分别提供；实验性原生桥接需要另行构建指定版本的 Host，完整 Host 二进制尚未验证。本轮目录更新没有进行实时编辑或渲染验收。"
+    "availabilityEn": "The verified Core 0.20.39 catalog lists `kdenlive` at definition 0.1.0 with `catalog_install_available=false`. The owning repository separately released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1). Project-file tools, MLT rendering, and editor UI routes are separate from one another; consult the owning repository for host setup.",
+    "availabilityZh": "已核实的 Core 0.20.39 目录列出 `kdenlive`，定义版本为 0.1.0，且 `catalog_install_available=false`。所属仓库另已发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1)。工程文件工具、MLT 渲染与编辑器 UI 路由彼此独立；Host 安装请以所属仓库为准。",
+    "capabilityGrade": "partial",
+    "capabilityReasonEn": "MLT rendering has reproducible CI evidence (run 37424847433); editor UI and the native bridge have no validated complete host binary, so they cannot be verified automatically.",
+    "capabilityReasonZh": "MLT 渲染已有可复现的 CI 证据（run 37424847433）；编辑器 UI 与原生桥接尚无验证过的完整 Host 二进制，无法自动验收。"
   },
   {
     "slug": "krita",

@@ -41,6 +41,12 @@ Para perguntas relacionadas ao controle de linguagem natural e para prompts segu
 
 O catálogo remoto assinado, verificado pelo CLI oficial 0.20.39, lista 38 identificadores de adaptadores. A instalação do catálogo está disponível para 33 dos adaptadores mencionados; os adaptadores `kdenlive`, `material-maker`, `powerpoint`, `tiled` e `wwise` têm o valor `catalog_install_available=false`. Uma definição de catálogo ou uma versão independente do adaptador não estabelece um host real ou a aceitação da produção final.
 
+## Níveis de capacidade
+
+<CapabilityCaveat language="pt" />
+
+O nível de cada entrada vem do catálogo de integrações compartilhado; a explicação localizada está na entrada correspondente abaixo. O nível é gerado a partir dos campos do catálogo e não é mantido como texto separado.
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Max.
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – Volumes sintéticos com limites definidos, fantômenos de materiais, e malhas de esferas com exportação para formatos NRRD/STL. Também inclui funcionalidades como transporte de cenas para o sistema MRB, configuração de câmeras e cortes de imagens, além de pré-visualizações em formato PNG. São dados sintéticos apenas; não há dados do paciente, importação de arquivos DICOM, informações clínicas ou carregamento de cenas arbitrárias. O recurso “Source Candidate” está fixado no Core e no servidor 0.20.41. A requalificação nativa ainda está pendente. Não é um identificador de adaptador no catálogo, conforme verificado pelo CLI 0.20.39.
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) – Adobe After Effects.

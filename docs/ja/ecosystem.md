@@ -41,6 +41,12 @@ outline: [2, 2]
 
 公式のCLI 0.20.39で確認された、署名されたリモートカタログには、38個のアダプター識別子が記載されています。そのうち、33個のカタログのインストールが可能です。一方、`kdenlive`、`material-maker`、`powerpoint`、`tiled`、`wwise`については、`catalog_install_available=false`と表示されています。カタログの定義や、独立したアダプターのリリースによっても、実際に利用可能なホストや、生産的な使用が可能になるわけではありません。
 
+## 機能レベル
+
+<CapabilityCaveat language="ja" />
+
+各エントリの機能レベルは共有インテグレーションカタログから取得されます。ローカライズされた説明は下の該当項目に記載されています。機能レベルはカタログのフィールドから生成され、個別の文章として管理されていません。
+
 - [3ds Max](https://github.com/dcc-mcp/dcc-mcp-3dsmax) – Autodesk 3ds Maxです。
 - [3D Slicer](https://github.com/dcc-mcp/dcc-mcp-slicer) – 境界が明確な合成体、材料の仮想モデル、およびNRRD/STL形式でエクスポート可能な球体メッシュ。MRBシーンのリトライ機能、カメラやスライスの設定、PNG形式でのプレビュー機能もあります。合成データのみです。患者データやDICOMファイルのインポート、臨床的なデータの取り込みは行えません。ソースコードはCoreおよびサーバー0.20.41に固定されています。ネイティブな再認証が待たれています。CLI 0.20.39では、カタログ内でこのアダプターの識別子は確認されていません。
 - [After Effects](https://github.com/dcc-mcp/dcc-mcp-aftereffects) — アドビ社のAfter Effectsです。

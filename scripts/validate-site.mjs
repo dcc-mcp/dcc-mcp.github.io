@@ -7,6 +7,7 @@ import { loadIntegrationCatalog } from './integration-catalog-reader.mjs'
 import { validateIntegrationIdentity } from './validate-integration-identity.mjs'
 import { validateSpeedTreeShowcaseProvenance } from './showcase-provenance.mjs'
 import { validateCollection, validateCollectionHtml } from './home-collection-contract.mjs'
+import { validateCapabilityCaveats } from './validate-capability-caveats.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const dist = process.env.DCC_MCP_VALIDATED_DIST_PATH ?? join(root, 'docs', '.vitepress', 'dist')
@@ -729,6 +730,14 @@ for (const file of [join(dist, 'ecosystem.html'), join(dist, 'zh', 'ecosystem.ht
     .map(({ name }) => name)
   if (missing.length) throw new Error(`${file} is missing active organization repositories: ${missing.join(', ')}`)
 }
+
+// Capability caveats must be generated from catalog fields, not maintained as prose.
+const capabilityCaveatErrors = validateCapabilityCaveats(
+  integrations,
+  readFileSync(join(dist, 'ecosystem.html'), 'utf8'),
+  readFileSync(join(dist, 'zh', 'ecosystem.html'), 'utf8'),
+)
+if (capabilityCaveatErrors.length) throw new Error(capabilityCaveatErrors.join('\n'))
 
 const showcaseSource = readFileSync(join(root, 'docs', '.vitepress', 'theme', 'components', 'ShowcaseGallery.vue'), 'utf8')
 for (const asset of ['blender-lookdev.webp', 'marmoset-pbr-lookdev.webp', 'dcc-mcp-wwise-dark.svg', 'houdini-portal.png', 'hunyuan3d.webp', 'geospatial-city.webp', 'maya-architecture.jpg', 'kenney-assets.webp', 'cache-inspection-workflow.webp', 'cinema4d-typed-scene.webp', 'comfyui-typed-workflow.webp', 'freecad-game-ready-pipeline.webp', 'illustrator-typed-vector-workflow.webp', 'openscad-parametric-pipeline.webp', 'sketchup-typed-modeling.webp', 'shogun-typed-mocap-workflow.webp', 'touchdesigner-typed-operator-workflow.webp', 'tiled-typed-map-workflow.webp', 'material-maker-typed-material-workflow.webp', 'speedtree-to-unreal-engine.webp', 'krita-typed-paint-workflow.webp', 'gimp-typed-image-workflow.webp', 'katana-typed-lookdev-workflow.webp', 'premiere-typed-edit-workflow.webp']) {
