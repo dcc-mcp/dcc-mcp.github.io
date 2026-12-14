@@ -45,20 +45,34 @@ const stalePointers = {
   pt: 'O nível de capacidade está indicado acima',
   ru: 'Уровень возможностей указан выше',
 }
+// Each localized page now reflects the backfilled grade: bounded MLT render is
+// verified by the green CI run, while editor UI and the native bridge remain
+// untested. Guard both halves so the stale "render not verified" prose cannot
+// creep back into any edition.
 const kdenliveWarnings = {
-  de: 'keine Live-Prüfung des Editors',
-  es: 'no incluyó la aceptación del editor',
-  fr: 'n’a pas permis de déterminer si l’éditeur',
-  ja: '実際のエディターやレンダリングの検証は行われていません',
-  ko: '실제 편집기나 렌더링 기능을 확인하지 않았습니다',
-  pt: 'não incluiu a aceitação do editor',
-  ru: 'не включала проверку работы редактора',
+  de: 'grünen CI-Lauf',
+  es: 'ejecución de CI correcta',
+  fr: 'exécution CI réussie',
+  ja: '成功したCI実行',
+  ko: '성공한 CI 실행',
+  pt: 'execução de CI bem-sucedida',
+  ru: 'успешным запуском CI',
+}
+const kdenliveUntested = {
+  de: 'Editor-UI und die experimentelle native Brücke bleiben ungeprüft',
+  es: 'la interfaz del editor y el puente nativo experimental siguen sin probarse',
+  fr: 'l’interface de l’éditeur et le pont natif expérimental restent non vérifiés',
+  ja: 'エディターUIと実験的なネイティブブリッジは未検証',
+  ko: '편집기 UI와 실험적 네이티브 브리지는 여전히 검증되지 않았습니다',
+  pt: 'a interface do editor e a ponte nativa experimental permanecem não testadas',
+  ru: 'интерфейс редактора и экспериментальный нативный мост остаются непроверенными',
 }
 
 for (const locale of localizedEditions) {
   const page = readFileSync(join(root, 'docs', locale, 'ecosystem.md'), 'utf8')
   assert.ok(!page.includes(stalePointers[locale]), `${locale} still points readers to the English grade section`)
-  assert.ok(page.includes(kdenliveWarnings[locale]), `${locale} lost its localized Kdenlive caveat`)
+  assert.ok(page.includes(kdenliveWarnings[locale]), `${locale} lost its localized Kdenlive render evidence`)
+  assert.ok(page.includes(kdenliveUntested[locale]), `${locale} lost its localized Kdenlive editor/native-bridge caveat`)
 }
 
-console.log('Capability caveat localization contracts passed: no English reasons in non-catalog locales, localized warnings retained.')
+console.log('Capability caveat localization contracts passed: no English reasons in non-catalog locales, backfilled render evidence and untested warnings retained.')
