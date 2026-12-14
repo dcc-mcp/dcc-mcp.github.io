@@ -25,6 +25,36 @@ The portal owns shared onboarding, agent workflows in nine languages, developmen
 
 The [brand asset guide](docs/public/brand/README.md) records the DCC Buddy artwork and [theme tokens](docs/.vitepress/theme/studio.css) used by the VitePress site.
 
+## Get started with the official CLI
+
+`dccmcp` is the official standalone CLI for discovering DCC installations, installing adapter Skills, and connecting agents to MCP endpoints. `dcc-mcp-cli` remains a compatibility alias for existing automation; new installations use the [official CLI installer](https://github.com/dcc-mcp/dcc-mcp-cli#install).
+
+On Linux and macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+On Windows with PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Review the installer before running it. It places `dccmcp` on `PATH` and creates the `dcc-mcp-cli` compatibility alias. Verify the installation and discover available tools:
+
+```bash
+dccmcp --version
+dccmcp health
+dccmcp list
+```
+
+See [Use DCC-MCP from an agent](https://dcc-mcp.github.io/agents/) for the official Skill setup, Gateway configuration, and troubleshooting. Host-specific installation and API details remain in the owning adapter repositories.
+
 ## Local development
 
 ```bash
