@@ -332,7 +332,10 @@
     "catalogStatusEn": "Catalog definition 0.3.1; this catalog has no installable artifact.",
     "catalogStatusZh": "目录定义版本 0.3.1；该目录尚无可安装制品。",
     "availabilityEn": "The verified Core 0.20.39 catalog lists `material-maker` at adapter definition 0.3.1, with `catalog_install_available=false`. Follow the owning repository's current setup; listing is not automatic installation or live-host acceptance.",
-    "availabilityZh": "已核实的 Core 0.20.39 目录列出 `material-maker`，适配器定义版本为 0.3.1，且 `catalog_install_available=false`。请遵循所属仓库的当前安装说明；目录列出不等于可自动安装或已完成 Host 验收。"
+    "availabilityZh": "已核实的 Core 0.20.39 目录列出 `material-maker`，适配器定义版本为 0.3.1，且 `catalog_install_available=false`。请遵循所属仓库的当前安装说明；目录列出不等于可自动安装或已完成 Host 验收。",
+    "capabilityGrade": "untested",
+    "capabilityReasonEn": "Untested: 0.4.1 is now published on PyPI as a wheel and sdist with a public GitHub Release v0.4.1, but there is no recorded live-host acceptance run for Material Maker, and the verified Core catalog still lists it at adapter definition 0.3.1 with catalog_install_available=false and no pinned install entry. An earlier publish-pypi run failed (https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980); that attempt did not publish, but a later release did, so a package existing is not the same as an accepted host route.",
+    "capabilityReasonZh": "未测试（untested）：0.4.1 现已发布到 PyPI（wheel 与 sdist），GitHub Release v0.4.1 也已公开，但尚无 Material Maker 的真机验收记录；已核实的 Core 目录仍以适配器定义 0.3.1 列出它，`catalog_install_available=false` 且无 pinned 安装条目。此前一次 publish-pypi run 失败（https://github.com/dcc-mcp/dcc-mcp-material-maker/actions/runs/36328370980），该次未发布成功，但后续版本已发布——目录有包不等于已完成 Host 验收。"
   },
   {
     "slug": "maya",
@@ -753,7 +756,10 @@
     "availabilityEn": "The owning repository has independently released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-speedtree/releases/tag/v0.1.1); it is not a host route in the verified Core 0.20.39 catalog. The recorded SpeedTree Modeler 10.1 to Unreal Engine 5.5.4 ST9 handoff verified three LODs, corrected material/UV bindings, and a 1,234.383705 cm mesh height; collision scale and dynamic wind remain unverified. This refresh verified release metadata, not a new live-host run.",
     "availabilityZh": "所属仓库已独立发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-speedtree/releases/tag/v0.1.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。已有 SpeedTree Modeler 10.1 到 Unreal Engine 5.5.4 的 ST9 交接记录验证了 3 个 LOD、修正后的材质/UV 绑定与 1,234.383705 cm 网格高度；碰撞比例与动态风仍未验收。本轮更新核查了发布元数据，没有重新运行 Host 验收。",
     "catalogStatusEn": "Independently released v0.1.1; outside the verified Core 0.20.39 adapter catalog.",
-    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。"
+    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。",
+    "capabilityGrade": "partial",
+    "capabilityReasonEn": "Partial: one manual live-host handoff is recorded (SpeedTree Modeler 10.1 to Unreal Engine 5.5.4 ST9 verified three LODs, corrected material/UV bindings and a 1,234.383705 cm mesh height), but it is a single human run, not reproducible CI. SpeedTree is a commercial-licensed host with no runner, so collision scale and dynamic wind remain untested and cannot be verified automatically.",
+    "capabilityReasonZh": "部分验证（partial）：已有 1 例人工真机交接记录（SpeedTree Modeler 10.1 到 Unreal Engine 5.5.4 ST9 验证了 3 个 LOD、修正后的材质/UV 绑定与 1,234.383705 cm 网格高度），但它是单次人工运行，并非可复现的 CI。SpeedTree 是商业授权宿主，CI 中没有宿主，因此碰撞比例与动态风仍未测试，无法自动验收。"
   },
   {
     "slug": "epic-games",
@@ -774,7 +780,10 @@
     "availabilityEn": "The owning repository has independently released [v0.2.1](https://github.com/dcc-mcp/dcc-mcp-epic/releases/tag/v0.2.1); it is not a host route in the verified Core 0.20.39 catalog. Engine installation remains plan-only without a verified native provider; login, CAPTCHA, purchases, and license acceptance stay human-owned. This refresh verified release metadata, not a new live-host run.",
     "availabilityZh": "所属仓库已独立发布 [v0.2.1](https://github.com/dcc-mcp/dcc-mcp-epic/releases/tag/v0.2.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。缺少已验证原生提供方时，引擎安装仍只生成计划；登录、验证码、购买与许可接受继续由用户负责。本轮更新核查了发布元数据，没有重新运行 Host 验收。",
     "catalogStatusEn": "Independently released v0.2.1; outside the verified Core 0.20.39 adapter catalog.",
-    "catalogStatusZh": "已独立发布 v0.2.1；未列入已核实的 Core 0.20.39 适配器目录。"
+    "catalogStatusZh": "已独立发布 v0.2.1；未列入已核实的 Core 0.20.39 适配器目录。",
+    "capabilityGrade": "host_limited",
+    "capabilityReasonEn": "Host limited: engine installation is plan-only without a verified native provider, while installed-build and Fab inventory inspection is supported; login, CAPTCHA, purchase, and license acceptance are human-owned steps that cannot be automated in CI.",
+    "capabilityReasonZh": "受宿主限制（host_limited）：缺少已验证原生提供方时，引擎安装只能生成计划，但已安装构建与 Fab 资产库的清单检查受支持；登录、验证码、购买与许可接受均为人工步骤，无法在 CI 中自动化。"
   },
   {
     "slug": "gaea",
@@ -795,7 +804,10 @@
     "availabilityEn": "The owning repository has independently released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-gaea/releases/tag/v0.1.1); it is not a host route in the verified Core 0.20.39 catalog. Real licensed Gaea builds, process-tree cancellation, terrain quality, and Unreal imports remain unverified in this site's evidence. This refresh verified release metadata, not a new live-host run.",
     "availabilityZh": "所属仓库已独立发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-gaea/releases/tag/v0.1.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。本站证据尚未验证真实授权 Gaea 构建、进程树取消、地形质量与 Unreal 导入。本轮更新核查了发布元数据，没有重新运行 Host 验收。",
     "catalogStatusEn": "Independently released v0.1.1; outside the verified Core 0.20.39 adapter catalog.",
-    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。"
+    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。",
+    "capabilityGrade": "host_limited",
+    "capabilityReasonEn": "Host limited: Gaea is a commercial-licensed host, so real licensed builds, process-tree cancellation, terrain quality, and Unreal imports cannot be exercised in CI without a licensed host.",
+    "capabilityReasonZh": "受宿主限制（host_limited）：Gaea 是商业授权宿主，没有授权宿主就无法在 CI 中运行真实授权构建、进程树取消、地形质量与 Unreal 导入。"
   },
   {
     "slug": "marvelous-designer",
@@ -816,7 +828,10 @@
     "availabilityEn": "The owning repository has independently released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/releases/tag/v0.1.1); it is not a host route in the verified Core 0.20.39 catalog. This site's evidence has not completed licensed-host, Qt bootstrap, cloth simulation, or engine handoff acceptance. This refresh verified release metadata, not a new live-host run.",
     "availabilityZh": "所属仓库已独立发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/releases/tag/v0.1.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。本站证据尚未完成真实授权 Host、Qt 启动、布料模拟或引擎交接验收。本轮更新核查了发布元数据，没有重新运行 Host 验收。",
     "catalogStatusEn": "Independently released v0.1.1; outside the verified Core 0.20.39 adapter catalog.",
-    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。"
+    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。",
+    "capabilityGrade": "untested",
+    "capabilityReasonEn": "Untested: the PyPI package returns 404 because the pending publisher setup is unresolved (decision-list batch 6), so the adapter cannot be installed and no live-host acceptance can be performed.",
+    "capabilityReasonZh": "未测试（untested）：PyPI 包返回 404，因为 pending publisher 设置尚未解决（决策清单批次 6）；适配器无法安装，也就无法进行任何 Host 验收。"
   },
   {
     "slug": "openscreen",
