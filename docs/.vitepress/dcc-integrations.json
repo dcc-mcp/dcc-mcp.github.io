@@ -255,8 +255,8 @@
     "availabilityEn": "The verified Core 0.20.39 catalog lists `kdenlive` at definition 0.1.0 with `catalog_install_available=false`. The owning repository separately released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1). Project-file tools, MLT rendering, and editor UI routes are separate from one another; consult the owning repository for host setup.",
     "availabilityZh": "已核实的 Core 0.20.39 目录列出 `kdenlive`，定义版本为 0.1.0，且 `catalog_install_available=false`。所属仓库另已发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-kdenlive/releases/tag/v0.1.1)。工程文件工具、MLT 渲染与编辑器 UI 路由彼此独立；Host 安装请以所属仓库为准。",
     "capabilityGrade": "partial",
-    "capabilityReasonEn": "MLT rendering has reproducible CI evidence (run 37424847433); editor UI and the native bridge have no validated complete host binary, so they cannot be verified automatically.",
-    "capabilityReasonZh": "MLT 渲染已有可复现的 CI 证据（run 37424847433）；编辑器 UI 与原生桥接尚无验证过的完整 Host 二进制，无法自动验收。"
+    "capabilityReasonEn": "Partial: the bounded MLT-render subset is verified by a green CI run (https://github.com/dcc-mcp/dcc-mcp-kdenlive/actions/runs/37424847433: melt/ffmpeg + tests/test_live.py on ubuntu-24.04, plus native-protocol on ubuntu-24.04 and windows-2022). Editor UI routes and the experimental native bridge remain untested: no validated complete host binary exists, so they cannot be verified automatically.",
+    "capabilityReasonZh": "部分验证：限定范围的 MLT 渲染子集为已验证（verified），依据绿色 CI run（https://github.com/dcc-mcp/dcc-mcp-kdenlive/actions/runs/37424847433：ubuntu-24.04 上 melt/ffmpeg + tests/test_live.py，以及 ubuntu-24.04 与 windows-2022 的原生协议 job）。编辑器 UI 路由与实验性原生桥接为未测试（untested）：没有验证过的完整 Host 二进制，无法自动验收。"
   },
   {
     "slug": "krita",
