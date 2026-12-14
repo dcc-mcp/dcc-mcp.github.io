@@ -17,6 +17,7 @@ try {
     'showcase-provenance.mjs',
     'home-collection-contract.mjs',
     'validate-integration-identity.mjs',
+    'validate-capability-caveats.mjs',
     'validate-site.mjs',
   ]) {
     cpSync(join(root, 'scripts', file), join(fixtureRoot, 'scripts', file))
