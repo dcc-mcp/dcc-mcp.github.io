@@ -849,10 +849,13 @@
       "通过已配置的可执行文件，按指定范围启动录制",
       "导出并验证请求的录制产物"
     ],
-    "availabilityEn": "The owning repository has independently released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-openscreen/releases/tag/v0.1.1); it is not a host route in the verified Core 0.20.39 catalog. Source tests do not establish live Windows recording acceptance; unsupported window selection remains owned by dcc-cua and ui-control. This refresh verified release metadata, not a new live-host run.",
-    "availabilityZh": "所属仓库已独立发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-openscreen/releases/tag/v0.1.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。源码测试不能替代真实 Windows 录制验收；未支持的窗口选择仍由 dcc-cua 与 ui-control 负责。本轮更新核查了发布元数据，没有重新运行 Host 验收。",
+    "availabilityEn": "The owning repository has independently released [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-openscreen/releases/tag/v0.1.1); it is not a host route in the verified Core 0.20.39 catalog. Bounded Windows record and export now have live CI evidence; unsupported window selection remains owned by dcc-cua and ui-control.",
+    "availabilityZh": "所属仓库已独立发布 [v0.1.1](https://github.com/dcc-mcp/dcc-mcp-openscreen/releases/tag/v0.1.1)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。限定范围的 Windows 录制与导出现已具备实时 CI 证据；未支持的窗口选择仍由 dcc-cua 与 ui-control 负责。",
     "catalogStatusEn": "Independently released v0.1.1; outside the verified Core 0.20.39 adapter catalog.",
-    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。"
+    "catalogStatusZh": "已独立发布 v0.1.1；未列入已核实的 Core 0.20.39 适配器目录。",
+    "capabilityGrade": "partial",
+    "capabilityReasonEn": "Partial: the bounded Windows record -> export path is verified by two consecutive green CI runs (https://github.com/dcc-mcp/dcc-mcp-openscreen/actions/runs/49320157712 and https://github.com/dcc-mcp/dcc-mcp-openscreen/actions/runs/49320771114, both green): a pinned official OpenScreen build is installed and tests/test_live_recording.py records a short display take, asserts the project references a real media file, and renders a non-empty MP4 on windows-latest. Unsupported window selection remains owned by dcc-cua and ui-control and is outside this adapter's claim.",
+    "capabilityReasonZh": "部分验证：限定范围的 Windows「录制 → 导出」路径已由连续两次绿色 CI run（https://github.com/dcc-mcp/dcc-mcp-openscreen/actions/runs/49320157712 和 https://github.com/dcc-mcp/dcc-mcp-openscreen/actions/runs/49320771114）验证：安装固定版本的官方 OpenScreen，tests/test_live_recording.py 在 windows-latest 上录制一段短屏幕画面、断言工程引用了真实媒体文件并渲染出非空 MP4。未支持的窗口选择仍由 dcc-cua 与 ui-control 负责，不在本适配器声明范围内。"
   },
   {
     "slug": "tracy",
@@ -872,8 +875,11 @@
     ],
     "catalogStatusEn": "Independently released v0.2.5; outside the verified Core 0.20.39 adapter catalog.",
     "catalogStatusZh": "已独立发布 v0.2.5；未列入已核实的 Core 0.20.39 适配器目录。",
-    "availabilityEn": "The owning repository has independently released [v0.2.5](https://github.com/dcc-mcp/dcc-mcp-tracy/releases/tag/v0.2.5); it is not a host route in the verified Core 0.20.39 catalog. The target must already contain Tracy instrumentation. The adapter controls official capture/export utilities and does not inject profiling into an uninstrumented process. This refresh verified release metadata, not a new live-host run.",
-    "availabilityZh": "所属仓库已独立发布 [v0.2.5](https://github.com/dcc-mcp/dcc-mcp-tracy/releases/tag/v0.2.5)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。目标必须已经接入 Tracy 插桩。适配器只控制官方捕获与导出工具，不会向未插桩进程注入分析能力。本轮更新核查了发布元数据，没有重新运行 Host 验收。"
+    "availabilityEn": "The owning repository has independently released [v0.2.5](https://github.com/dcc-mcp/dcc-mcp-tracy/releases/tag/v0.2.5); it is not a host route in the verified Core 0.20.39 catalog. The target must already contain Tracy instrumentation. The adapter controls official capture/export utilities and does not inject profiling into an uninstrumented process.",
+    "availabilityZh": "所属仓库已独立发布 [v0.2.5](https://github.com/dcc-mcp/dcc-mcp-tracy/releases/tag/v0.2.5)；它不是已核实的 Core 0.20.39 目录中的 Host 路由。目标必须已经接入 Tracy 插桩。适配器只控制官方捕获与导出工具，不会向未插桩进程注入分析能力。",
+    "capabilityGrade": "partial",
+    "capabilityReasonEn": "Partial: the bounded capture -> CSV export -> zone summary path is verified by two consecutive green CI runs (https://github.com/dcc-mcp/dcc-mcp-tracy/actions/runs/49318204789 and https://github.com/dcc-mcp/dcc-mcp-tracy/actions/runs/49320762553, both green): a small instrumented C++ target is compiled from the pinned upstream Tracy client, the official capture/csvexport utilities are downloaded with a verified checksum, and tests/test_live_capture.py captures a live trace, exports zones and asserts a non-empty zone set on ubuntu-24.04. Any target must still be built with Tracy instrumentation; an uninstrumented process cannot be profiled by the adapter.",
+    "capabilityReasonZh": "部分验证：限定范围的「采集 → CSV 导出 → Zone 汇总」路径已由连续两次绿色 CI run（https://github.com/dcc-mcp/dcc-mcp-tracy/actions/runs/49318204789 和 https://github.com/dcc-mcp/dcc-mcp-tracy/actions/runs/49320762553）验证：从固定版本的上游 Tracy 客户端源码编译一个小型插桩 C++ 目标，带校验和下载官方采集/csvexport 工具，tests/test_live_capture.py 在 ubuntu-24.04 上采集实时 Trace、导出 Zone 并断言 Zone 非空。目标程序仍须预先接入 Tracy 插桩；适配器无法为未插桩进程注入分析能力。"
   },
   {
     "slug": "zbrush",
