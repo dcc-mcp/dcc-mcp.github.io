@@ -74,7 +74,7 @@ const copy = computed(() => localCopy.value ?? (props.locale === 'zh' ? {
       </div>
       <p class="home-hero-note">{{ copy.note }}</p>
     </div>
-    <a class="home-hero-voxy" href="https://github.com/dcc-mcp/dcc-buddy" target="_blank" rel="noreferrer">
+    <a class="home-hero-voxy" href="https://github.com/dcc-mcp/agent-buddy" target="_blank" rel="noreferrer">
       <img src="/brand/studio.webp" :alt="copy.voxyAlt" width="1672" height="941" fetchpriority="high">
       <span>
         <img src="/brand/dcc-buddy-light.svg" class="buddy-logo light" width="421" height="96" alt="DCC Buddy">

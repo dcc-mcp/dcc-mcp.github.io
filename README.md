@@ -5,11 +5,11 @@
       <img src="docs/public/brand/dcc-mcp-logo.png" alt="DCC-MCP" width="192" align="middle">
     </picture>
   </a>
-  <a href="https://github.com/dcc-mcp/dcc-buddy"><img src="docs/public/brand/studio.webp" alt="Xiao L, Xiao X and Xiao C in the paper crane studio" width="408" align="middle"></a>
+  <a href="https://github.com/dcc-mcp/agent-buddy"><img src="docs/public/brand/studio.webp" alt="Xiao L, Xiao X and Xiao C in the paper crane studio" width="408" align="middle"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dcc-mcp/dcc-buddy">
+  <a href="https://github.com/dcc-mcp/dcc-mcp-desktop">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/dcc-buddy-dark.svg">
       <img src="docs/public/brand/dcc-buddy-light.svg" width="252" alt="DCC Buddy">
@@ -53,7 +53,7 @@ dccmcp health
 dccmcp list
 ```
 
-See [Use DCC-MCP from an agent](https://dcc-mcp.github.io/agents/) for the official Skill setup, Gateway configuration, and troubleshooting. Host-specific installation and API details remain in the owning adapter repositories.
+See [Use DCC-MCP from an agent](https://dcc-mcp.github.io/agents) and [`llms.txt`](https://dcc-mcp.github.io/llms.txt) for the official Skill setup, Gateway configuration, and troubleshooting. Host-specific installation and API details remain in the owning adapter repositories.
 
 ## Local development
 
