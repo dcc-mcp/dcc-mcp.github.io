@@ -76,7 +76,7 @@ outline: [2, 2]
 - [Marvelous Designer](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer) – v0.1.1 버전이 독립적으로 출시되었습니다([출시 소스](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/tree/4d4d289905f82290804b288d03d84d541b01af08)). 이 버전에서는 의류 디자인, 시뮬레이션, 데이터 저장 및 내보내기 기능을 지원합니다. 하지만 CLI 0.20.39를 통해 확인된 카탈로그에는 이 제품에 대한 정보가 없습니다. 라이선스 관련 문제나 Qt 부트스트랩, 클라우드 시뮬레이션, 엔진 전환 기능 등은 아직 해결되지 않았습니다. 자세한 내용은 [Marvelous Designer 사용 설명서](/ko/control/marvelous-designer)를 참조하십시오.
 - [MotionBuilder](https://github.com/dcc-mcp/dcc-mcp-mobu) – Autodesk MotionBuilder.
 - [Nuke](https://github.com/dcc-mcp/dcc-mcp-nuke) – Foundry Nuke입니다.
-- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) – 정확한 프로세스의 장면/소스 검사 및 타입별 녹음 제어 기능을 제공합니다. CLI 0.20.39를 사용하여 카탈로그를 확인할 때 이 프로그램은 `obs`로 표시됩니다. 어댑터를 설치해도 OBS Studio는 설치되지 않습니다.
+- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) – 정확한 프로세스의 장면/소스 검사 및 타입별 녹음 제어 기능을 제공합니다. CLI 0.20.39를 사용하여 카탈로그를 확인할 때 이 프로그램은 `obs`로 표시됩니다. 어댑터를 설치해도 OBS Studio는 설치되지 않습니다. [OBS Studio 컨트롤 가이드](/ko/control/obs-studio)를 참조하십시오.
 - [Office](https://github.com/dcc-mcp/dcc-mcp-office) — 공유 `office` 애플리케이션 경로입니다. office-rpc/1 프로토콜, C# COM 사이드카, Open XML 워커와 Office 공통 Skills를 포함합니다. Graph 커넥터는 계획 중입니다. 이 공유 경로는 CLI 0.20.39가 보고하는 38개의 어댑터 식별자와 별개이며, 애플리케이션별 사용 가능 여부는 각 어댑터가 담당합니다.
 - [파워포인트](https://github.com/dcc-mcp/dcc-mcp-powerpoint) – Deck IR을 Open XML 형식으로 변환하여 데크를 생성하는 기능; CLI 0.20.39에서 확인된 카탈로그에는 버전 0.1.0이 있으며, `catalog_install_available=false`라는 메시지가 표시됩니다.
 - [Word](https://github.com/dcc-mcp/dcc-mcp-word) — 출시된 어댑터로 Word 중간 표현을 헤드리스 방식으로 DOCX로 컴파일하고 다시 읽을 수 있습니다. 필드 갱신과 레이아웃 재계산은 호스트 측 작업이 필요합니다. [v0.1.2 릴리스](https://github.com/dcc-mcp/dcc-mcp-word/releases/tag/v0.1.2)를 참조하세요.
