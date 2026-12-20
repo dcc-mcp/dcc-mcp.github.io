@@ -83,7 +83,7 @@ outline: [2, 2]
 - [Marvelous Designer](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer) — 已独立发布 v0.1.1（[发布源码](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/tree/4d4d289905f82290804b288d03d84d541b01af08)），通过类型化工具处理服装、模拟、保存和导出；未列入 CLI 0.20.39 本次核查的适配器目录。真实授权应用、Qt 启动、布料模拟与引擎交接仍未验收。参见 [Marvelous Designer 控制指南](/zh/control/marvelous-designer)。
 - [MotionBuilder](https://github.com/dcc-mcp/dcc-mcp-mobu) — Autodesk MotionBuilder。
 - [Nuke](https://github.com/dcc-mcp/dcc-mcp-nuke) — Foundry Nuke。
-- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) — 绑定指定进程，检查场景和来源，并通过类型化工具控制录制；已作为 `obs` 列入 CLI 0.20.39 本次核查的目录。安装适配器不会安装 OBS Studio 本体。
+- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) — 绑定指定进程，检查场景和来源，并通过类型化工具控制录制；已作为 `obs` 列入 CLI 0.20.39 本次核查的目录。安装适配器不会安装 OBS Studio 本体。 参见 [OBS Studio 控制指南](/zh/control/obs-studio)。
 - [Office](https://github.com/dcc-mcp/dcc-mcp-office) — `office` 共享应用路由，包括 office-rpc/1 协议、C# COM 辅助进程、Open XML 处理程序和 Office 通用 Skills。Graph 连接器仍在规划中。它不计入 CLI 0.20.39 报告的 38 个适配器标识；各应用的可用性以对应适配器为准。
 - [PowerPoint](https://github.com/dcc-mcp/dcc-mcp-powerpoint) — 将 Deck IR 编译为 Open XML 演示文稿，再通过桌面 COM 接口渲染；CLI 0.20.39 本次核查的目录列出 0.1.0，并标记 `catalog_install_available=false`。
 - [Word](https://github.com/dcc-mcp/dcc-mcp-word) — 已发布适配器，支持无头 Word IR 到 DOCX 编译和回读；域刷新与重排版仍需宿主侧处理。见 [v0.1.2 发布](https://github.com/dcc-mcp/dcc-mcp-word/releases/tag/v0.1.2)。

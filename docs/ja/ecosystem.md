@@ -76,7 +76,7 @@ outline: [2, 2]
 - [Marvelous Designer](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer) の独立連携では、衣服の編集、シミュレーション、保存、書き出しに型付きツールを使えます。[v0.1.1 のソース](https://github.com/dcc-mcp/dcc-mcp-marvelous-designer/tree/4d4d289905f82290804b288d03d84d541b01af08) が公開されています。CLI 0.20.39 で確認したカタログには識別子がありません。ライセンス環境での動作、Qt の初期化、クロスシミュレーション、エンジンへの受け渡しは未検証です。[Marvelous Designer 操作ガイド](/ja/control/marvelous-designer)
 - [MotionBuilder](https://github.com/dcc-mcp/dcc-mcp-mobu) – Autodesk MotionBuilder。
 - [Nuke](https://github.com/dcc-mcp/dcc-mcp-nuke) — Foundry社のNukeです。
-- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) – エクスプロイス処理によるシーンの検査や、タイプされた録音の制御を行います。CLI 0.20.39で確認したカタログには、`obs`として記載されています。アダプターをインストールしても、OBS Studioはインストールされません。
+- [OBS Studio](https://github.com/dcc-mcp/dcc-mcp-obs) – エクスプロイス処理によるシーンの検査や、タイプされた録音の制御を行います。CLI 0.20.39で確認したカタログには、`obs`として記載されています。アダプターをインストールしても、OBS Studioはインストールされません。 詳細は[OBS Studioコントロールガイド](/ja/control/obs-studio)をご覧ください。
 - [Office](https://github.com/dcc-mcp/dcc-mcp-office) — 共有の `office` アプリケーションルートです。office-rpc/1 プロトコル、C# COM サイドカー、Open XML ワーカー、Office 全体で使える Skills を含みます。Graph コネクタは計画中です。この共有ルートは CLI 0.20.39 が報告する 38 個のアダプター識別子とは別で、アプリケーションごとの提供状況は各アダプターに依存します。
 - [PowerPoint](https://github.com/dcc-mcp/dcc-mcp-powerpoint) – Deck IRからOpen XML形式に変換し、デスクトップ上でCOMレンダリングを行うことで作成されるデッキです。CLI 0.20.39でチェックされたカタログには、バージョン0.1.0が記載されており、「`catalog_install_available=false`」と表示されています。
 - [Word](https://github.com/dcc-mcp/dcc-mcp-word) — リリース済みのアダプターで、Word の中間表現をヘッドレスで DOCX にコンパイルし、読み戻せます。フィールドの更新と再レイアウトにはホスト側の作業が必要です。[v0.1.2 リリース](https://github.com/dcc-mcp/dcc-mcp-word/releases/tag/v0.1.2)を参照してください。
