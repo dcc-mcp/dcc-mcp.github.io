@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      gallery_chaos:
+        description: Run the Gallery browser fault and overlap tests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,6 +36,20 @@ jobs:
       - run: npm run docs:build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install Chromium for Gallery chaos tests
+        if: github.event_name == 'workflow_dispatch' && inputs.gallery_chaos
+        run: npx playwright install --with-deps chromium
+      - name: Test Gallery fault handling and overlap
+        if: github.event_name == 'workflow_dispatch' && inputs.gallery_chaos
+        run: npm run showcase:chaos
+      - name: Upload Gallery test traces
+        if: failure() && github.event_name == 'workflow_dispatch' && inputs.gallery_chaos
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-chaos-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
